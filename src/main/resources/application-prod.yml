@@ -6,6 +6,9 @@
 server:
   address: 127.0.0.1
   port: 8080
+  # 같은 EC2의 Nginx가 보낸 X-Forwarded-Proto/Host를 읽어 요청 scheme과 host를 HTTPS 도메인으로 맞춘다.
+  # OAuth2 redirect_uri({baseUrl})가 이 값을 따른다. 8080은 127.0.0.1에만 열려 있어 외부에서 헤더를 위조할 수 없다.
+  forward-headers-strategy: framework
 
 logging:
   level:
