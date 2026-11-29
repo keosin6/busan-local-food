@@ -56,6 +56,10 @@ echo "== 마운트 UUID 검증 (가짜 blkid, findmnt, mount, mountpoint, system
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 ST="$TMP/state"; BIN="$TMP/bin"; mkdir -p "$ST" "$BIN"
+# 마운트 지점은 테스트 전용 임시 경로를 쓴다. main()은 mkdir -p "$MOUNT_POINT"를 실제로 실행하므로
+# /data 를 넘기면 일반 사용자(GitHub Actions 러너)는 디렉터리를 만들 수 없어 set -e로 중단된다.
+# 미리 만들지 않아 main()의 mkdir 경로도 그대로 실행되게 둔다.
+MNT="$TMP/data"
 cat > "$BIN/id" <<'STUB'
 #!/usr/bin/env bash
 [ "$1" = "-u" ] && echo 0 || exec /usr/bin/id "$@"
@@ -121,7 +125,7 @@ reset_state() {  # dev_uuid, dev_fs, mounted(0/1), mnt_uuid, mnt_fs, mount_mode
   : > "$ST/log"
 }
 run_main() {  # 추가 인자는 main 에 그대로 넘긴다. 결과는 RC, OUT 에 남긴다.
-  OUT="$(PATH="$BIN:$PATH" ST="$ST" BUSAN_MOUNT_POINT=/data BUSAN_FSTAB="$ST/fstab" bash -c '
+  OUT="$(PATH="$BIN:$PATH" ST="$ST" BUSAN_MOUNT_POINT="$MNT" BUSAN_FSTAB="$ST/fstab" bash -c '
     . "'"$HERE"'/../scripts/mount-data-volume.sh"
     set +e
     is_block_device() { return 0; }
@@ -138,7 +142,7 @@ run_main
 check "종료 코드 0" $([ "$RC" -eq 0 ]; echo $?)
 check "이미 같은 볼륨이라고 보고" $(echo "$OUT" | grep -q "이미 같은 볼륨이 마운트되어 있습니다"; echo $?)
 check "이미 마운트된 경우 mount를 다시 호출하지 않음" $(mount_called; [ $? -ne 0 ]; echo $?)
-check "fstab에 장치 UUID 항목이 있음" $(fstab_has "UUID=GOOD-UUID /data ext4"; echo $?)
+check "fstab에 장치 UUID 항목이 있음" $(fstab_has "UUID=GOOD-UUID $MNT ext4"; echo $?)
 
 echo "  -- 다른 UUID의 ext4 볼륨이 /data 에 마운트된 경우"
 reset_state GOOD-UUID ext4 1 OTHER-UUID ext4 ok
@@ -154,7 +158,7 @@ reset_state GOOD-UUID ext4 0 "" "" ok
 run_main
 check "종료 코드 0" $([ "$RC" -eq 0 ]; echo $?)
 check "mount 를 호출함" $(mount_called; echo $?)
-check "fstab에 항목 추가됨" $(fstab_has "UUID=GOOD-UUID /data ext4"; echo $?)
+check "fstab에 항목 추가됨" $(fstab_has "UUID=GOOD-UUID $MNT ext4"; echo $?)
 check "새로 마운트한 뒤 검증했다고 보고" $(echo "$OUT" | grep -q "새로 마운트했고 검증했습니다"; echo $?)
 
 echo "  -- 마운트 후 실제 UUID가 장치와 다른 경우 실패"
@@ -177,7 +181,7 @@ echo "  -- 신규 볼륨 포맷 후 마운트와 검증"
 reset_state "" "" 0 "" "" ok
 run_main --format-new-volume
 check "mkfs.ext4 호출됨" $(grep -q '^mkfs.ext4 ' "$ST/log"; echo $?)
-check "포맷 후 새 UUID로 fstab 추가" $(fstab_has "UUID=NEW-UUID-0001 /data ext4"; echo $?)
+check "포맷 후 새 UUID로 fstab 추가" $(fstab_has "UUID=NEW-UUID-0001 $MNT ext4"; echo $?)
 check "포맷 후 마운트 검증 통과 (종료 코드 0)" $([ "$RC" -eq 0 ]; echo $?)
 
 echo "  -- 서명 없는 볼륨에 포맷 옵션이 없으면 포맷하지 않음"
