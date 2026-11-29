@@ -34,7 +34,7 @@
 
 ### 1.2 변경 파일 분류 (29개)
 
-- 문서 6개: `README.md`, `docs/API_SPEC.md`, `docs/DEPLOYMENT.md`, `docs/DEVELOPMENT_RULES.md`, `docs/PROGRESS.md`
+- 문서 5개: `README.md`, `docs/API_SPEC.md`, `docs/DEPLOYMENT.md`, `docs/DEVELOPMENT_RULES.md`, `docs/PROGRESS.md`
 - AI 설정과 호출 (main 코드): `AiConfig`, `OpenRouterProperties`, `OpenRouterChatModelClient`, 신규 `AiDailyCallLimiter`
 - 요약과 추천 서비스·컨트롤러: `ReviewSummaryService`, `RestaurantRecommendationService`, `ReviewSummaryApiController`, `RecommendationApiController`, `RecommendationScreenController`, `RestaurantScreenController`
 - 공통: `ErrorCode`(`AI_DAILY_LIMIT` 추가), 신규 `MemberPrincipal`
