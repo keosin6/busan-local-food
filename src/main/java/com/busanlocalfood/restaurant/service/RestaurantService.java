@@ -137,9 +137,13 @@ public class RestaurantService {
      */
     @Transactional(readOnly = true)
     public Optional<String> kakaoPlaceUrl(long restaurantId) {
-        return restaurants.findKakaoPlaceIdById(restaurantId)
-                .filter(placeId -> placeId.matches("[0-9]{1,20}"))
-                .map(placeId -> "https://place.map.kakao.com/" + placeId);
+        return kakaoPlaceId(restaurantId).map(placeId -> "https://place.map.kakao.com/" + placeId);
+    }
+
+    /** 맛집의 카카오 장소 ID. 숫자만 허용한다. 값이 없거나 형식이 다르면 비어 있다. */
+    @Transactional(readOnly = true)
+    public Optional<String> kakaoPlaceId(long restaurantId) {
+        return restaurants.findKakaoPlaceIdById(restaurantId).filter(placeId -> placeId.matches("[0-9]{1,20}"));
     }
 
     /** 맛집 목록과 검색 (API_SPEC 4.1). 비회원도 조회한다. 항목마다 대표 이미지 URL을 붙인다. */

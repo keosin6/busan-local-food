@@ -94,4 +94,14 @@ class SiteContentServiceTest {
             }
         }
     }
+
+    @Test
+    void 카카오_장소_ID로_분류와_지역_음식_태그를_찾는다() {
+        var place = content.place("16722795").orElseThrow();
+        assertThat(place.kakaoCategory()).isEqualTo("한식 > 국수");
+        assertThat(place.regionTags()).containsExactly("해운대구", "중동");
+        assertThat(place.foodTags()).contains("국수");
+        assertThat(content.place(null)).isEmpty();
+        assertThat(content.place("0")).isEmpty();
+    }
 }

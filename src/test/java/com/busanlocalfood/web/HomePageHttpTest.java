@@ -237,10 +237,15 @@ class HomePageHttpTest {
     }
 
     @Test
-    void 리뷰가_없으면_인기_맛집_구역을_숨긴다() throws Exception {
+    void 리뷰가_없으면_인기_맛집_구역을_숨기고_대표_음식_구역은_그대로_보인다() throws Exception {
         when(restaurantService.mostReviewed(anyInt())).thenReturn(List.of());
+        when(restaurantService.list(org.mockito.ArgumentMatchers.isNull(), eq("밀면"), eq("latest"), eq(0), anyInt()))
+                .thenReturn(new com.busanlocalfood.restaurant.dto.RestaurantDtos.PageResponse<>(
+                        List.of(summary(21L, "리뷰 없는 밀면집", null)), 0, 8, 1, 1));
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(not(containsString("부산 인기 맛집"))));
+                .andExpect(content().string(not(containsString("부산 인기 맛집"))))
+                .andExpect(content().string(containsString("부산 대표 음식 맛집")))
+                .andExpect(content().string(containsString("리뷰 없는 밀면집")));
     }
 }

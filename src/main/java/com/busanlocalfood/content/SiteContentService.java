@@ -2,6 +2,7 @@ package com.busanlocalfood.content;
 
 import com.busanlocalfood.content.SiteContent.Notice;
 import com.busanlocalfood.content.SiteContent.PhotoCredit;
+import com.busanlocalfood.content.SiteContent.PlaceInfo;
 import com.busanlocalfood.content.SiteContent.Story;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -26,6 +27,7 @@ public class SiteContentService {
     static final String NOTICES = "content/notices.json";
     static final String STORIES = "content/stories.json";
     static final String CREDITS = "content/photo-credits.json";
+    static final String PLACES = "content/restaurant-places.json";
     static final String IMAGE_DIR = "static/images/content/";
     static final String IMAGE_URL = "/images/content/";
 
@@ -33,6 +35,7 @@ public class SiteContentService {
     private final List<Story> stories;
     private final List<PhotoCredit> credits;
     private final Map<String, PhotoCredit> creditsByFile;
+    private final Map<String, PlaceInfo> placesByKakaoId;
 
     public SiteContentService(ObjectMapper objectMapper) {
         this.notices = read(objectMapper, NOTICES, new TypeReference<List<Notice>>() { }).stream()
@@ -45,6 +48,8 @@ public class SiteContentService {
                 .toList();
         this.creditsByFile = credits.stream()
                 .collect(Collectors.toMap(PhotoCredit::file, Function.identity(), (a, b) -> a));
+        this.placesByKakaoId = read(objectMapper, PLACES, new TypeReference<List<PlaceInfo>>() { }).stream()
+                .collect(Collectors.toMap(PlaceInfo::kakaoPlaceId, Function.identity(), (a, b) -> a));
         this.stories = read(objectMapper, STORIES, new TypeReference<List<Story>>() { }).stream()
                 .map(s -> s.withImage(s.image() != null && creditsByFile.containsKey(s.image())
                         ? IMAGE_URL + s.image() : null))
@@ -97,6 +102,11 @@ public class SiteContentService {
 
     public Optional<Story> story(String slug) {
         return stories.stream().filter(s -> s.slug().equals(slug)).findFirst();
+    }
+
+    /** 카카오 장소 ID의 분류와 태그. 초기 데이터가 아닌 맛집(ID 없음)은 비어 있다. */
+    public Optional<PlaceInfo> place(String kakaoPlaceId) {
+        return kakaoPlaceId == null ? Optional.empty() : Optional.ofNullable(placesByKakaoId.get(kakaoPlaceId));
     }
 
     /** 실제 파일이 있는 사진의 출처만 돌려준다. */

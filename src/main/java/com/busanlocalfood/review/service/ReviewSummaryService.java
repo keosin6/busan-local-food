@@ -51,6 +51,8 @@ public class ReviewSummaryService {
     static final String STATUS_UNAVAILABLE = "UNAVAILABLE";
     static final String MESSAGE_NOT_ENOUGH = "리뷰 3개 이상이 되면 AI 요약을 볼 수 있습니다.";
     static final String MESSAGE_UNAVAILABLE = "요약을 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.";
+    /** AI 키·모델이 설정되지 않은 경우. 다시 시도해도 같으므로 재시도 안내를 하지 않는다. 상태값은 UNAVAILABLE 그대로다. */
+    static final String MESSAGE_DISABLED = "지금은 AI 리뷰 요약을 제공하지 않습니다. 아래 리뷰를 직접 확인해 주세요.";
 
     private static final Logger log = LoggerFactory.getLogger(ReviewSummaryService.class);
     private static final long WAIT_GRACE_SECONDS = 5;
@@ -90,7 +92,7 @@ public class ReviewSummaryService {
             return ready(cached.get(), true);
         }
         if (!properties.configured()) {
-            return unavailable(count);
+            return new SummaryResponse(STATUS_UNAVAILABLE, null, count, null, null, MESSAGE_DISABLED);
         }
         return generateOnce(restaurantId, count);
     }

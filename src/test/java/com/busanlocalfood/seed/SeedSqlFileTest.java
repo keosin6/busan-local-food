@@ -96,4 +96,30 @@ class SeedSqlFileTest {
         assertThat(writes).isGreaterThan(20);
         assertThat(sql).doesNotContain("kakao_place_id");
     }
+
+    @Test
+    void 맛집_정보_파일은_시드의_모든_카카오_ID를_빠짐없이_한_번씩_담는다() throws IOException {
+        String places = Files.readString(Path.of("src/main/resources/content/restaurant-places.json"),
+                StandardCharsets.UTF_8);
+        Matcher m = Pattern.compile("\"kakaoPlaceId\": \"(\\d+)\"").matcher(places);
+        List<String> ids = new ArrayList<>();
+        while (m.find()) {
+            ids.add(m.group(1));
+        }
+        List<String> seedIds = rows().stream().map(r -> r[2]).toList();
+        assertThat(ids).doesNotHaveDuplicates().containsExactlyInAnyOrderElementsOf(seedIds);
+    }
+
+    @Test
+    void 소개_문구는_서로_다르고_확인할_수_없는_메뉴나_평가를_말하지_않는다() throws IOException {
+        String sql = Files.readString(SEED, StandardCharsets.UTF_8);
+        Matcher m = Pattern.compile("\n       '((?:[^']|'')*)',\n").matcher(sql);
+        Set<String> descriptions = new HashSet<>();
+        while (m.find()) {
+            String d = m.group(1);
+            assertThat(d).contains("카카오맵").doesNotContain("맛있", "유명", "인기", "추천", "대표 메뉴", "즐겨 찾는");
+            descriptions.add(d);
+        }
+        assertThat(descriptions).hasSize(rows().size());
+    }
 }

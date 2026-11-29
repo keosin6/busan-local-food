@@ -795,6 +795,11 @@ a {
         font-size: 0.95rem;
     }
 
+    /* 휴대전화에서는 사진 높이를 줄여 한 화면에 이름과 정보가 더 보이게 한다 */
+    .app-mini-photo {
+        aspect-ratio: 16 / 10;
+    }
+
     .app-explore-title {
         flex-basis: 3.4rem;
     }
@@ -811,4 +816,10 @@ a {
     .app-notice-list-lg .app-notice-date {
         display: none;
     }
+}
+
+/* 상세 화면의 카카오 분류와 태그 */
+.app-chip-sm {
+    font-size: 0.78rem;
+    padding: 0.15rem 0.6rem;
 }

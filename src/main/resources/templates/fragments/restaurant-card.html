@@ -12,10 +12,11 @@
                    th:text="${r.name()}">맛집 이름</a>
             </h2>
             <p class="card-text small text-muted mb-2" th:text="${r.address()}">주소</p>
-            <p class="card-text mt-auto mb-0 small">
+            <p class="card-text mt-auto mb-0 small" th:if="${r.reviewCount() > 0}">
                 평점 <span th:text="${r.averageRating()}">0.0</span>
                 · 리뷰 <span th:text="${r.reviewCount()}">0</span>
             </p>
+            <p class="card-text mt-auto mb-0 small text-muted" th:unless="${r.reviewCount() > 0}">첫 리뷰를 기다려요</p>
             <div class="mt-2">
                 <form th:if="${loggedIn and !favoritedIds.contains(r.id())}" method="post"
                       th:action="@{/restaurants/{id}/favorite(id=${r.id()})}">

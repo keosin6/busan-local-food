@@ -826,6 +826,7 @@ Redirect URI는 하나를 사용합니다. 처리 경로는 세션의 연동 진
 ```
 
 - `status` 값: `NOT_ENOUGH_REVIEWS`, `READY`, `UNAVAILABLE`
+- `UNAVAILABLE`의 `message`는 두 가지다. AI 호출 실패는 "요약을 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.", AI 키·모델이 설정되지 않은 경우는 "지금은 AI 리뷰 요약을 제공하지 않습니다. 아래 리뷰를 직접 확인해 주세요."다. 캐시된 요약이 있으면 설정과 무관하게 `READY`다.
 - 주요 오류: 404 RESTAURANT_NOT_FOUND. AI 실패는 오류가 아니라 `status: UNAVAILABLE`로 응답합니다.
 
 ---

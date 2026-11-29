@@ -53,6 +53,15 @@ public class HomeController {
             SearchLink.keyword("만두", "만두"), SearchLink.category("짬뽕·중식", "중식"),
             SearchLink.category("돈까스·초밥", "일식"), SearchLink.category("커피·디저트", "카페·디저트"));
 
+    /**
+     * '부산 대표 음식 맛집' 탭. 가게 이름 검색어 또는 카테고리로 고른다. 리뷰·평점과 무관해서 리뷰가 없어도 채워진다.
+     * 운영팀의 품질 평가가 아니라 음식 종류로 묶은 목록이다.
+     */
+    static final List<SearchLink> SIGNATURE = List.of(
+            SearchLink.keyword("돼지국밥", "국밥"), SearchLink.keyword("밀면", "밀면"),
+            SearchLink.category("회·해산물", "해산물"), SearchLink.keyword("만두", "만두"),
+            SearchLink.category("곱창·고기구이", "고기·구이"));
+
     private final RestaurantService restaurantService;
     private final FavoriteService favoriteService;
     private final SiteContentService content;
@@ -74,6 +83,7 @@ public class HomeController {
         List<RestaurantSummary> popular = restaurantService.mostReviewed(POPULAR_COUNT);
         List<Shelf> regionShelves = regionShelves();
         List<Shelf> categoryShelves = categoryShelves(categories);
+        List<Shelf> signatureShelves = signatureShelves(categories);
 
         Set<Long> shownIds = new LinkedHashSet<>();
         latest.forEach(r -> shownIds.add(r.id()));
@@ -86,6 +96,7 @@ public class HomeController {
         model.addAttribute("popular", popular);
         model.addAttribute("regionShelves", regionShelves);
         model.addAttribute("categoryShelves", categoryShelves);
+        model.addAttribute("signatureShelves", signatureShelves);
         model.addAttribute("categories", categories);
         model.addAttribute("districts", DISTRICTS);
         model.addAttribute("suggested", resolve(SUGGESTED, categories));
@@ -123,6 +134,24 @@ public class HomeController {
                     restaurantService.list(category.id(), null, "latest", 0, SHELF_COUNT));
             if (!items.isEmpty()) {
                 shelves.add(new Shelf("category-" + category.id(), category.name(), listUrl(category.id(), null),
+                        items));
+            }
+        }
+        return shelves;
+    }
+
+    private List<Shelf> signatureShelves(List<CategoryResponse> categories) {
+        List<Shelf> shelves = new ArrayList<>();
+        for (SearchLink link : SIGNATURE) {
+            Long categoryId = link.categoryName() == null ? null : categories.stream()
+                    .filter(c -> c.name().equals(link.categoryName())).map(CategoryResponse::id).findFirst().orElse(null);
+            if (link.categoryName() != null && categoryId == null) {
+                continue;
+            }
+            List<RestaurantSummary> items = contentOf(
+                    restaurantService.list(categoryId, link.keyword(), "latest", 0, SHELF_COUNT));
+            if (!items.isEmpty()) {
+                shelves.add(new Shelf("signature-" + shelves.size(), link.label(), listUrl(categoryId, link.keyword()),
                         items));
             }
         }

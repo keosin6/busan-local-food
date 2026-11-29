@@ -33,6 +33,14 @@ public final class SiteContent {
     public record Section(String heading, List<String> paragraphs) {
     }
 
+    /**
+     * 초기 데이터 맛집의 카카오 정보 (content/restaurant-places.json). 카카오 장소 ID로 맛집과 잇는다.
+     * kakaoCategory는 카카오 분류, regionTags는 구·동, foodTags는 음식 종류다. 모두 카카오 응답에서 온 값이다.
+     */
+    public record PlaceInfo(String kakaoPlaceId, String kakaoCategory, List<String> regionTags,
+                            List<String> foodTags) {
+    }
+
     /** 이야기와 이어지는 맛집 목록 조건. keyword(이름·주소 검색)와 category(카테고리 이름) 중 하나 이상을 쓴다. */
     public record Related(String label, String keyword, String category) {
     }
