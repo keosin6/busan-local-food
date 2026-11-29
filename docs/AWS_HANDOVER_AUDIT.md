@@ -169,40 +169,63 @@ Secrets에는 AWS 키를 넣지 않는다. 운영 환경변수(DB 비밀번호, 
 
 서버 (SSM 세션 또는 콘솔)에서 실행한다. 변경 명령은 없다.
 
-```bash
-# 서비스와 유닛
-systemctl list-units --type=service --all | grep -i busan
-systemctl cat busan-food 2>/dev/null
-systemctl status busan-food --no-pager
-systemctl cat busan-local-food 2>/dev/null
+**출력 원칙**: 배포 스크립트 내용, 환경 파일 값, 비밀번호, 토큰은 터미널에 출력하지 않는다. 아래 명령은 파일의 존재, 키 이름, 키워드 포함 여부만 보여 준다. 명령 결과를 그대로 저장소에 붙여 넣지 않는다.
 
-# 배포 스크립트 (내용을 읽기만 한다)
+```bash
+# 서비스 상태 (유닛 파일 본문은 출력하지 않고 경로와 상태만 본다)
+systemctl list-units --type=service --all | grep -i busan
+for svc in busan-food busan-local-food; do
+  echo "== $svc"
+  systemctl show "$svc" -p FragmentPath -p UnitFileState -p ActiveState 2>/dev/null
+  systemctl show "$svc" -p DropInPaths 2>/dev/null
+done
+
+# 유닛의 실행 파일 경로와 환경 파일 경로만 본다 (인자 전체는 출력하지 않는다)
+for f in /etc/systemd/system/busan-food.service /etc/systemd/system/busan-local-food.service; do
+  [ -r "$f" ] || continue
+  echo "== $f"
+  grep -oE '^(User|WorkingDirectory|EnvironmentFile)=[^ ]+' "$f"
+  grep -oE '^ExecStart=[^ ]+' "$f"
+done
+
+# 배포 스크립트: 존재 여부와 파일 종류만 본다 (본문 출력 금지)
 ls -l /usr/local/bin/busan-deploy /usr/local/bin/busan-db-backup 2>/dev/null
-file /usr/local/bin/busan-deploy
-head -n 40 /usr/local/bin/busan-deploy           # SHA 검사, 롤백, 헬스 경로를 확인한다
+file -b /usr/local/bin/busan-deploy 2>/dev/null
 ls -l /opt/busan-local-food/bin 2>/dev/null
 
-# 환경 파일 (값은 출력하지 않는다. 키 이름만 본다)
-ls -l /etc/busan-food /etc/busan-local-food 2>/dev/null
-cut -d= -f1 /etc/busan-food/app.env 2>/dev/null
-cut -d= -f1 /etc/busan-local-food/app.env 2>/dev/null
-cut -d= -f1 /etc/busan-local-food/deploy.env 2>/dev/null
+# 배포 스크립트 기능 확인: 키워드 포함 여부만 출력한다 (줄 내용은 출력하지 않는다).
+# 키워드 포함은 참고 신호일 뿐이다. SHA-256 검증, 헬스 경로, 자동 롤백의 실제 동작은 운영자가 스크립트 본문을 안전한 환경에서 직접 읽어 판단한다.
+SCRIPT=/usr/local/bin/busan-deploy
+if [ -r "$SCRIPT" ]; then
+  for k in sha256 rollback 롤백 /actuator/health; do
+    if grep -qF -- "$k" "$SCRIPT" 2>/dev/null; then echo "키워드 [$k]: 포함"; else echo "키워드 [$k]: 없음"; fi
+  done
+else
+  echo "스크립트 읽기 불가 또는 없음"
+fi
 
-# 데이터와 마운트
+# 환경 파일: 키 이름만 출력한다 (값은 출력하지 않는다)
+for f in /etc/busan-food/app.env /etc/busan-local-food/app.env /etc/busan-local-food/deploy.env; do
+  [ -r "$f" ] || { echo "== $f: 없음 또는 읽기 불가"; continue; }
+  echo "== $f 의 키 이름"
+  grep -oE '^[A-Za-z_][A-Za-z0-9_]*=' "$f" | sed 's/=$//'
+done
+
+# 데이터 볼륨과 MySQL (본문 출력 없이 마운트와 유닛 경로만 본다)
 findmnt /data
-ls -la /data/mysql | head -n 5
-systemctl cat mysql | head -n 40
+ls -la /data/mysql 2>/dev/null | head -n 5
+systemctl show mysql -p FragmentPath -p DropInPaths 2>/dev/null
 ls /etc/systemd/system/mysql.service.d/ 2>/dev/null
 
-# Nginx
-sudo nginx -T 2>/dev/null | grep -n "listen\|proxy_pass\|client_max_body_size"
+# Nginx (설정 전체 대신 관련 지시어만 본다)
+sudo nginx -T 2>/dev/null | grep -E 'listen|proxy_pass|client_max_body_size' | cut -c1-120
 
-# 헬스 경로 (읽기 요청)
-curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/
-curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/actuator/health
+# 헬스 경로 (읽기 요청, 상태 코드만 출력)
+curl -s -o /dev/null -w 'GET / : %{http_code}\n' --max-time 5 http://127.0.0.1:8080/
+curl -s -o /dev/null -w 'GET /actuator/health : %{http_code}\n' --max-time 5 http://127.0.0.1:8080/actuator/health
 ```
 
-IAM과 EC2 (읽기 전용, 리소스 이름은 실제 값으로 바꾼다)
+IAM과 EC2 (읽기 전용, 리소스 이름은 실제 값으로 바꾼다. 출력에는 계정 식별자가 포함되므로 저장소에 붙여 넣지 않는다)
 
 ```bash
 aws iam get-role --role-name <배포 역할 이름> --query 'Role.AssumeRolePolicyDocument'
