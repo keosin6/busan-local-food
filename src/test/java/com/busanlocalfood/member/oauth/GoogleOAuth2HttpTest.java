@@ -170,6 +170,32 @@ class GoogleOAuth2HttpTest {
     }
 
     @Test
+    void 프록시가_HTTPS를_알리면_Google_redirect_uri가_HTTPS_도메인으로_생성된다() throws Exception {
+        MvcResult result = mockMvc.perform(get(START)
+                        .header("Host", "busanlocalfood.duckdns.org")
+                        .header("X-Forwarded-Proto", "https")
+                        .header("X-Forwarded-Host", "busanlocalfood.duckdns.org")
+                        .header("X-Forwarded-Port", "443"))
+                .andExpect(status().isFound())
+                .andReturn();
+
+        String location = result.getResponse().getHeader(HttpHeaders.LOCATION);
+        assertThat(location).startsWith("https://accounts.google.com/").contains("client_id=" + CLIENT_ID)
+                .contains("redirect_uri=https://busanlocalfood.duckdns.org/login/oauth2/code/google")
+                .doesNotContain("redirect_uri=http://");
+    }
+
+    @Test
+    void 프록시_헤더가_없으면_redirect_uri는_요청_그대로_HTTP로_생성된다() throws Exception {
+        MvcResult result = mockMvc.perform(get(START).header("Host", "busanlocalfood.duckdns.org"))
+                .andExpect(status().isFound())
+                .andReturn();
+
+        String location = result.getResponse().getHeader(HttpHeaders.LOCATION);
+        assertThat(location).contains("redirect_uri=http://busanlocalfood.duckdns.org/login/oauth2/code/google");
+    }
+
+    @Test
     void 시작_요청_제한_초과는_429와_Retry_After이고_Google로_리다이렉트하지_않는다() throws Exception {
         when(rateLimit.recordGoogleOAuthRequest(any())).thenReturn(new RateLimitDecision.Limited(120));
 
@@ -238,6 +264,20 @@ class GoogleOAuth2HttpTest {
         @Bean
         ClientIpResolver clientIpResolver() {
             return new ClientIpResolver(List.of("10.0.0.1"));
+        }
+
+        /**
+         * 운영 설정 server.forward-headers-strategy=framework가 등록하는 것과 같은 방식이다.
+         * Boot는 이 필터를 HIGHEST_PRECEDENCE 순서의 FilterRegistrationBean으로 등록하므로 Security보다 먼저 실행된다.
+         */
+        @Bean
+        org.springframework.boot.web.servlet.FilterRegistrationBean<org.springframework.web.filter.ForwardedHeaderFilter>
+                forwardedHeaderFilter() {
+            org.springframework.boot.web.servlet.FilterRegistrationBean<org.springframework.web.filter.ForwardedHeaderFilter> bean =
+                    new org.springframework.boot.web.servlet.FilterRegistrationBean<>(
+                            new org.springframework.web.filter.ForwardedHeaderFilter());
+            bean.setOrder(org.springframework.core.Ordered.HIGHEST_PRECEDENCE);
+            return bean;
         }
     }
 }
