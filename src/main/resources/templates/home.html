@@ -210,7 +210,7 @@
                 <a class="app-more" th:href="@{/policy#photo-credits}">사진 출처</a>
             </div>
             <div class="app-photo-grid">
-                <a th:each="p, st : ${photos}" th:if="${st.index < 8}" class="app-photo-tile" th:href="${p.href()}">
+                <a th:each="p, st : ${photos}" th:if="${st.index < 12}" class="app-photo-tile" th:href="${p.href()}">
                     <img th:src="${p.url()}" th:alt="${p.subject()}" loading="lazy">
                     <span class="app-photo-caption">
                         <span class="app-photo-subject" th:text="${p.subject()}">돼지국밥</span>

@@ -65,8 +65,8 @@
     "title": "어묵의 도시 부산",
     "summary": "시장 골목의 꼬치 어묵부터 반찬 가게의 모둠 어묵까지, 부산 어묵 이야기.",
     "publishedAt": "2026-11-28",
-    "image": null,
-    "imageAlt": null,
+    "image": "eomuk.jpg",
+    "imageAlt": "진열된 부산 어묵",
     "sections": [
       {
         "heading": "항구 도시의 생선 가공품",
@@ -152,8 +152,8 @@
     "title": "기장 바닷가의 곰장어와 장어",
     "summary": "짚불에 구워 먹는 곰장어, 바닷가 마을의 장어구이 이야기.",
     "publishedAt": "2026-11-25",
-    "image": null,
-    "imageAlt": null,
+    "image": "haedong-yonggungsa.jpg",
+    "imageAlt": "기장 해동 용궁사",
     "sections": [
       {
         "heading": "곰장어는 장어가 아니다",
@@ -269,8 +269,8 @@
     "title": "원도심 남포동·광복동 먹거리 산책",
     "summary": "자갈치시장, 국제시장, 부평깡통시장이 이어지는 부산 원도심.",
     "publishedAt": "2026-11-21",
-    "image": "jagalchi.jpg",
-    "imageAlt": "자갈치시장 건물과 거리",
+    "image": "gukje-market.jpg",
+    "imageAlt": "국제시장 골목",
     "sections": [
       {
         "heading": "시장이 이어지는 동네",
@@ -298,8 +298,8 @@
     "title": "부산역 앞 초량, 오래된 중화요리 거리",
     "summary": "부산역 맞은편 초량동 상해거리와 동구의 식당들.",
     "publishedAt": "2026-11-20",
-    "image": null,
-    "imageAlt": null,
+    "image": "busan-station.jpg",
+    "imageAlt": "부산역 지하철 역명판",
     "sections": [
       {
         "heading": "부산역 맞은편",
