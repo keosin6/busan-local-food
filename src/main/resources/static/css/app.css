@@ -11,8 +11,10 @@
     --hk-white: #ffffff;
     --hk-accent: #b4532a;
 
-    /* 서체: 로컬 설치된 한글 서체를 우선 쓴다. 외부 서체는 불러오지 않는다. */
-    --hk-font: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
+    /* 서체: 앱이 직접 서빙하는 Pretendard 가변 서체(SIL OFL 1.1, static/vendor/pretendard). 외부 CDN은 쓰지 않는다.
+       화면에 나오는 글자 범위의 파일만 받는 동적 서브셋이다. 불러오지 못하면 시스템 한글 서체로 대신한다. */
+    --hk-font: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+        "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
 
     --bs-body-font-family: var(--hk-font);
     --bs-body-color: var(--hk-ink);
@@ -29,8 +31,28 @@ body {
     background-color: var(--hk-white);
     color: var(--hk-ink);
     font-family: var(--hk-font);
+    font-weight: 400;
     line-height: 1.65;
     word-break: keep-all;
+    overflow-wrap: break-word;
+    letter-spacing: -0.012em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* 숫자(평점, 날짜, 전화번호)는 폭을 맞춰 줄이 흔들리지 않게 한다 */
+.app-mini-score,
+.app-notice-date,
+.app-photo-credit,
+.card-text {
+    font-variant-numeric: tabular-nums;
+}
+
+.btn,
+.form-control,
+.form-select {
+    font-family: var(--hk-font);
     letter-spacing: -0.01em;
 }
 
