@@ -47,6 +47,23 @@ public interface RestaurantRepository extends JpaRepository<Restaurant, Long>, J
     @Override
     Page<Restaurant> findAll(Specification<Restaurant> spec, Pageable pageable);
 
+    /** 맛집의 카카오 장소 ID. 값이 없거나 맛집이 없으면 비어 있다. 상세 화면의 카카오맵 링크에 쓴다. */
+    @Query("select r.kakaoPlaceId from Restaurant r where r.id = :id")
+    Optional<String> findKakaoPlaceIdById(@Param("id") long id);
+
+    /** 메인 화면 '오늘의 추천'의 후보 ID. 맛집 행 전체가 아니라 ID만 읽는다. */
+    @Query("select r.id from Restaurant r")
+    List<Long> findAllIds();
+
+    /** 고른 ID의 맛집을 카테고리와 함께 한 번에 읽는다. 순서는 호출하는 쪽이 맞춘다. */
+    @EntityGraph(attributePaths = "category")
+    List<Restaurant> findByIdIn(Collection<Long> ids);
+
+    /** 메인 화면 '리뷰가 많은 맛집'. 리뷰 수, 평균 평점, 최근 등록 순이다. */
+    @EntityGraph(attributePaths = "category")
+    List<Restaurant> findByReviewCountGreaterThanOrderByReviewCountDescAverageRatingDescIdDesc(int minReviews,
+                                                                                               Pageable pageable);
+
     long countByMemberId(Long memberId);
 
     long countByCreatedAtGreaterThanEqual(LocalDateTime since);

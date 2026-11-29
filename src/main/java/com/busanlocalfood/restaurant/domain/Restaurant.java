@@ -55,6 +55,13 @@ public class Restaurant {
     @Column(name = "longitude", precision = 10, scale = 7)
     private BigDecimal longitude;
 
+    /**
+     * 카카오 장소 ID (SQL 009). 초기 맛집 데이터(SQL 010)만 값을 가지며 중복 등록 방지 기준이다.
+     * 화면·API 등록과 수정은 이 값을 쓰지 않으므로 JPA가 INSERT·UPDATE하지 않는다.
+     */
+    @Column(name = "kakao_place_id", length = 20, insertable = false, updatable = false)
+    private String kakaoPlaceId;
+
     @Column(name = "average_rating", nullable = false, precision = 2, scale = 1)
     private BigDecimal averageRating = new BigDecimal("0.0");
 
@@ -131,6 +138,7 @@ public class Restaurant {
     public String getDescription() { return description; }
     public BigDecimal getLatitude() { return latitude; }
     public BigDecimal getLongitude() { return longitude; }
+    public String getKakaoPlaceId() { return kakaoPlaceId; }
     public BigDecimal getAverageRating() { return averageRating; }
     public int getReviewCount() { return reviewCount; }
     public LocalDateTime getCreatedAt() { return createdAt; }

@@ -46,6 +46,7 @@ erDiagram
         text description
         decimal latitude "NULL 허용"
         decimal longitude "NULL 허용"
+        varchar kakao_place_id UK "NULL 허용, SQL 009"
         decimal average_rating "0.0 ~ 5.0"
         int review_count
         datetime created_at
@@ -196,6 +197,7 @@ erDiagram
 | description | TEXT | N | | 설명, 최대 2000자 (애플리케이션 검증) |
 | latitude | DECIMAL(10,7) | Y | | 위도 |
 | longitude | DECIMAL(10,7) | Y | | 경도 |
+| kakao_place_id | VARCHAR(20) | Y | | 카카오 장소 ID (SQL 009). 초기 맛집 데이터(SQL 010)만 값을 가진다. 화면·API 등록은 쓰지 않는다 (JPA insertable·updatable = false) |
 | average_rating | DECIMAL(2,1) | N | 0.0 | 평균 평점 |
 | review_count | INT | N | 0 | 리뷰 수 |
 | created_at | DATETIME(6) | N | CURRENT_TIMESTAMP(6) | |
@@ -207,6 +209,7 @@ erDiagram
 - INDEX: `idx_restaurant_created (created_at)` — 메인 최신 맛집
 - INDEX: `idx_restaurant_name (name)` — 이름 검색 보조 (LIKE '%…%'는 풀 스캔이 될 수 있으므로 규모가 커지면 FULLTEXT 검토)
 - CHECK: `average_rating BETWEEN 0 AND 5`, `review_count >= 0`
+- UNIQUE: `uk_restaurant_kakao_place (kakao_place_id)` — 초기 데이터의 중복 등록 방지. NULL은 여러 행이 가질 수 있다 (SQL 009)
 
 > 권한 규칙 (FR-02-03, FR-09-02): 일반 맛집 수정·삭제 API는 `member_id`가 요청자와 같을 때만 허용합니다. 관리자는 F1-09의 관리자 API로만 다른 회원의 맛집을 수정·삭제합니다.
 
@@ -424,7 +427,7 @@ DB 내부 정리는 한 트랜잭션에서 수행하고, S3 삭제는 커밋 후
 - 한 번 적용된 SQL 파일은 수정하지 않습니다. 새 변경은 다음 번호의 파일로 추가합니다. `ddl-auto`는 `none`을 유지합니다.
 - 이번 변경(`member` 컬럼 교체, `storage_delete_task` 추가)은 아직 배포된 DB가 없으므로 초기 스키마에 직접 반영합니다.
 
-### 6.1 수동 SQL 적용 순서 (001~008)
+### 6.1 수동 SQL 적용 순서 (001~010)
 
 | 순서 | 파일 | 내용 | 재실행 |
 |------|------|------|--------|
@@ -436,6 +439,10 @@ DB 내부 정리는 한 트랜잭션에서 수행하고, S3 삭제는 커밋 후
 | 6 | `db/manual/006_create_review.sql` | `review` 생성 (F1-04) | 금지 (이미 테이블이 있으면 실패) |
 | 7 | `db/manual/007_create_ai_review_summary.sql` | `ai_review_summary` 생성 (F1-05) | 금지 (이미 테이블이 있으면 실패) |
 | 8 | `db/manual/008_create_favorite.sql` | `favorite` 생성 (F1-06) | 금지 (이미 테이블이 있으면 실패) |
+| 9 | `db/manual/009_add_restaurant_kakao_place_id.sql` | `restaurant.kakao_place_id`(NULL 허용)와 UNIQUE 추가. 기존 행은 NULL로 남는다 | 금지 (이미 컬럼이 있으면 실패) |
+| 10 | `db/manual/010_seed_busan_restaurants.sql` | 부산 16개 구·군 맛집 128곳 초기 데이터 (카카오 장소 정보 기준, 리뷰·평점 없음). 작성자는 ADMIN 회원, 없으면 가장 먼저 가입한 회원 | 가능 (같은 `kakao_place_id`나 같은 이름·주소가 있으면 건너뜀. 기존 행은 고치거나 지우지 않음) |
+
+- `db/demo/local_demo_data.sql`은 로컬·테스트 DB 전용 시연 데이터다 (시연 회원 7명, 실존하지 않는 가상 가게 3곳과 그 리뷰·찜). 세션 변수 `@hankki_local_demo = 1`을 켜야만 행이 들어가며, 운영 DB에서는 실행하지 않는다. 로컬 순서는 001~009 → 이 파일 → 010이다.
 
 - 적용 전에는 대상 DB를 백업하고 현재 스키마를 확인합니다. 운영 DB는 점검 시간에 적용합니다.
 - 002의 `UUID()`는 버전 1 형식입니다. 시각 정보와 서버 노드 식별 값을 담으므로, 마이그레이션 시점의 한 번 채우는 값으로만 씁니다. 애플리케이션의 신규 `family_id`는 버전 4(난수 기반) UUID를 사용합니다 (2026-11-12 확정, PROGRESS 6.8). 백필 값은 일회성이며 외부 노출 금지 대상입니다.
