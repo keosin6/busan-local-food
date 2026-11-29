@@ -70,6 +70,9 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
         })
 class ScreenRateLimitForwardTest {
 
+    @org.springframework.test.context.bean.override.mockito.MockitoBean
+    private com.busanlocalfood.content.SiteContentService siteContentService;
+
     private static final Pattern CSRF_FIELD = Pattern.compile("name=\"_csrf\" value=\"([^\"]+)\"");
     private static final String FORM = "application/x-www-form-urlencoded";
 

@@ -25,10 +25,15 @@ import com.busanlocalfood.restaurant.repository.RestaurantRepository;
 import com.busanlocalfood.restaurant.repository.RestaurantSearch;
 import com.busanlocalfood.review.repository.ReviewRepository;
 import com.busanlocalfood.review.repository.ReviewSummaryRepository;
+import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Random;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -95,6 +100,46 @@ public class RestaurantService {
     public List<RestaurantSummary> latest(int count) {
         int limit = Math.min(Math.max(count, 1), SIZE_MAX);
         return summaries(restaurants.findByOrderByCreatedAtDescIdDesc(PageRequest.of(0, limit)));
+    }
+
+    /**
+     * 메인 화면 '오늘의 추천 맛집'. 날짜를 씨앗으로 섞어 같은 날에는 같은 맛집을, 날이 바뀌면 다른 맛집을 고른다.
+     * 평점이나 리뷰와 무관한 추천이므로 리뷰가 없는 맛집도 고르게 나온다. 쿼리는 ID 목록, 맛집, 대표 이미지 세 번이다.
+     */
+    @Transactional(readOnly = true)
+    public List<RestaurantSummary> picksOfDay(LocalDate date, int count) {
+        int limit = Math.min(Math.max(count, 1), SIZE_MAX);
+        List<Long> ids = new ArrayList<>(restaurants.findAllIds());
+        if (ids.isEmpty()) {
+            return List.of();
+        }
+        ids.sort(null);
+        Collections.shuffle(ids, new Random(date.toEpochDay()));
+        List<Long> picked = ids.subList(0, Math.min(limit, ids.size()));
+        Map<Long, Restaurant> byId = new HashMap<>();
+        for (Restaurant r : restaurants.findByIdIn(picked)) {
+            byId.put(r.getId(), r);
+        }
+        return summaries(picked.stream().map(byId::get).filter(Objects::nonNull).toList());
+    }
+
+    /** 메인 화면 '리뷰가 많은 맛집'. 리뷰가 하나 이상 있는 맛집만 리뷰 수 순으로 고른다. 없으면 빈 목록이다. */
+    @Transactional(readOnly = true)
+    public List<RestaurantSummary> mostReviewed(int count) {
+        int limit = Math.min(Math.max(count, 1), SIZE_MAX);
+        return summaries(restaurants.findByReviewCountGreaterThanOrderByReviewCountDescAverageRatingDescIdDesc(
+                0, PageRequest.of(0, limit)));
+    }
+
+    /**
+     * 카카오맵 장소 페이지 주소. 초기 데이터(SQL 010)로 들어온 맛집만 카카오 장소 ID가 있다.
+     * ID는 숫자만 허용한다. 값이 없거나 형식이 다르면 비어 있다.
+     */
+    @Transactional(readOnly = true)
+    public Optional<String> kakaoPlaceUrl(long restaurantId) {
+        return restaurants.findKakaoPlaceIdById(restaurantId)
+                .filter(placeId -> placeId.matches("[0-9]{1,20}"))
+                .map(placeId -> "https://place.map.kakao.com/" + placeId);
     }
 
     /** 맛집 목록과 검색 (API_SPEC 4.1). 비회원도 조회한다. 항목마다 대표 이미지 URL을 붙인다. */

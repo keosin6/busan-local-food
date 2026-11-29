@@ -24,7 +24,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
         "spring.datasource.username=test",
         "spring.datasource.password=test-only"
 })
-@Import(SecurityConfig.class)
+@Import({SecurityConfig.class, com.busanlocalfood.content.SiteContentService.class})
 class HomeControllerTest {
 
     @org.springframework.test.context.bean.override.mockito.MockitoBean

@@ -7,6 +7,8 @@
 
 **구현된 맛집 경로:** 화면 `/`, `/restaurants`, `/restaurants/{id}`(공개), `/restaurants/new`와 `/restaurants/{id}/edit`(로그인 필요, 수정은 작성자만), 화면 삭제 `POST /restaurants/{id}/delete`(로그인 필요, 작성자만, 확인 대화상자 포함). API `GET /api/categories`, `GET /api/restaurants`, `GET /api/restaurants/{id}`(공개), `POST /api/restaurants`, `PUT /api/restaurants/{id}`, `DELETE /api/restaurants/{id}`(JWT 필요, 수정·삭제는 작성자만). 이미지는 수정 화면에서 올리고 지우며, API는 `POST /api/restaurants/{id}/images`, `DELETE /api/restaurants/{id}/images/{imageId}`입니다. 리뷰는 맛집 상세 화면에서 쓰고 지우며, API는 `GET·POST /api/restaurants/{id}/reviews`, `DELETE /api/reviews/{reviewId}`입니다. AI 요약은 `GET /api/restaurants/{id}/summary`(공개)입니다.
 
+**콘텐츠 화면 (공개):** 공지사항 `/notices`, 맛집 이야기 `/stories`, 서비스 소개 `/about`, 이용 안내 `/guide`, 고객센터 `/support`, 운영 정책·사진 출처 `/policy`. 글은 `src/main/resources/content/`의 JSON 파일이며 DB 테이블이 아닙니다. 맛집 상세는 카카오 장소 ID가 있으면 카카오맵 링크를 보여 줍니다.
+
 ## 필수 기능
 
 | ID | 기능 | 요약 |
@@ -64,6 +66,7 @@ AUTH_RATE_LIMIT_HMAC_SECRET
 GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET
 AWS_REGION, AWS_S3_BUCKET
 OPENROUTER_API_KEY, OPENROUTER_MODEL
+SITE_CONTACT_EMAIL (선택, 고객센터 화면의 문의 메일. 없으면 문의 안내 상자를 숨김)
 ```
 
 `AWS_REGION`, `AWS_S3_BUCKET`은 S3 이미지 저장소 설정입니다. 둘 중 하나라도 없으면 이미지 업로드와 삭제는 502 `STORAGE_ERROR`로 실패합니다. 자격 증명은 AWS 기본 체인(환경 변수 또는 EC2 인스턴스 역할)을 쓰며 저장소에 두지 않습니다. `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`은 F1-05 AI 리뷰 요약의 실행 설정입니다. 애플리케이션은 Spring AI OpenAI 스타터를 통해 두 값을 읽습니다. 두 값이 모두 설정되면 OpenRouter AI 요약 호출에 사용됩니다. 하나라도 없으면 외부 호출 없이 요약 응답을 `UNAVAILABLE`로 처리하며, 애플리케이션 기동은 실패하지 않습니다.
@@ -143,6 +146,22 @@ mysql --default-character-set=utf8mb4 -u busan -p busan_local_food < db/manual/0
 mysql --default-character-set=utf8mb4 -u busan -p busan_local_food < db/manual/008_create_favorite.sql
 ```
 
+```bash
+mysql --default-character-set=utf8mb4 -u busan -p busan_local_food < db/manual/009_add_restaurant_kakao_place_id.sql
+```
+
+부산 맛집 초기 데이터 128곳(010)은 작성자로 관리자(없으면 가장 먼저 가입한 회원)를 쓰므로 회원이 한 명 이상 있어야 합니다. 여러 번 실행해도 행이 늘지 않습니다.
+
+```bash
+mysql --default-character-set=utf8mb4 -u busan -p busan_local_food < db/manual/010_seed_busan_restaurants.sql
+```
+
+로컬에서 리뷰·찜·AI 요약·관리자 화면까지 시연하려면 010보다 먼저 시연 데이터를 넣습니다. 시연 회원 7명(비밀번호 `hankki-demo-2026`, 관리자 `admin@example.com`)과 실존하지 않는 가상 가게 3곳, 그 가게의 리뷰·찜이 들어갑니다. 세션 변수를 켜야만 들어가며 운영 DB에서는 실행하지 않습니다.
+
+```bash
+mysql --default-character-set=utf8mb4 -u busan -p busan_local_food -e "SET @hankki_local_demo = 1; source db/demo/local_demo_data.sql;"
+```
+
 004는 카테고리 시드(한글)를 넣으므로 반드시 `--default-character-set=utf8mb4`로 실행합니다. 파일 안의 `SET NAMES utf8mb4;`는 이 옵션을 대신하지 않습니다. 빠뜨리면 한글 시드가 깨진 채 저장됩니다.
 
 ### 3. 실행
@@ -162,7 +181,7 @@ mysql --default-character-set=utf8mb4 -u busan -p busan_local_food < db/manual/0
 
 DB 연동 테스트는 기본으로 건너뜁니다. 실행하려면 개발 DB와 분리된 테스트 전용 데이터베이스를 준비합니다.
 
-1. 빈 테스트 DB를 만들고 SQL을 번호 순서대로 한 번씩 적용합니다. 순서는 001 → 002 → 003 → 004 → 005 → 006 → 007 → 008입니다. 004는 한글 카테고리 시드를 넣으므로 반드시 `--default-character-set=utf8mb4`를 붙입니다.
+1. 빈 테스트 DB를 만들고 SQL을 번호 순서대로 한 번씩 적용합니다. 순서는 001 → 002 → 003 → 004 → 005 → 006 → 007 → 008 → 009입니다. 010(초기 맛집 데이터)은 테스트 DB에 넣지 않습니다. `SeedSqlDbTest`가 실행하고 지웁니다. 004는 한글 카테고리 시드를 넣으므로 반드시 `--default-character-set=utf8mb4`를 붙입니다.
 
 ```bash
 mysql -u <사용자> -p <테스트 DB 이름> < db/manual/001_create_member_refresh_token.sql
@@ -173,6 +192,7 @@ mysql --default-character-set=utf8mb4 -u <사용자> -p <테스트 DB 이름> < 
 mysql --default-character-set=utf8mb4 -u <사용자> -p <테스트 DB 이름> < db/manual/006_create_review.sql
 mysql --default-character-set=utf8mb4 -u <사용자> -p <테스트 DB 이름> < db/manual/007_create_ai_review_summary.sql
 mysql --default-character-set=utf8mb4 -u <사용자> -p <테스트 DB 이름> < db/manual/008_create_favorite.sql
+mysql --default-character-set=utf8mb4 -u <사용자> -p <테스트 DB 이름> < db/manual/009_add_restaurant_kakao_place_id.sql
 ```
 
 2. 아래 환경 변수를 지정합니다. `TEST_DB_URL`에는 `characterEncoding=UTF-8`을 빼지 마세요. 빠지면 한글 DB 테스트가 실패합니다.

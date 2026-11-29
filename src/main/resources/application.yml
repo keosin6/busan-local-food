@@ -66,6 +66,9 @@ auth:
 # S3 이미지 저장소 (F1-03). 리전과 버킷은 환경 변수로만 받는다. 자격 증명은 AWS 기본 체인(환경 변수 또는 EC2 인스턴스 역할)을 쓴다.
 # 값이 없으면 이미지 업로드와 삭제는 저장소 오류(502 STORAGE_ERROR)가 되고, 삭제 실패 객체는 storage_delete_task에 남는다.
 app:
+  site:
+    # 고객센터 화면에 보여 줄 문의 메일 주소. 비어 있으면 문의 안내 상자를 숨기고 자주 묻는 질문만 보여 준다.
+    contact-email: ${SITE_CONTACT_EMAIL:}
   ai:
     openrouter:
       base-url: https://openrouter.ai/api/v1

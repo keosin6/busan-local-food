@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('서비스 소개')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<div th:replace="~{fragments/layout :: header}"></div>
+<main class="container py-4 flex-grow-1 app-narrow">
+    <article class="app-article">
+        <p class="app-kicker mb-1">서비스 소개</p>
+        <h1 class="h3 mb-3">부산에서 한 끼, 어디서 먹을까</h1>
+        <p class="lead app-lead">부산 한끼는 부산의 맛집을 동네와 음식 종류로 찾아보고, 리뷰와 찜으로 기록하는 서비스입니다.</p>
+        <h2 class="h5 mt-4">이런 것을 할 수 있어요</h2>
+        <ul>
+            <li>해운대구부터 기장군까지 부산 16개 구·군의 맛집을 지역과 음식 종류로 찾아볼 수 있습니다.</li>
+            <li>다녀온 맛집에는 평점과 리뷰를 남기고, 가고 싶은 맛집은 찜해 둘 수 있습니다.</li>
+            <li>리뷰가 쌓인 맛집은 AI가 리뷰 내용을 짧게 요약해 보여 줍니다.</li>
+            <li>먹고 싶은 음식과 분위기를 적으면 AI가 등록된 맛집 가운데서 추천합니다.</li>
+            <li>돼지국밥, 밀면, 어묵처럼 부산 음식과 동네를 소개하는 맛집 이야기를 읽을 수 있습니다.</li>
+        </ul>
+        <h2 class="h5 mt-4">맛집 정보는 이렇게 모읍니다</h2>
+        <p>가게 이름, 주소, 전화번호, 위치는 카카오 장소 정보를 바탕으로 등록하고, 회원도 직접 맛집을 등록할 수 있습니다.
+            가게의 영업시간과 메뉴는 자주 바뀌므로, 상세 화면의 카카오맵 링크에서 최신 정보를 확인해 주세요.</p>
+        <p>평점과 리뷰는 회원이 남긴 리뷰로만 계산합니다. 부산 한끼는 가게로부터 돈을 받고 순위를 바꾸지 않습니다.</p>
+        <p class="mt-4"><a class="btn btn-primary" th:href="@{/restaurants}">맛집 둘러보기</a>
+            <a class="btn btn-outline-dark ms-1" th:href="@{/guide}">이용 안내</a></p>
+    </article>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

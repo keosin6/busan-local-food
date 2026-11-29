@@ -4,29 +4,72 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="${title} + ' | 부산 한끼'">부산 한끼</title>
+    <meta name="description" content="부산 16개 구·군의 맛집 정보와 리뷰, 부산 음식 이야기를 모은 부산 한끼">
     <link rel="stylesheet" th:href="@{/vendor/bootstrap/css/bootstrap.min.css}">
     <link rel="stylesheet" th:href="@{/css/app.css}">
 </head>
 <body>
-<header th:fragment="header" class="navbar navbar-expand app-header">
-    <div class="container d-flex justify-content-between align-items-center">
+<header th:fragment="header" class="navbar navbar-expand-lg app-header">
+    <div class="container">
         <a class="navbar-brand app-brand" th:href="@{/}">부산 한끼</a>
-        <a class="nav-link app-nav-link p-0" th:href="@{/restaurants}">맛집 목록</a>
-        <div th:if="${!loggedIn}" class="d-flex gap-3">
-            <a class="nav-link app-nav-link p-0" th:href="@{/login}">로그인</a>
-            <a class="nav-link app-nav-link p-0" th:href="@{/signup}">회원가입</a>
+        <button class="navbar-toggler app-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#app-nav"
+                aria-controls="app-nav" aria-expanded="false" aria-label="메뉴 열기">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="app-nav">
+            <nav class="navbar-nav me-auto gap-lg-3 app-main-nav" aria-label="주요 메뉴">
+                <a class="nav-link app-nav-link" th:href="@{/restaurants}">맛집 목록</a>
+                <a class="nav-link app-nav-link" th:href="@{/stories}">맛집 이야기</a>
+                <a class="nav-link app-nav-link" th:href="@{/notices}">공지사항</a>
+                <a class="nav-link app-nav-link" th:href="@{/places/search}">장소 검색</a>
+            </nav>
+            <div th:if="${!loggedIn}" class="d-flex gap-3 py-2 py-lg-0">
+                <a class="nav-link app-nav-link p-0" th:href="@{/login}">로그인</a>
+                <a class="nav-link app-nav-link p-0" th:href="@{/signup}">회원가입</a>
+            </div>
+            <form th:if="${loggedIn}" id="logout-form" th:action="@{/logout}" method="post"
+                  class="d-flex flex-wrap align-items-center gap-3 py-2 py-lg-0 mb-0">
+                <a class="nav-link app-nav-link p-0" th:href="@{/favorites}">찜 목록</a>
+                <a class="nav-link app-nav-link p-0" th:href="@{/recommend}">AI 추천</a>
+                <a class="nav-link app-nav-link p-0" th:href="@{/mypage}">마이페이지</a>
+                <span id="logout-error" class="small text-warning d-none" role="alert"></span>
+                <button type="submit" class="btn btn-sm btn-outline-dark">로그아웃</button>
+            </form>
         </div>
-        <form th:if="${loggedIn}" id="logout-form" th:action="@{/logout}" method="post" class="d-flex align-items-center gap-2 mb-0">
-            <a class="nav-link app-nav-link p-0" th:href="@{/favorites}">찜 목록</a>
-            <a class="nav-link app-nav-link p-0" th:href="@{/recommend}">AI 추천</a>
-            <a class="nav-link app-nav-link p-0" th:href="@{/mypage}">마이페이지</a>
-            <span id="logout-error" class="small text-warning d-none" role="alert"></span>
-            <button type="submit" class="btn btn-sm btn-outline-dark">로그아웃</button>
-        </form>
     </div>
 </header>
-<footer th:fragment="footer" class="app-footer text-center text-muted py-3 border-top">
-    <small>부산 한끼 · 부산 맛집 정보와 리뷰</small>
+<footer th:fragment="footer" class="app-footer mt-5">
+    <div class="container py-5">
+        <div class="row g-4">
+            <div class="col-12 col-lg-4">
+                <p class="app-footer-brand mb-2">부산 한끼</p>
+                <p class="small mb-0">부산 16개 구·군의 맛집 정보와 리뷰, 부산 음식 이야기를 한곳에 모았습니다.</p>
+            </div>
+            <div class="col-6 col-lg-2">
+                <p class="app-footer-title">서비스</p>
+                <ul class="list-unstyled small mb-0">
+                    <li><a th:href="@{/about}">서비스 소개</a></li>
+                    <li><a th:href="@{/guide}">이용 안내</a></li>
+                    <li><a th:href="@{/stories}">맛집 이야기</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <p class="app-footer-title">고객 지원</p>
+                <ul class="list-unstyled small mb-0">
+                    <li><a th:href="@{/notices}">공지사항</a></li>
+                    <li><a th:href="@{/support}">고객센터</a></li>
+                    <li><a th:href="@{/policy}">운영 정책</a></li>
+                </ul>
+            </div>
+            <div class="col-12 col-lg-4">
+                <p class="app-footer-title">정보 출처와 저작권</p>
+                <p class="small mb-1">가게 이름·주소·전화번호·위치 일부는 카카오 장소 정보를 바탕으로 합니다.</p>
+                <p class="small mb-0">음식 사진은 자유 이용 허락(CC) 사진이며 출처는
+                    <a th:href="@{/policy#photo-credits}">사진 출처</a>에 표기했습니다.</p>
+            </div>
+        </div>
+        <p class="small mt-4 mb-0 app-footer-copy">© 부산 한끼. 리뷰의 저작권은 작성한 회원에게 있습니다.</p>
+    </div>
 </footer>
 <div th:fragment="scripts">
     <script th:src="@{/vendor/bootstrap/js/bootstrap.bundle.min.js}"></script>

@@ -126,6 +126,7 @@ public class RestaurantScreenController {
         try {
             RestaurantDetail restaurant = restaurantService.detail(id, viewerId);
             model.addAttribute("restaurant", restaurant);
+            model.addAttribute("kakaoPlaceUrl", restaurantService.kakaoPlaceUrl(id).orElse(null));
             PageResponse<ReviewItem> reviewList = reviewService.list(id, viewerId, Math.max(reviewPage, 0), REVIEW_PAGE_SIZE);
             model.addAttribute("reviews", reviewList.content());
             model.addAttribute("reviewPage", reviewList.page());

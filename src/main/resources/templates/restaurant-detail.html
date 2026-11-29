@@ -39,6 +39,10 @@
         <dd class="col-sm-9" th:if="${restaurant.latitude() != null}"
             th:text="${restaurant.latitude()} + ', ' + ${restaurant.longitude()}">35.1587, 129.1604</dd>
     </dl>
+    <p th:if="${kakaoPlaceUrl != null}" class="small mt-2 mb-0">
+        <a th:href="${kakaoPlaceUrl}" target="_blank" rel="noopener noreferrer"
+           class="app-external-link">카카오맵에서 사진·영업시간 보기 ↗</a>
+    </p>
 
     <section id="favorite" class="mt-3 d-flex flex-wrap align-items-center gap-2" aria-label="찜">
         <div th:if="${favoriteNotice != null}" class="alert alert-info py-2 mb-0 w-100" role="status"

@@ -1,0 +1,52 @@
+package com.busanlocalfood.content;
+
+import java.time.LocalDate;
+import java.util.List;
+
+/**
+ * 공지사항, 맛집 이야기, 사진 출처. DB가 아니라 src/main/resources/content의 JSON 파일에서 읽는다.
+ * 운영팀이 직접 쓰는 글이라 화면에서 고치지 않고, 바꿀 때는 파일을 고쳐 배포한다.
+ */
+public final class SiteContent {
+
+    private SiteContent() {
+    }
+
+    /** 공지사항 한 건. pinned는 목록 위에 고정한다. */
+    public record Notice(int id, String category, String title, LocalDate publishedAt, boolean pinned,
+                         List<String> body) {
+        /** 목록과 메인 화면에 쓰는 첫 문단 일부. */
+        public String preview() {
+            String first = body == null || body.isEmpty() ? "" : body.get(0);
+            return first.length() <= 80 ? first : first.substring(0, 80) + "…";
+        }
+    }
+
+    /** 맛집 이야기 한 편. image는 static/images/content 아래 파일 이름이다. 파일이 없으면 null로 바꿔 쓴다. */
+    public record Story(String slug, String theme, String title, String summary, LocalDate publishedAt,
+                        String image, String imageAlt, List<Section> sections, Related related) {
+        Story withImage(String resolved) {
+            return new Story(slug, theme, title, summary, publishedAt, resolved, imageAlt, sections, related);
+        }
+    }
+
+    public record Section(String heading, List<String> paragraphs) {
+    }
+
+    /** 이야기와 이어지는 맛집 목록 조건. keyword(이름·주소 검색)와 category(카테고리 이름) 중 하나 이상을 쓴다. */
+    public record Related(String label, String keyword, String category) {
+    }
+
+    /**
+     * 자유 라이선스 사진의 출처. file은 static/images/content 아래 파일 이름이다.
+     * subject는 사진 속 음식·장소 이름이다. 특정 가게의 사진이 아니다.
+     * link는 메인 화면에서 누르면 갈 맛집 목록 조건으로, "keyword:국밥"처럼 검색어를 쓰거나
+     * "category:분식"처럼 카테고리 이름을 쓴다. 카테고리 ID는 DB마다 다를 수 있어 이름으로 적는다.
+     */
+    public record PhotoCredit(String file, String subject, String title, String author, String license,
+                              String licenseUrl, String sourceUrl, String link) {
+        public String url() {
+            return SiteContentService.IMAGE_URL + file;
+        }
+    }
+}
