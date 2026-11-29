@@ -195,6 +195,8 @@ mysql --default-character-set=utf8mb4 -u <사용자> -p <테스트 DB 이름> < 
 mysql --default-character-set=utf8mb4 -u <사용자> -p <테스트 DB 이름> < db/manual/009_add_restaurant_kakao_place_id.sql
 ```
 
+DB 연동 테스트는 준비 단계에서 테이블 행을 지우므로 반드시 테스트 전용 DB를 씁니다. `TEST_DB_URL`의 데이터베이스 이름에 `test`가 들어 있지 않으면 테스트가 시작하지 않고 실패합니다(`TestDatabaseGuard`). `SeedSqlDbTest`는 예외적으로 자기가 만든 행만 지웁니다.
+
 2. 아래 환경 변수를 지정합니다. `TEST_DB_URL`에는 `characterEncoding=UTF-8`을 빼지 마세요. 빠지면 한글 DB 테스트가 실패합니다.
 
 ```bash
