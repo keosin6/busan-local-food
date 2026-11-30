@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${notice.title()})}"></head>
+<body class="d-flex flex-column min-vh-100">
+<div th:replace="~{fragments/layout :: header}"></div>
+<main class="container py-4 flex-grow-1 app-narrow">
+    <p class="mb-3"><a th:href="@{/notices}">← 공지사항</a></p>
+    <article class="app-article">
+        <p class="app-kicker mb-1" th:text="${notice.category()}">안내</p>
+        <h1 class="h3 mb-2" th:text="${notice.title()}">공지 제목</h1>
+        <p class="text-muted small mb-4">부산 한끼 운영팀 ·
+            <time th:datetime="${notice.publishedAt()}" th:text="${#temporals.format(notice.publishedAt(), 'yyyy년 M월 d일')}">2026년 11월 30일</time></p>
+        <p th:each="para : ${notice.body()}" th:text="${para}">본문</p>
+    </article>
+    <section class="mt-5" th:unless="${#lists.isEmpty(others)}" aria-labelledby="other-notices">
+        <h2 id="other-notices" class="h6 mb-2">다른 공지</h2>
+        <ul class="app-notice-list">
+            <li th:each="n : ${others}">
+                <a th:href="@{/notices/{id}(id=${n.id()})}">
+                    <span class="app-notice-cat" th:text="${n.category()}">안내</span>
+                    <span class="app-notice-title" th:text="${n.title()}">제목</span>
+                    <span class="app-notice-date" th:text="${#temporals.format(n.publishedAt(), 'yyyy.MM.dd')}">2026.11.30</span>
+                </a>
+            </li>
+        </ul>
+    </section>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

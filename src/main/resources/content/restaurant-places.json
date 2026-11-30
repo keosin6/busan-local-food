@@ -1,0 +1,2154 @@
+[
+ {
+  "kakaoPlaceId": "16722795",
+  "kakaoCategory": "한식 > 국수",
+  "regionTags": [
+   "해운대구",
+   "중동"
+  ],
+  "foodTags": [
+   "국수",
+   "한식"
+  ],
+  "nearestSubway": {
+   "name": "중동역",
+   "line": "부산2호선",
+   "distanceMeters": 468
+  }
+ },
+ {
+  "kakaoPlaceId": "11002178",
+  "kakaoCategory": "한식 > 해물·생선 > 회",
+  "regionTags": [
+   "수영구",
+   "민락동"
+  ],
+  "foodTags": [
+   "회",
+   "해산물"
+  ],
+  "nearestSubway": {
+   "name": "센텀시티역",
+   "line": "부산2호선",
+   "distanceMeters": 1543
+  }
+ },
+ {
+  "kakaoPlaceId": "11913255",
+  "kakaoCategory": "한식 > 육류·고기",
+  "regionTags": [
+   "부산진구",
+   "가야동"
+  ],
+  "foodTags": [
+   "고기구이",
+   "고기·구이"
+  ],
+  "nearestSubway": {
+   "name": "동의대역",
+   "line": "부산2호선",
+   "distanceMeters": 49
+  }
+ },
+ {
+  "kakaoPlaceId": "8532756",
+  "kakaoCategory": "일식 > 돈까스·우동",
+  "regionTags": [
+   "중구",
+   "중앙동2가"
+  ],
+  "foodTags": [
+   "돈가스",
+   "일식"
+  ],
+  "nearestSubway": {
+   "name": "중앙역",
+   "line": "부산1호선",
+   "distanceMeters": 230
+  }
+ },
+ {
+  "kakaoPlaceId": "8055877",
+  "kakaoCategory": "중식 > 중국요리",
+  "regionTags": [
+   "동구",
+   "초량동"
+  ],
+  "foodTags": [
+   "중화요리",
+   "중식"
+  ],
+  "nearestSubway": {
+   "name": "부산역",
+   "line": "부산1호선",
+   "distanceMeters": 216
+  }
+ },
+ {
+  "kakaoPlaceId": "1350070025",
+  "kakaoCategory": "분식",
+  "regionTags": [
+   "동래구",
+   "사직동"
+  ],
+  "foodTags": [
+   "분식"
+  ],
+  "nearestSubway": {
+   "name": "사직역",
+   "line": "부산3호선",
+   "distanceMeters": 531
+  }
+ },
+ {
+  "kakaoPlaceId": "1690966111",
+  "kakaoCategory": "카페 > 테마카페 > 디저트카페",
+  "regionTags": [
+   "남구",
+   "용호동"
+  ],
+  "foodTags": [
+   "디저트",
+   "카페·디저트"
+  ],
+  "nearestSubway": {
+   "name": "경성대.부경대역",
+   "line": "부산2호선",
+   "distanceMeters": 3554
+  }
+ },
+ {
+  "kakaoPlaceId": "21211730",
+  "kakaoCategory": "양식 > 이탈리안",
+  "regionTags": [
+   "연제구",
+   "거제동"
+  ],
+  "foodTags": [
+   "파스타·피자",
+   "양식"
+  ],
+  "nearestSubway": {
+   "name": "거제해맞이역",
+   "line": "동해선",
+   "distanceMeters": 286
+  }
+ },
+ {
+  "kakaoPlaceId": "21537796",
+  "kakaoCategory": "한식 > 국수",
+  "regionTags": [
+   "금정구",
+   "장전동"
+  ],
+  "foodTags": [
+   "국수",
+   "한식"
+  ],
+  "nearestSubway": {
+   "name": "장전역",
+   "line": "부산1호선",
+   "distanceMeters": 287
+  }
+ },
+ {
+  "kakaoPlaceId": "21338641",
+  "kakaoCategory": "한식 > 해물·생선 > 회",
+  "regionTags": [
+   "사하구",
+   "장림동"
+  ],
+  "foodTags": [
+   "회",
+   "해산물"
+  ],
+  "nearestSubway": {
+   "name": "장림역",
+   "line": "부산1호선",
+   "distanceMeters": 1119
+  }
+ },
+ {
+  "kakaoPlaceId": "8285082",
+  "kakaoCategory": "한식 > 육류·고기 > 갈비",
+  "regionTags": [
+   "사상구",
+   "괘법동"
+  ],
+  "foodTags": [
+   "갈비",
+   "고기·구이"
+  ],
+  "nearestSubway": {
+   "name": "사상역",
+   "line": "부산2호선",
+   "distanceMeters": 112
+  }
+ },
+ {
+  "kakaoPlaceId": "628261614",
+  "kakaoCategory": "일식 > 돈까스·우동",
+  "regionTags": [
+   "북구",
+   "만덕동"
+  ],
+  "foodTags": [
+   "돈가스",
+   "일식"
+  ],
+  "nearestSubway": {
+   "name": "만덕역",
+   "line": "부산3호선",
+   "distanceMeters": 479
+  }
+ },
+ {
+  "kakaoPlaceId": "9799644",
+  "kakaoCategory": "중식 > 중국요리",
+  "regionTags": [
+   "강서구",
+   "송정동"
+  ],
+  "foodTags": [
+   "중화요리",
+   "중식"
+  ],
+  "nearestSubway": {
+   "name": "신평역",
+   "line": "부산1호선",
+   "distanceMeters": 9642
+  }
+ },
+ {
+  "kakaoPlaceId": "10969264",
+  "kakaoCategory": "분식",
+  "regionTags": [
+   "기장군",
+   "이천리"
+  ],
+  "foodTags": [
+   "분식"
+  ],
+  "nearestSubway": {
+   "name": "일광역",
+   "line": "동해선",
+   "distanceMeters": 186
+  }
+ },
+ {
+  "kakaoPlaceId": "1815462061",
+  "kakaoCategory": "카페 > 커피전문점",
+  "regionTags": [
+   "영도구",
+   "봉래동2가"
+  ],
+  "foodTags": [
+   "커피",
+   "카페·디저트"
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 737
+  }
+ },
+ {
+  "kakaoPlaceId": "510385750",
+  "kakaoCategory": "양식 > 이탈리안",
+  "regionTags": [
+   "서구",
+   "암남동"
+  ],
+  "foodTags": [
+   "파스타·피자",
+   "양식"
+  ],
+  "nearestSubway": {
+   "name": "자갈치역",
+   "line": "부산1호선",
+   "distanceMeters": 2426
+  }
+ },
+ {
+  "kakaoPlaceId": "16782673",
+  "kakaoCategory": "한식 > 해물·생선 > 회",
+  "regionTags": [
+   "해운대구",
+   "중동"
+  ],
+  "foodTags": [
+   "회",
+   "해산물"
+  ],
+  "nearestSubway": {
+   "name": "중동역",
+   "line": "부산2호선",
+   "distanceMeters": 1176
+  }
+ },
+ {
+  "kakaoPlaceId": "1619739571",
+  "kakaoCategory": "한식 > 육류·고기",
+  "regionTags": [
+   "수영구",
+   "민락동"
+  ],
+  "foodTags": [
+   "고기구이",
+   "고기·구이"
+  ],
+  "nearestSubway": {
+   "name": "광안역",
+   "line": "부산2호선",
+   "distanceMeters": 725
+  }
+ },
+ {
+  "kakaoPlaceId": "1925321572",
+  "kakaoCategory": "일식 > 초밥·롤",
+  "regionTags": [
+   "부산진구",
+   "부전동"
+  ],
+  "foodTags": [
+   "초밥",
+   "일식"
+  ],
+  "nearestSubway": {
+   "name": "서면역",
+   "line": "부산2호선",
+   "distanceMeters": 319
+  }
+ },
+ {
+  "kakaoPlaceId": "11892204",
+  "kakaoCategory": "중식 > 중국요리",
+  "regionTags": [
+   "중구",
+   "부평동1가"
+  ],
+  "foodTags": [
+   "중화요리",
+   "중식"
+  ],
+  "nearestSubway": {
+   "name": "자갈치역",
+   "line": "부산1호선",
+   "distanceMeters": 631
+  }
+ },
+ {
+  "kakaoPlaceId": "10487284",
+  "kakaoCategory": "분식",
+  "regionTags": [
+   "동구",
+   "초량동"
+  ],
+  "foodTags": [
+   "분식"
+  ],
+  "nearestSubway": {
+   "name": "초량역",
+   "line": "부산1호선",
+   "distanceMeters": 642
+  }
+ },
+ {
+  "kakaoPlaceId": "1828170625",
+  "kakaoCategory": "카페",
+  "regionTags": [
+   "동래구",
+   "온천동"
+  ],
+  "foodTags": [
+   "카페",
+   "카페·디저트"
+  ],
+  "nearestSubway": {
+   "name": "온천장역",
+   "line": "부산1호선",
+   "distanceMeters": 610
+  }
+ },
+ {
+  "kakaoPlaceId": "628382970",
+  "kakaoCategory": "양식",
+  "regionTags": [
+   "남구",
+   "대연동"
+  ],
+  "foodTags": [
+   "양식"
+  ],
+  "nearestSubway": {
+   "name": "경성대.부경대역",
+   "line": "부산2호선",
+   "distanceMeters": 200
+  }
+ },
+ {
+  "kakaoPlaceId": "25041331",
+  "kakaoCategory": "한식 > 국수",
+  "regionTags": [
+   "연제구",
+   "거제동"
+  ],
+  "foodTags": [
+   "국수",
+   "한식"
+  ],
+  "nearestSubway": {
+   "name": "교대역",
+   "line": "부산1호선",
+   "distanceMeters": 237
+  }
+ },
+ {
+  "kakaoPlaceId": "1132961229",
+  "kakaoCategory": "한식 > 해물·생선 > 회",
+  "regionTags": [
+   "금정구",
+   "부곡동"
+  ],
+  "foodTags": [
+   "회",
+   "해산물"
+  ],
+  "nearestSubway": {
+   "name": "온천장역",
+   "line": "부산1호선",
+   "distanceMeters": 143
+  }
+ },
+ {
+  "kakaoPlaceId": "1956916825",
+  "kakaoCategory": "한식 > 육류·고기",
+  "regionTags": [
+   "사하구",
+   "하단동"
+  ],
+  "foodTags": [
+   "고기구이",
+   "고기·구이"
+  ],
+  "nearestSubway": {
+   "name": "하단역",
+   "line": "부산1호선",
+   "distanceMeters": 1058
+  }
+ },
+ {
+  "kakaoPlaceId": "575569161",
+  "kakaoCategory": "일식 > 초밥·롤",
+  "regionTags": [
+   "사상구",
+   "괘법동"
+  ],
+  "foodTags": [
+   "초밥",
+   "일식"
+  ],
+  "nearestSubway": {
+   "name": "사상역",
+   "line": "부산2호선",
+   "distanceMeters": 358
+  }
+ },
+ {
+  "kakaoPlaceId": "8792300",
+  "kakaoCategory": "중식 > 중국요리",
+  "regionTags": [
+   "북구",
+   "구포동"
+  ],
+  "foodTags": [
+   "중화요리",
+   "중식"
+  ],
+  "nearestSubway": {
+   "name": "구포역",
+   "line": "부산3호선",
+   "distanceMeters": 131
+  }
+ },
+ {
+  "kakaoPlaceId": "1010120566",
+  "kakaoCategory": "분식",
+  "regionTags": [
+   "강서구",
+   "녹산동"
+  ],
+  "foodTags": [
+   "분식"
+  ],
+  "nearestSubway": {
+   "name": "신평역",
+   "line": "부산1호선",
+   "distanceMeters": 6676
+  }
+ },
+ {
+  "kakaoPlaceId": "760104114",
+  "kakaoCategory": "카페",
+  "regionTags": [
+   "기장군",
+   "시랑리"
+  ],
+  "foodTags": [
+   "카페",
+   "카페·디저트"
+  ],
+  "nearestSubway": {
+   "name": "송정역",
+   "line": "동해선",
+   "distanceMeters": 1066
+  }
+ },
+ {
+  "kakaoPlaceId": "1297760860",
+  "kakaoCategory": "양식",
+  "regionTags": [
+   "영도구",
+   "청학동"
+  ],
+  "foodTags": [
+   "양식"
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 2637
+  }
+ },
+ {
+  "kakaoPlaceId": "9147677",
+  "kakaoCategory": "한식 > 국수",
+  "regionTags": [
+   "서구",
+   "암남동"
+  ],
+  "foodTags": [
+   "국수",
+   "한식"
+  ],
+  "nearestSubway": {
+   "name": "자갈치역",
+   "line": "부산1호선",
+   "distanceMeters": 2466
+  }
+ },
+ {
+  "kakaoPlaceId": "25038747",
+  "kakaoCategory": "한식 > 육류·고기 > 갈비",
+  "regionTags": [
+   "해운대구",
+   "중동"
+  ],
+  "foodTags": [
+   "갈비",
+   "고기·구이"
+  ],
+  "nearestSubway": {
+   "name": "중동역",
+   "line": "부산2호선",
+   "distanceMeters": 593
+  }
+ },
+ {
+  "kakaoPlaceId": "15206679",
+  "kakaoCategory": "일식 > 일식집",
+  "regionTags": [
+   "수영구",
+   "남천동"
+  ],
+  "foodTags": [
+   "일식"
+  ],
+  "nearestSubway": {
+   "name": "남천역",
+   "line": "부산2호선",
+   "distanceMeters": 244
+  }
+ },
+ {
+  "kakaoPlaceId": "25976846",
+  "kakaoCategory": "중식 > 중국요리",
+  "regionTags": [
+   "부산진구",
+   "부전동"
+  ],
+  "foodTags": [
+   "중화요리",
+   "중식"
+  ],
+  "nearestSubway": {
+   "name": "서면역",
+   "line": "부산2호선",
+   "distanceMeters": 520
+  }
+ },
+ {
+  "kakaoPlaceId": "7931954",
+  "kakaoCategory": "분식",
+  "regionTags": [
+   "중구",
+   "남포동3가"
+  ],
+  "foodTags": [
+   "분식"
+  ],
+  "nearestSubway": {
+   "name": "자갈치역",
+   "line": "부산1호선",
+   "distanceMeters": 292
+  }
+ },
+ {
+  "kakaoPlaceId": "1540042655",
+  "kakaoCategory": "카페",
+  "regionTags": [
+   "동구",
+   "초량동"
+  ],
+  "foodTags": [
+   "카페",
+   "카페·디저트"
+  ],
+  "nearestSubway": {
+   "name": "부산역",
+   "line": "부산1호선",
+   "distanceMeters": 254
+  }
+ },
+ {
+  "kakaoPlaceId": "26576854",
+  "kakaoCategory": "양식 > 이탈리안",
+  "regionTags": [
+   "동래구",
+   "온천동"
+  ],
+  "foodTags": [
+   "파스타·피자",
+   "양식"
+  ],
+  "nearestSubway": {
+   "name": "명륜역",
+   "line": "부산1호선",
+   "distanceMeters": 541
+  }
+ },
+ {
+  "kakaoPlaceId": "16697877",
+  "kakaoCategory": "한식 > 국수",
+  "regionTags": [
+   "남구",
+   "대연동"
+  ],
+  "foodTags": [
+   "국수",
+   "한식"
+  ],
+  "nearestSubway": {
+   "name": "대연역",
+   "line": "부산2호선",
+   "distanceMeters": 470
+  }
+ },
+ {
+  "kakaoPlaceId": "1537761036",
+  "kakaoCategory": "한식 > 해물·생선 > 장어",
+  "regionTags": [
+   "연제구",
+   "거제동"
+  ],
+  "foodTags": [
+   "장어",
+   "해산물"
+  ],
+  "nearestSubway": {
+   "name": "거제역",
+   "line": "부산3호선",
+   "distanceMeters": 399
+  }
+ },
+ {
+  "kakaoPlaceId": "15250444",
+  "kakaoCategory": "한식 > 육류·고기",
+  "regionTags": [
+   "금정구",
+   "두구동"
+  ],
+  "foodTags": [
+   "고기구이",
+   "고기·구이"
+  ],
+  "nearestSubway": {
+   "name": "노포역",
+   "line": "부산1호선",
+   "distanceMeters": 1613
+  }
+ },
+ {
+  "kakaoPlaceId": "25448231",
+  "kakaoCategory": "일식 > 돈까스·우동",
+  "regionTags": [
+   "사하구",
+   "괴정동"
+  ],
+  "foodTags": [
+   "돈가스",
+   "일식"
+  ],
+  "nearestSubway": {
+   "name": "괴정역",
+   "line": "부산1호선",
+   "distanceMeters": 157
+  }
+ },
+ {
+  "kakaoPlaceId": "8353680",
+  "kakaoCategory": "중식 > 중국요리",
+  "regionTags": [
+   "사상구",
+   "학장동"
+  ],
+  "foodTags": [
+   "중화요리",
+   "중식"
+  ],
+  "nearestSubway": {
+   "name": "감전역",
+   "line": "부산2호선",
+   "distanceMeters": 2432
+  }
+ },
+ {
+  "kakaoPlaceId": "21425664",
+  "kakaoCategory": "분식",
+  "regionTags": [
+   "북구",
+   "덕천동"
+  ],
+  "foodTags": [
+   "분식"
+  ],
+  "nearestSubway": {
+   "name": "덕천역",
+   "line": "부산3호선",
+   "distanceMeters": 178
+  }
+ },
+ {
+  "kakaoPlaceId": "951210066",
+  "kakaoCategory": "카페",
+  "regionTags": [
+   "강서구",
+   "봉림동"
+  ],
+  "foodTags": [
+   "카페",
+   "카페·디저트"
+  ],
+  "nearestSubway": {
+   "name": "공항역",
+   "line": "부산김해경전철",
+   "distanceMeters": 4332
+  }
+ },
+ {
+  "kakaoPlaceId": "616819781",
+  "kakaoCategory": "양식 > 이탈리안",
+  "regionTags": [
+   "기장군",
+   "신평리"
+  ],
+  "foodTags": [
+   "파스타·피자",
+   "양식"
+  ],
+  "nearestSubway": {
+   "name": "좌천역",
+   "line": "동해선",
+   "distanceMeters": 2470
+  }
+ },
+ {
+  "kakaoPlaceId": "8914478",
+  "kakaoCategory": "한식 > 국수",
+  "regionTags": [
+   "영도구",
+   "영선동2가"
+  ],
+  "foodTags": [
+   "국수",
+   "한식"
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 1477
+  }
+ },
+ {
+  "kakaoPlaceId": "21337418",
+  "kakaoCategory": "한식 > 해물·생선 > 회",
+  "regionTags": [
+   "서구",
+   "충무동1가"
+  ],
+  "foodTags": [
+   "회",
+   "해산물"
+  ],
+  "nearestSubway": {
+   "name": "자갈치역",
+   "line": "부산1호선",
+   "distanceMeters": 153
+  }
+ },
+ {
+  "kakaoPlaceId": "977177107",
+  "kakaoCategory": "일식",
+  "regionTags": [
+   "해운대구",
+   "우동"
+  ],
+  "foodTags": [
+   "일식"
+  ],
+  "nearestSubway": {
+   "name": "해운대역",
+   "line": "부산2호선",
+   "distanceMeters": 215
+  }
+ },
+ {
+  "kakaoPlaceId": "13608856",
+  "kakaoCategory": "중식 > 중국요리",
+  "regionTags": [
+   "수영구",
+   "광안동"
+  ],
+  "foodTags": [
+   "중화요리",
+   "중식"
+  ],
+  "nearestSubway": {
+   "name": "금련산역",
+   "line": "부산2호선",
+   "distanceMeters": 287
+  }
+ },
+ {
+  "kakaoPlaceId": "16222899",
+  "kakaoCategory": "분식",
+  "regionTags": [
+   "부산진구",
+   "개금동"
+  ],
+  "foodTags": [
+   "분식"
+  ],
+  "nearestSubway": {
+   "name": "개금역",
+   "line": "부산2호선",
+   "distanceMeters": 386
+  }
+ },
+ {
+  "kakaoPlaceId": "1230336841",
+  "kakaoCategory": "카페 > 테마카페 > 디저트카페",
+  "regionTags": [
+   "중구",
+   "광복동2가"
+  ],
+  "foodTags": [
+   "디저트",
+   "카페·디저트"
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 226
+  }
+ },
+ {
+  "kakaoPlaceId": "472730548",
+  "kakaoCategory": "양식 > 스테이크·립",
+  "regionTags": [
+   "동구",
+   "수정동"
+  ],
+  "foodTags": [
+   "스테이크",
+   "양식"
+  ],
+  "nearestSubway": {
+   "name": "부산진역",
+   "line": "부산1호선",
+   "distanceMeters": 173
+  }
+ },
+ {
+  "kakaoPlaceId": "11943082",
+  "kakaoCategory": "한식 > 국밥",
+  "regionTags": [
+   "동래구",
+   "사직동"
+  ],
+  "foodTags": [
+   "국밥",
+   "한식"
+  ],
+  "nearestSubway": {
+   "name": "사직역",
+   "line": "부산3호선",
+   "distanceMeters": 116
+  }
+ },
+ {
+  "kakaoPlaceId": "8116757",
+  "kakaoCategory": "한식 > 해물·생선",
+  "regionTags": [
+   "남구",
+   "대연동"
+  ],
+  "foodTags": [
+   "해물",
+   "해산물"
+  ],
+  "nearestSubway": {
+   "name": "대연역",
+   "line": "부산2호선",
+   "distanceMeters": 147
+  }
+ },
+ {
+  "kakaoPlaceId": "17039688",
+  "kakaoCategory": "한식 > 육류·고기 > 갈비",
+  "regionTags": [
+   "연제구",
+   "거제동"
+  ],
+  "foodTags": [
+   "갈비",
+   "고기·구이"
+  ],
+  "nearestSubway": {
+   "name": "거제역",
+   "line": "부산3호선",
+   "distanceMeters": 70
+  }
+ },
+ {
+  "kakaoPlaceId": "704518356",
+  "kakaoCategory": "일식 > 돈까스·우동",
+  "regionTags": [
+   "금정구",
+   "장전동"
+  ],
+  "foodTags": [
+   "돈가스",
+   "일식"
+  ],
+  "nearestSubway": {
+   "name": "부산대역",
+   "line": "부산1호선",
+   "distanceMeters": 477
+  }
+ },
+ {
+  "kakaoPlaceId": "1974809366",
+  "kakaoCategory": "중식 > 중국요리",
+  "regionTags": [
+   "사하구",
+   "하단동"
+  ],
+  "foodTags": [
+   "중화요리",
+   "중식"
+  ],
+  "nearestSubway": {
+   "name": "신평역",
+   "line": "부산1호선",
+   "distanceMeters": 542
+  }
+ },
+ {
+  "kakaoPlaceId": "27504850",
+  "kakaoCategory": "분식",
+  "regionTags": [
+   "사상구",
+   "괘법동"
+  ],
+  "foodTags": [
+   "분식"
+  ],
+  "nearestSubway": {
+   "name": "사상역",
+   "line": "부산2호선",
+   "distanceMeters": 501
+  }
+ },
+ {
+  "kakaoPlaceId": "864159092",
+  "kakaoCategory": "카페 > 테마카페 > 디저트카페",
+  "regionTags": [
+   "북구",
+   "만덕동"
+  ],
+  "foodTags": [
+   "디저트",
+   "카페·디저트"
+  ],
+  "nearestSubway": {
+   "name": "만덕역",
+   "line": "부산3호선",
+   "distanceMeters": 817
+  }
+ },
+ {
+  "kakaoPlaceId": "1514387406",
+  "kakaoCategory": "양식",
+  "regionTags": [
+   "강서구",
+   "명지동"
+  ],
+  "foodTags": [
+   "양식"
+  ],
+  "nearestSubway": {
+   "name": "신평역",
+   "line": "부산1호선",
+   "distanceMeters": 4157
+  }
+ },
+ {
+  "kakaoPlaceId": "885484405",
+  "kakaoCategory": "한식 > 국밥",
+  "regionTags": [
+   "기장군",
+   "매학리"
+  ],
+  "foodTags": [
+   "국밥",
+   "한식"
+  ],
+  "nearestSubway": {
+   "name": "좌천역",
+   "line": "동해선",
+   "distanceMeters": 5844
+  }
+ },
+ {
+  "kakaoPlaceId": "16218132",
+  "kakaoCategory": "한식 > 해물·생선 > 복어",
+  "regionTags": [
+   "영도구",
+   "동삼동"
+  ],
+  "foodTags": [
+   "복어",
+   "해산물"
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 4316
+  }
+ },
+ {
+  "kakaoPlaceId": "776825053",
+  "kakaoCategory": "한식 > 육류·고기 > 삼겹살",
+  "regionTags": [
+   "서구",
+   "암남동"
+  ],
+  "foodTags": [
+   "삼겹살",
+   "고기·구이"
+  ],
+  "nearestSubway": {
+   "name": "자갈치역",
+   "line": "부산1호선",
+   "distanceMeters": 2292
+  }
+ },
+ {
+  "kakaoPlaceId": "11892127",
+  "kakaoCategory": "중식 > 중국요리",
+  "regionTags": [
+   "해운대구",
+   "중동"
+  ],
+  "foodTags": [
+   "중화요리",
+   "중식"
+  ],
+  "nearestSubway": {
+   "name": "해운대역",
+   "line": "부산2호선",
+   "distanceMeters": 382
+  }
+ },
+ {
+  "kakaoPlaceId": "8849564",
+  "kakaoCategory": "분식 > 떡볶이",
+  "regionTags": [
+   "수영구",
+   "남천동"
+  ],
+  "foodTags": [
+   "떡볶이",
+   "분식"
+  ],
+  "nearestSubway": {
+   "name": "금련산역",
+   "line": "부산2호선",
+   "distanceMeters": 355
+  }
+ },
+ {
+  "kakaoPlaceId": "927453678",
+  "kakaoCategory": "카페 > 테마카페 > 디저트카페",
+  "regionTags": [
+   "부산진구",
+   "전포동"
+  ],
+  "foodTags": [
+   "디저트",
+   "카페·디저트"
+  ],
+  "nearestSubway": {
+   "name": "부전역",
+   "line": "부산1호선",
+   "distanceMeters": 305
+  }
+ },
+ {
+  "kakaoPlaceId": "1905426791",
+  "kakaoCategory": "양식",
+  "regionTags": [
+   "중구",
+   "광복동3가"
+  ],
+  "foodTags": [
+   "양식"
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 511
+  }
+ },
+ {
+  "kakaoPlaceId": "12478775",
+  "kakaoCategory": "한식 > 국밥",
+  "regionTags": [
+   "동구",
+   "초량동"
+  ],
+  "foodTags": [
+   "국밥",
+   "한식"
+  ],
+  "nearestSubway": {
+   "name": "부산역",
+   "line": "부산1호선",
+   "distanceMeters": 293
+  }
+ },
+ {
+  "kakaoPlaceId": "53689740",
+  "kakaoCategory": "한식 > 해물·생선 > 회",
+  "regionTags": [
+   "동래구",
+   "명륜동"
+  ],
+  "foodTags": [
+   "회",
+   "해산물"
+  ],
+  "nearestSubway": {
+   "name": "동래역",
+   "line": "부산1호선",
+   "distanceMeters": 360
+  }
+ },
+ {
+  "kakaoPlaceId": "26411049",
+  "kakaoCategory": "한식 > 육류·고기",
+  "regionTags": [
+   "남구",
+   "대연동"
+  ],
+  "foodTags": [
+   "고기구이",
+   "고기·구이"
+  ],
+  "nearestSubway": {
+   "name": "대연역",
+   "line": "부산2호선",
+   "distanceMeters": 225
+  }
+ },
+ {
+  "kakaoPlaceId": "11561405",
+  "kakaoCategory": "일식 > 돈까스·우동",
+  "regionTags": [
+   "연제구",
+   "거제동"
+  ],
+  "foodTags": [
+   "돈가스",
+   "일식"
+  ],
+  "nearestSubway": {
+   "name": "거제역",
+   "line": "동해선",
+   "distanceMeters": 229
+  }
+ },
+ {
+  "kakaoPlaceId": "1720617005",
+  "kakaoCategory": "중식",
+  "regionTags": [
+   "금정구",
+   "장전동"
+  ],
+  "foodTags": [
+   "중화요리",
+   "중식"
+  ],
+  "nearestSubway": {
+   "name": "온천장역",
+   "line": "부산1호선",
+   "distanceMeters": 1063
+  }
+ },
+ {
+  "kakaoPlaceId": "11256682",
+  "kakaoCategory": "분식",
+  "regionTags": [
+   "사하구",
+   "하단동"
+  ],
+  "foodTags": [
+   "분식"
+  ],
+  "nearestSubway": {
+   "name": "하단역",
+   "line": "부산1호선",
+   "distanceMeters": 762
+  }
+ },
+ {
+  "kakaoPlaceId": "537522232",
+  "kakaoCategory": "카페",
+  "regionTags": [
+   "사상구",
+   "괘법동"
+  ],
+  "foodTags": [
+   "카페",
+   "카페·디저트"
+  ],
+  "nearestSubway": {
+   "name": "사상역",
+   "line": "부산2호선",
+   "distanceMeters": 209
+  }
+ },
+ {
+  "kakaoPlaceId": "26524266",
+  "kakaoCategory": "양식 > 이탈리안",
+  "regionTags": [
+   "북구",
+   "화명동"
+  ],
+  "foodTags": [
+   "파스타·피자",
+   "양식"
+  ],
+  "nearestSubway": {
+   "name": "화명역",
+   "line": "부산2호선",
+   "distanceMeters": 646
+  }
+ },
+ {
+  "kakaoPlaceId": "15477091",
+  "kakaoCategory": "한식 > 국수",
+  "regionTags": [
+   "강서구",
+   "대저2동"
+  ],
+  "foodTags": [
+   "국수",
+   "한식"
+  ],
+  "nearestSubway": {
+   "name": "덕두역",
+   "line": "부산김해경전철",
+   "distanceMeters": 261
+  }
+ },
+ {
+  "kakaoPlaceId": "453682966",
+  "kakaoCategory": "한식 > 해물·생선",
+  "regionTags": [
+   "기장군",
+   "삼성리"
+  ],
+  "foodTags": [
+   "해물",
+   "해산물"
+  ],
+  "nearestSubway": {
+   "name": "일광역",
+   "line": "동해선",
+   "distanceMeters": 602
+  }
+ },
+ {
+  "kakaoPlaceId": "262483809",
+  "kakaoCategory": "한식 > 육류·고기",
+  "regionTags": [
+   "영도구",
+   "동삼동"
+  ],
+  "foodTags": [
+   "고기구이",
+   "고기·구이"
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 4625
+  }
+ },
+ {
+  "kakaoPlaceId": "588883328",
+  "kakaoCategory": "일식",
+  "regionTags": [
+   "서구",
+   "서대신동1가"
+  ],
+  "foodTags": [
+   "일식"
+  ],
+  "nearestSubway": {
+   "name": "동대신역",
+   "line": "부산1호선",
+   "distanceMeters": 224
+  }
+ },
+ {
+  "kakaoPlaceId": "20522414",
+  "kakaoCategory": "분식 > 떡볶이",
+  "regionTags": [
+   "해운대구",
+   "우동"
+  ],
+  "foodTags": [
+   "떡볶이",
+   "분식"
+  ],
+  "nearestSubway": {
+   "name": "해운대역",
+   "line": "부산2호선",
+   "distanceMeters": 255
+  }
+ },
+ {
+  "kakaoPlaceId": "1812835877",
+  "kakaoCategory": "카페",
+  "regionTags": [
+   "수영구",
+   "민락동"
+  ],
+  "foodTags": [
+   "카페",
+   "카페·디저트"
+  ],
+  "nearestSubway": {
+   "name": "민락역",
+   "line": "부산2호선",
+   "distanceMeters": 949
+  }
+ },
+ {
+  "kakaoPlaceId": "1927087976",
+  "kakaoCategory": "양식 > 피자",
+  "regionTags": [
+   "부산진구",
+   "부전동"
+  ],
+  "foodTags": [
+   "피자",
+   "양식"
+  ],
+  "nearestSubway": {
+   "name": "서면역",
+   "line": "부산2호선",
+   "distanceMeters": 373
+  }
+ },
+ {
+  "kakaoPlaceId": "23636374",
+  "kakaoCategory": "한식 > 국밥",
+  "regionTags": [
+   "중구",
+   "중앙동1가"
+  ],
+  "foodTags": [
+   "국밥",
+   "한식"
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 319
+  }
+ },
+ {
+  "kakaoPlaceId": "461872122",
+  "kakaoCategory": "한식 > 해물·생선 > 회",
+  "regionTags": [
+   "동구",
+   "범일동"
+  ],
+  "foodTags": [
+   "회",
+   "해산물"
+  ],
+  "nearestSubway": {
+   "name": "범일역",
+   "line": "부산1호선",
+   "distanceMeters": 404
+  }
+ },
+ {
+  "kakaoPlaceId": "1427421810",
+  "kakaoCategory": "한식 > 육류·고기 > 곱창·막창",
+  "regionTags": [
+   "동래구",
+   "명륜동"
+  ],
+  "foodTags": [
+   "곱창",
+   "고기·구이"
+  ],
+  "nearestSubway": {
+   "name": "동래역",
+   "line": "부산1호선",
+   "distanceMeters": 86
+  }
+ },
+ {
+  "kakaoPlaceId": "17264333",
+  "kakaoCategory": "일식 > 돈까스·우동",
+  "regionTags": [
+   "남구",
+   "대연동"
+  ],
+  "foodTags": [
+   "돈가스",
+   "일식"
+  ],
+  "nearestSubway": {
+   "name": "대연역",
+   "line": "부산2호선",
+   "distanceMeters": 98
+  }
+ },
+ {
+  "kakaoPlaceId": "1404724633",
+  "kakaoCategory": "중식 > 중국요리",
+  "regionTags": [
+   "연제구",
+   "연산동"
+  ],
+  "foodTags": [
+   "중화요리",
+   "중식"
+  ],
+  "nearestSubway": {
+   "name": "시청역",
+   "line": "부산1호선",
+   "distanceMeters": 343
+  }
+ },
+ {
+  "kakaoPlaceId": "18717281",
+  "kakaoCategory": "분식",
+  "regionTags": [
+   "금정구",
+   "서동"
+  ],
+  "foodTags": [
+   "분식"
+  ],
+  "nearestSubway": {
+   "name": "서동역",
+   "line": "부산4호선",
+   "distanceMeters": 721
+  }
+ },
+ {
+  "kakaoPlaceId": "1227412268",
+  "kakaoCategory": "카페",
+  "regionTags": [
+   "사하구",
+   "신평동"
+  ],
+  "foodTags": [
+   "카페",
+   "카페·디저트"
+  ],
+  "nearestSubway": {
+   "name": "동매역",
+   "line": "부산1호선",
+   "distanceMeters": 383
+  }
+ },
+ {
+  "kakaoPlaceId": "20955951",
+  "kakaoCategory": "양식 > 피자",
+  "regionTags": [
+   "사상구",
+   "괘법동"
+  ],
+  "foodTags": [
+   "피자",
+   "양식"
+  ],
+  "nearestSubway": {
+   "name": "사상역",
+   "line": "부산김해경전철",
+   "distanceMeters": 150
+  }
+ },
+ {
+  "kakaoPlaceId": "860996763",
+  "kakaoCategory": "한식 > 국밥",
+  "regionTags": [
+   "북구",
+   "화명동"
+  ],
+  "foodTags": [
+   "국밥",
+   "한식"
+  ],
+  "nearestSubway": {
+   "name": "화명역",
+   "line": "부산2호선",
+   "distanceMeters": 431
+  }
+ },
+ {
+  "kakaoPlaceId": "10729458",
+  "kakaoCategory": "한식 > 해물·생선 > 장어",
+  "regionTags": [
+   "강서구",
+   "녹산동"
+  ],
+  "foodTags": [
+   "장어",
+   "해산물"
+  ],
+  "nearestSubway": {
+   "name": "신평역",
+   "line": "부산1호선",
+   "distanceMeters": 6530
+  }
+ },
+ {
+  "kakaoPlaceId": "228943144",
+  "kakaoCategory": "한식 > 육류·고기",
+  "regionTags": [
+   "기장군",
+   "병산리"
+  ],
+  "foodTags": [
+   "고기구이",
+   "고기·구이"
+  ],
+  "nearestSubway": {
+   "name": "좌천역",
+   "line": "동해선",
+   "distanceMeters": 6617
+  }
+ },
+ {
+  "kakaoPlaceId": "1477254839",
+  "kakaoCategory": "일식",
+  "regionTags": [
+   "영도구",
+   "영선동4가"
+  ],
+  "foodTags": [
+   "일식"
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 1769
+  }
+ },
+ {
+  "kakaoPlaceId": "672457112",
+  "kakaoCategory": "중식 > 중국요리",
+  "regionTags": [
+   "서구",
+   "토성동3가"
+  ],
+  "foodTags": [
+   "중화요리",
+   "중식"
+  ],
+  "nearestSubway": {
+   "name": "토성역",
+   "line": "부산1호선",
+   "distanceMeters": 135
+  }
+ },
+ {
+  "kakaoPlaceId": "965653384",
+  "kakaoCategory": "카페 > 커피전문점",
+  "regionTags": [
+   "해운대구",
+   "우동"
+  ],
+  "foodTags": [
+   "커피",
+   "카페·디저트"
+  ],
+  "nearestSubway": {
+   "name": "동백역",
+   "line": "부산2호선",
+   "distanceMeters": 831
+  }
+ },
+ {
+  "kakaoPlaceId": "25505923",
+  "kakaoCategory": "양식 > 피자",
+  "regionTags": [
+   "수영구",
+   "민락동"
+  ],
+  "foodTags": [
+   "피자",
+   "양식"
+  ],
+  "nearestSubway": {
+   "name": "광안역",
+   "line": "부산2호선",
+   "distanceMeters": 704
+  }
+ },
+ {
+  "kakaoPlaceId": "8548900",
+  "kakaoCategory": "한식 > 냉면",
+  "regionTags": [
+   "부산진구",
+   "부전동"
+  ],
+  "foodTags": [
+   "냉면",
+   "한식"
+  ],
+  "nearestSubway": {
+   "name": "부전역",
+   "line": "동해선",
+   "distanceMeters": 456
+  }
+ },
+ {
+  "kakaoPlaceId": "1655271667",
+  "kakaoCategory": "한식 > 해물·생선 > 회",
+  "regionTags": [
+   "중구",
+   "남포동4가"
+  ],
+  "foodTags": [
+   "회",
+   "해산물"
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 167
+  }
+ },
+ {
+  "kakaoPlaceId": "16862998",
+  "kakaoCategory": "한식 > 육류·고기 > 갈비",
+  "regionTags": [
+   "동구",
+   "범일동"
+  ],
+  "foodTags": [
+   "갈비",
+   "고기·구이"
+  ],
+  "nearestSubway": {
+   "name": "범일역",
+   "line": "부산1호선",
+   "distanceMeters": 260
+  }
+ },
+ {
+  "kakaoPlaceId": "596401302",
+  "kakaoCategory": "일식 > 일식집",
+  "regionTags": [
+   "동래구",
+   "명륜동"
+  ],
+  "foodTags": [
+   "일식"
+  ],
+  "nearestSubway": {
+   "name": "동래역",
+   "line": "부산1호선",
+   "distanceMeters": 244
+  }
+ },
+ {
+  "kakaoPlaceId": "26982675",
+  "kakaoCategory": "중식 > 중국요리",
+  "regionTags": [
+   "남구",
+   "대연동"
+  ],
+  "foodTags": [
+   "중화요리",
+   "중식"
+  ],
+  "nearestSubway": {
+   "name": "대연역",
+   "line": "부산2호선",
+   "distanceMeters": 1117
+  }
+ },
+ {
+  "kakaoPlaceId": "23638754",
+  "kakaoCategory": "분식",
+  "regionTags": [
+   "연제구",
+   "거제동"
+  ],
+  "foodTags": [
+   "분식"
+  ],
+  "nearestSubway": {
+   "name": "거제해맞이역",
+   "line": "동해선",
+   "distanceMeters": 489
+  }
+ },
+ {
+  "kakaoPlaceId": "54054644",
+  "kakaoCategory": "카페 > 테마카페 > 디저트카페",
+  "regionTags": [
+   "금정구",
+   "장전동"
+  ],
+  "foodTags": [
+   "디저트",
+   "카페·디저트"
+  ],
+  "nearestSubway": {
+   "name": "부산대역",
+   "line": "부산1호선",
+   "distanceMeters": 159
+  }
+ },
+ {
+  "kakaoPlaceId": "1806565842",
+  "kakaoCategory": "양식 > 햄버거",
+  "regionTags": [
+   "사하구",
+   "감천동"
+  ],
+  "foodTags": [
+   "햄버거",
+   "양식"
+  ],
+  "nearestSubway": {
+   "name": "괴정역",
+   "line": "부산1호선",
+   "distanceMeters": 1194
+  }
+ },
+ {
+  "kakaoPlaceId": "10928210",
+  "kakaoCategory": "한식 > 국밥",
+  "regionTags": [
+   "사상구",
+   "괘법동"
+  ],
+  "foodTags": [
+   "국밥",
+   "한식"
+  ],
+  "nearestSubway": {
+   "name": "괘법르네시떼역",
+   "line": "부산김해경전철",
+   "distanceMeters": 247
+  }
+ },
+ {
+  "kakaoPlaceId": "9955031",
+  "kakaoCategory": "한식 > 해물·생선 > 회",
+  "regionTags": [
+   "북구",
+   "금곡동"
+  ],
+  "foodTags": [
+   "회",
+   "해산물"
+  ],
+  "nearestSubway": {
+   "name": "동원역",
+   "line": "부산2호선",
+   "distanceMeters": 509
+  }
+ },
+ {
+  "kakaoPlaceId": "1091240199",
+  "kakaoCategory": "한식 > 육류·고기 > 삼겹살",
+  "regionTags": [
+   "강서구",
+   "명지동"
+  ],
+  "foodTags": [
+   "삼겹살",
+   "고기·구이"
+  ],
+  "nearestSubway": {
+   "name": "신평역",
+   "line": "부산1호선",
+   "distanceMeters": 3391
+  }
+ },
+ {
+  "kakaoPlaceId": "27578332",
+  "kakaoCategory": "일식 > 돈까스·우동",
+  "regionTags": [
+   "기장군",
+   "대라리"
+  ],
+  "foodTags": [
+   "돈가스",
+   "일식"
+  ],
+  "nearestSubway": {
+   "name": "기장역",
+   "line": "동해선",
+   "distanceMeters": 468
+  }
+ },
+ {
+  "kakaoPlaceId": "334125703",
+  "kakaoCategory": "중식",
+  "regionTags": [
+   "영도구",
+   "남항동1가"
+  ],
+  "foodTags": [
+   "중화요리",
+   "중식"
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 1034
+  }
+ },
+ {
+  "kakaoPlaceId": "17085859",
+  "kakaoCategory": "분식",
+  "regionTags": [
+   "서구",
+   "암남동"
+  ],
+  "foodTags": [
+   "분식"
+  ],
+  "nearestSubway": {
+   "name": "자갈치역",
+   "line": "부산1호선",
+   "distanceMeters": 2176
+  }
+ },
+ {
+  "kakaoPlaceId": "22379193",
+  "kakaoCategory": "양식 > 햄버거",
+  "regionTags": [
+   "해운대구",
+   "중동"
+  ],
+  "foodTags": [
+   "햄버거",
+   "양식"
+  ],
+  "nearestSubway": {
+   "name": "해운대역",
+   "line": "부산2호선",
+   "distanceMeters": 607
+  }
+ },
+ {
+  "kakaoPlaceId": "14635779",
+  "kakaoCategory": "한식 > 국밥",
+  "regionTags": [
+   "수영구",
+   "민락동"
+  ],
+  "foodTags": [
+   "국밥",
+   "한식"
+  ],
+  "nearestSubway": {
+   "name": "동백역",
+   "line": "부산2호선",
+   "distanceMeters": 1353
+  }
+ },
+ {
+  "kakaoPlaceId": "18827055",
+  "kakaoCategory": "한식 > 해물·생선 > 회",
+  "regionTags": [
+   "부산진구",
+   "당감동"
+  ],
+  "foodTags": [
+   "회",
+   "해산물"
+  ],
+  "nearestSubway": {
+   "name": "가야역",
+   "line": "부산2호선",
+   "distanceMeters": 1171
+  }
+ },
+ {
+  "kakaoPlaceId": "7886000",
+  "kakaoCategory": "한식 > 육류·고기 > 곱창·막창",
+  "regionTags": [
+   "중구",
+   "남포동6가"
+  ],
+  "foodTags": [
+   "곱창",
+   "고기·구이"
+  ],
+  "nearestSubway": {
+   "name": "자갈치역",
+   "line": "부산1호선",
+   "distanceMeters": 93
+  }
+ },
+ {
+  "kakaoPlaceId": "11508847",
+  "kakaoCategory": "일식 > 돈까스·우동",
+  "regionTags": [
+   "동구",
+   "초량동"
+  ],
+  "foodTags": [
+   "돈가스",
+   "일식"
+  ],
+  "nearestSubway": {
+   "name": "부산역",
+   "line": "부산1호선",
+   "distanceMeters": 361
+  }
+ },
+ {
+  "kakaoPlaceId": "10101849",
+  "kakaoCategory": "중식 > 중국요리",
+  "regionTags": [
+   "동래구",
+   "칠산동"
+  ],
+  "foodTags": [
+   "중화요리",
+   "중식"
+  ],
+  "nearestSubway": {
+   "name": "낙민역",
+   "line": "부산4호선",
+   "distanceMeters": 181
+  }
+ },
+ {
+  "kakaoPlaceId": "25974205",
+  "kakaoCategory": "분식",
+  "regionTags": [
+   "남구",
+   "용호동"
+  ],
+  "foodTags": [
+   "분식"
+  ],
+  "nearestSubway": {
+   "name": "경성대.부경대역",
+   "line": "부산2호선",
+   "distanceMeters": 2879
+  }
+ },
+ {
+  "kakaoPlaceId": "1780494946",
+  "kakaoCategory": "카페",
+  "regionTags": [
+   "연제구",
+   "연산동"
+  ],
+  "foodTags": [
+   "카페",
+   "카페·디저트"
+  ],
+  "nearestSubway": {
+   "name": "연산역",
+   "line": "부산3호선",
+   "distanceMeters": 490
+  }
+ },
+ {
+  "kakaoPlaceId": "12811824",
+  "kakaoCategory": "양식 > 이탈리안",
+  "regionTags": [
+   "금정구",
+   "장전동"
+  ],
+  "foodTags": [
+   "파스타·피자",
+   "양식"
+  ],
+  "nearestSubway": {
+   "name": "부산대역",
+   "line": "부산1호선",
+   "distanceMeters": 441
+  }
+ },
+ {
+  "kakaoPlaceId": "13108935",
+  "kakaoCategory": "한식 > 냉면",
+  "regionTags": [
+   "사하구",
+   "하단동"
+  ],
+  "foodTags": [
+   "냉면",
+   "한식"
+  ],
+  "nearestSubway": {
+   "name": "하단역",
+   "line": "부산1호선",
+   "distanceMeters": 298
+  }
+ },
+ {
+  "kakaoPlaceId": "471534691",
+  "kakaoCategory": "한식 > 해물·생선 > 회",
+  "regionTags": [
+   "사상구",
+   "괘법동"
+  ],
+  "foodTags": [
+   "회",
+   "해산물"
+  ],
+  "nearestSubway": {
+   "name": "괘법르네시떼역",
+   "line": "부산김해경전철",
+   "distanceMeters": 406
+  }
+ },
+ {
+  "kakaoPlaceId": "7975461",
+  "kakaoCategory": "한식 > 육류·고기",
+  "regionTags": [
+   "북구",
+   "덕천동"
+  ],
+  "foodTags": [
+   "고기구이",
+   "고기·구이"
+  ],
+  "nearestSubway": {
+   "name": "덕천역",
+   "line": "부산3호선",
+   "distanceMeters": 153
+  }
+ },
+ {
+  "kakaoPlaceId": "2000501588",
+  "kakaoCategory": "일식",
+  "regionTags": [
+   "강서구",
+   "대저2동"
+  ],
+  "foodTags": [
+   "일식"
+  ],
+  "nearestSubway": {
+   "name": "서부산유통지구역",
+   "line": "부산김해경전철",
+   "distanceMeters": 72
+  }
+ },
+ {
+  "kakaoPlaceId": "1208949473",
+  "kakaoCategory": "중식 > 중국요리",
+  "regionTags": [
+   "기장군",
+   "연화리"
+  ],
+  "foodTags": [
+   "중화요리",
+   "중식"
+  ],
+  "nearestSubway": {
+   "name": "오시리아역",
+   "line": "동해선",
+   "distanceMeters": 2918
+  }
+ },
+ {
+  "kakaoPlaceId": "18887285",
+  "kakaoCategory": "분식",
+  "regionTags": [
+   "영도구",
+   "동삼동"
+  ],
+  "foodTags": [
+   "분식"
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 4168
+  }
+ },
+ {
+  "kakaoPlaceId": "930899574",
+  "kakaoCategory": "카페 > 테마카페 > 디저트카페",
+  "regionTags": [
+   "서구",
+   "서대신동2가"
+  ],
+  "foodTags": [
+   "디저트",
+   "카페·디저트"
+  ],
+  "nearestSubway": {
+   "name": "서대신역",
+   "line": "부산1호선",
+   "distanceMeters": 117
+  }
+ }
+]

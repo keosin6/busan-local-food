@@ -55,7 +55,8 @@ import org.springframework.test.web.servlet.MockMvc;
         "spring.datasource.username=test",
         "spring.datasource.password=test-only"
 })
-@Import({SecurityConfig.class, GlobalExceptionHandler.class, JwtConfig.class, TimeConfig.class})
+@Import({SecurityConfig.class, GlobalExceptionHandler.class, JwtConfig.class, TimeConfig.class,
+        com.busanlocalfood.content.SiteContentService.class})
 class HomePageHttpTest {
 
     @org.springframework.test.context.bean.override.mockito.MockitoBean
@@ -211,5 +212,40 @@ class HomePageHttpTest {
         mockMvc.perform(get("/").param("favorite", "added"))
                 .andExpect(status().isOk())
                 .andExpect(content().string(containsString("찜 목록에 추가했습니다.")));
+    }
+
+    @Test
+    void 메인_화면은_추천_지역_음식_이야기_공지_구역을_차례로_보여준다() throws Exception {
+        when(restaurantService.latest(anyInt())).thenReturn(List.of(summary(1L, "최근 맛집", null)));
+        when(restaurantService.picksOfDay(org.mockito.ArgumentMatchers.any(), anyInt()))
+                .thenReturn(List.of(summary(11L, "오늘의 맛집", null)));
+        when(restaurantService.mostReviewed(anyInt())).thenReturn(List.of(summary(12L, "리뷰 많은 맛집", null)));
+        when(restaurantService.list(org.mockito.ArgumentMatchers.any(), org.mockito.ArgumentMatchers.any(),
+                eq("latest"), eq(0), anyInt())).thenReturn(new com.busanlocalfood.restaurant.dto.RestaurantDtos
+                .PageResponse<>(List.of(summary(13L, "동네 맛집", null)), 0, 8, 1, 1));
+
+        String html = mockMvc.perform(get("/")).andExpect(status().isOk())
+                .andReturn().getResponse().getContentAsString();
+
+        assertThat(html).contains("오늘의 추천 맛집", "오늘의 맛집", "부산 인기 맛집", "리뷰 많은 맛집",
+                "지역별 추천 맛집", "음식 종류별 맛집", "동네 맛집", "부산 맛집 이야기", "공지사항", "추천 검색어",
+                "href=\"/restaurants?keyword=%ED%95%B4%EC%9A%B4%EB%8C%80%EA%B5%AC\"", "class=\"app-banner\"");
+        assertThat(html.indexOf("오늘의 추천 맛집")).isLessThan(html.indexOf("지역별 추천 맛집"));
+        assertThat(html.indexOf("지역별 추천 맛집")).isLessThan(html.indexOf("최근 등록된 맛집"));
+        assertThat(html.indexOf("최근 등록된 맛집")).isLessThan(html.indexOf("부산 맛집 이야기"));
+        assertThat(html).doesNotContain("샘플", "시연용", "테스트 데이터");
+    }
+
+    @Test
+    void 리뷰가_없으면_인기_맛집_구역을_숨기고_대표_음식_구역은_그대로_보인다() throws Exception {
+        when(restaurantService.mostReviewed(anyInt())).thenReturn(List.of());
+        when(restaurantService.list(org.mockito.ArgumentMatchers.isNull(), eq("밀면"), eq("latest"), eq(0), anyInt()))
+                .thenReturn(new com.busanlocalfood.restaurant.dto.RestaurantDtos.PageResponse<>(
+                        List.of(summary(21L, "리뷰 없는 밀면집", null)), 0, 8, 1, 1));
+        mockMvc.perform(get("/"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(not(containsString("부산 인기 맛집"))))
+                .andExpect(content().string(containsString("부산 대표 음식 맛집")))
+                .andExpect(content().string(containsString("리뷰 없는 밀면집")));
     }
 }

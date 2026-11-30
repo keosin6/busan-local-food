@@ -24,7 +24,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
         "spring.datasource.username=test",
         "spring.datasource.password=test-only"
 })
-@Import(SecurityConfig.class)
+@Import({SecurityConfig.class, com.busanlocalfood.content.SiteContentService.class})
 class HomeControllerTest {
 
     @org.springframework.test.context.bean.override.mockito.MockitoBean
@@ -82,7 +82,8 @@ class HomeControllerTest {
                 .andExpect(content().string(containsString("/vendor/bootstrap/css/bootstrap.min.css")))
                 .andExpect(content().string(containsString("/vendor/bootstrap/js/bootstrap.bundle.min.js")))
                 .andExpect(content().string(containsString("/css/app.css")))
-                .andExpect(content().string(containsString("/js/app.js")));
+                .andExpect(content().string(containsString("/js/app.js")))
+                .andExpect(content().string(containsString("/vendor/pretendard/pretendardvariable-dynamic-subset.css")));
     }
 
     @Test
@@ -91,5 +92,8 @@ class HomeControllerTest {
         mockMvc.perform(get("/vendor/bootstrap/js/bootstrap.bundle.min.js")).andExpect(status().isOk());
         mockMvc.perform(get("/css/app.css")).andExpect(status().isOk());
         mockMvc.perform(get("/js/app.js")).andExpect(status().isOk());
+        mockMvc.perform(get("/vendor/pretendard/pretendardvariable-dynamic-subset.css")).andExpect(status().isOk());
+        mockMvc.perform(get("/vendor/pretendard/woff2-dynamic-subset/PretendardVariable.subset.0.woff2"))
+                .andExpect(status().isOk());
     }
 }

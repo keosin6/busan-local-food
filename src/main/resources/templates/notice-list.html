@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('공지사항')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<div th:replace="~{fragments/layout :: header}"></div>
+<main class="container py-4 flex-grow-1 app-narrow">
+    <p class="app-kicker mb-1">고객 지원</p>
+    <h1 class="h3 mb-4">공지사항</h1>
+    <p th:if="${#lists.isEmpty(notices)}" class="text-muted">등록된 공지사항이 없습니다.</p>
+    <ul class="app-notice-list app-notice-list-lg" th:unless="${#lists.isEmpty(notices)}">
+        <li th:each="n : ${notices}" th:classappend="${n.pinned()} ? 'is-pinned'">
+            <a th:href="@{/notices/{id}(id=${n.id()})}">
+                <span class="app-notice-cat" th:text="${n.pinned()} ? '고정 · ' + ${n.category()} : ${n.category()}">안내</span>
+                <span class="app-notice-main">
+                    <span class="app-notice-title" th:text="${n.title()}">공지 제목</span>
+                    <span class="app-notice-preview" th:text="${n.preview()}">미리 보기</span>
+                </span>
+                <span class="app-notice-date" th:text="${#temporals.format(n.publishedAt(), 'yyyy.MM.dd')}">2026.11.30</span>
+            </a>
+        </li>
+    </ul>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

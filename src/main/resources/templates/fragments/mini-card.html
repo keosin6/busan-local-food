@@ -1,0 +1,25 @@
+<!-- 메인 화면 가로 목록과 이야기 상세에 쓰는 작은 맛집 카드. 호출하는 곳은 r(RestaurantSummary)을 넘긴다.
+     사진이 없으면 카테고리 이름을 쓴 대체 표시를 보여 준다. 다른 가게의 사진을 대신 쓰지 않는다. -->
+<a th:fragment="card(r)" class="app-mini-card" th:href="@{/restaurants/{id}(id=${r.id()})}">
+    <div class="app-mini-photo">
+        <img th:if="${r.thumbnailUrl() != null}" th:src="${r.thumbnailUrl()}" th:alt="${r.name()} + ' 사진'"
+             loading="lazy">
+        <div th:unless="${r.thumbnailUrl() != null}"
+             th:class="'app-ph app-ph-' + ${r.category().id() % 6}" aria-hidden="true">
+            <span class="app-ph-label" th:text="${r.category().name()}">한식</span>
+        </div>
+    </div>
+    <div class="app-mini-body">
+        <p class="app-mini-meta mb-1">
+            <span th:text="${#strings.substringBefore(#strings.substringAfter(r.address(), ' '), ' ')}">해운대구</span>
+            · <span th:text="${r.category().name()}">한식</span>
+        </p>
+        <p class="app-mini-name mb-1" th:text="${r.name()}">맛집 이름</p>
+        <p class="app-mini-score mb-0" th:if="${r.reviewCount() > 0}">
+            <span class="app-star" aria-hidden="true">★</span>
+            <span th:text="${r.averageRating()}">4.5</span>
+            <span class="text-muted">· 리뷰 <span th:text="${r.reviewCount()}">3</span></span>
+        </p>
+        <p class="app-mini-score text-muted mb-0" th:unless="${r.reviewCount() > 0}">첫 리뷰를 기다려요</p>
+    </div>
+</a>

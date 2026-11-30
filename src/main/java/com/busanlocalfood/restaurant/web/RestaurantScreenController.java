@@ -2,6 +2,7 @@ package com.busanlocalfood.restaurant.web;
 
 import com.busanlocalfood.global.exception.BusinessException;
 import com.busanlocalfood.global.exception.ErrorCode;
+import com.busanlocalfood.content.SiteContentService;
 import com.busanlocalfood.favorite.service.FavoriteService;
 import com.busanlocalfood.favorite.web.FavoriteNotices;
 import com.busanlocalfood.member.web.ScreenSession;
@@ -47,13 +48,16 @@ public class RestaurantScreenController {
     private final ReviewService reviewService;
     private final ReviewSummaryService reviewSummaryService;
     private final FavoriteService favoriteService;
+    private final SiteContentService siteContent;
 
     public RestaurantScreenController(RestaurantService restaurantService, ReviewService reviewService,
-                                      ReviewSummaryService reviewSummaryService, FavoriteService favoriteService) {
+                                      ReviewSummaryService reviewSummaryService, FavoriteService favoriteService,
+                                      SiteContentService siteContent) {
         this.restaurantService = restaurantService;
         this.reviewService = reviewService;
         this.reviewSummaryService = reviewSummaryService;
         this.favoriteService = favoriteService;
+        this.siteContent = siteContent;
     }
 
     /** `/`와 `/restaurants`의 목록 화면. HomeController도 이 메서드를 쓴다. */
@@ -126,6 +130,10 @@ public class RestaurantScreenController {
         try {
             RestaurantDetail restaurant = restaurantService.detail(id, viewerId);
             model.addAttribute("restaurant", restaurant);
+            // 초기 데이터 맛집만 카카오 장소 ID가 있다. 카카오맵 링크와 카카오 분류·태그를 함께 보여 준다.
+            String kakaoPlaceId = restaurantService.kakaoPlaceId(id).orElse(null);
+            model.addAttribute("kakaoPlaceUrl", kakaoPlaceId == null ? null : "https://place.map.kakao.com/" + kakaoPlaceId);
+            model.addAttribute("placeInfo", siteContent == null ? null : siteContent.place(kakaoPlaceId).orElse(null));
             PageResponse<ReviewItem> reviewList = reviewService.list(id, viewerId, Math.max(reviewPage, 0), REVIEW_PAGE_SIZE);
             model.addAttribute("reviews", reviewList.content());
             model.addAttribute("reviewPage", reviewList.page());

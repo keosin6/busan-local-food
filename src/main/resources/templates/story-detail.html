@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${story.title()})}"></head>
+<body class="d-flex flex-column min-vh-100">
+<div th:replace="~{fragments/layout :: header}"></div>
+<main class="flex-grow-1">
+    <div class="container py-4 app-narrow">
+        <p class="mb-3"><a th:href="@{/stories}">← 맛집 이야기</a></p>
+        <article class="app-article">
+            <p class="app-kicker mb-1" th:text="${story.theme()}">주제</p>
+            <h1 class="h2 mb-2" th:text="${story.title()}">제목</h1>
+            <p class="lead app-lead" th:text="${story.summary()}">요약</p>
+            <p class="text-muted small mb-4">부산 한끼 에디터 ·
+                <time th:datetime="${story.publishedAt()}" th:text="${#temporals.format(story.publishedAt(), 'yyyy년 M월 d일')}">2026년 11월 30일</time></p>
+            <figure th:if="${story.image() != null}" class="app-figure">
+                <img th:src="${story.image()}" th:alt="${story.imageAlt()}">
+                <figcaption th:if="${credit != null}" class="small text-muted mt-1">
+                    사진: <a th:href="${credit.sourceUrl()}" target="_blank" rel="noopener noreferrer" th:text="${credit.author()}">작성자</a>,
+                    <a th:href="${credit.licenseUrl()}" target="_blank" rel="noopener noreferrer" th:text="${credit.license()}">CC BY</a>
+                    (Wikimedia Commons)
+                </figcaption>
+            </figure>
+            <section th:each="sec : ${story.sections()}">
+                <h2 class="h5 mt-4" th:text="${sec.heading()}">소제목</h2>
+                <p th:each="para : ${sec.paragraphs()}" th:text="${para}">본문</p>
+            </section>
+        </article>
+    </div>
+
+    <section class="container app-section" th:if="${related != null}" aria-labelledby="related-title">
+        <div class="app-section-head">
+            <div>
+                <h2 id="related-title" class="app-section-title" th:text="${related.label()}">관련 맛집</h2>
+                <p class="app-section-sub">부산 한끼에 등록된 맛집으로 이어집니다</p>
+            </div>
+            <a class="app-more" th:href="${relatedUrl}">모두 보기</a>
+        </div>
+        <p th:if="${#lists.isEmpty(relatedRestaurants)}" class="text-muted small">아직 이어지는 맛집이 없습니다.</p>
+        <div class="app-shelf" th:unless="${#lists.isEmpty(relatedRestaurants)}">
+            <th:block th:each="r : ${relatedRestaurants}">
+                <th:block th:replace="~{fragments/mini-card :: card(${r})}"></th:block>
+            </th:block>
+        </div>
+    </section>
+
+    <section class="container app-section" th:unless="${#lists.isEmpty(others)}" aria-labelledby="more-stories">
+        <div class="app-section-head">
+            <h2 id="more-stories" class="app-section-title">다른 이야기</h2>
+            <a class="app-more" th:href="@{/stories}">모두 보기</a>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+            <div class="col" th:each="s : ${others}">
+                <a class="app-story-card" th:href="@{/stories/{slug}(slug=${s.slug()})}">
+                    <div class="app-story-body">
+                        <p class="app-story-theme mb-1" th:text="${s.theme()}">주제</p>
+                        <p class="app-story-title mb-1" th:text="${s.title()}">제목</p>
+                        <p class="app-story-summary mb-0" th:text="${s.summary()}">요약</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

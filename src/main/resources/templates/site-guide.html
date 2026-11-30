@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('이용 안내')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<div th:replace="~{fragments/layout :: header}"></div>
+<main class="container py-4 flex-grow-1 app-narrow">
+    <article class="app-article">
+        <p class="app-kicker mb-1">이용 안내</p>
+        <h1 class="h3 mb-4">부산 한끼 이용 방법</h1>
+        <ol class="app-steps">
+            <li>
+                <p class="fw-bold mb-1">맛집 찾기</p>
+                <p class="mb-0">메인 화면의 검색창에 가게 이름이나 동네 이름을 입력하거나, 지역·음식 종류 메뉴를 눌러 맛집 목록을 봅니다.
+                    목록에서는 최신순과 평점순으로 정렬할 수 있습니다.</p>
+            </li>
+            <li>
+                <p class="fw-bold mb-1">회원가입과 로그인</p>
+                <p class="mb-0">이메일로 가입하거나 Google 계정으로 로그인할 수 있습니다. 로그인하면 리뷰, 찜, 맛집 등록, AI 추천을 쓸 수 있습니다.</p>
+            </li>
+            <li>
+                <p class="fw-bold mb-1">리뷰 남기기</p>
+                <p class="mb-0">맛집 상세 화면 아래에서 1~5점의 평점과 리뷰를 남깁니다. 맛집마다 한 번만 쓸 수 있고, 내 리뷰는 직접 지울 수 있습니다.</p>
+            </li>
+            <li>
+                <p class="fw-bold mb-1">찜하기</p>
+                <p class="mb-0">카드나 상세 화면의 찜 버튼을 누르면 '찜 목록'에 모입니다.</p>
+            </li>
+            <li>
+                <p class="fw-bold mb-1">맛집 등록</p>
+                <p class="mb-0">부산 한끼에 없는 가게는 로그인 후 맛집 목록의 등록 버튼으로 직접 올릴 수 있습니다. 등록한 맛집은 본인만 고치거나 지울 수 있습니다.</p>
+            </li>
+            <li>
+                <p class="fw-bold mb-1">AI 추천</p>
+                <p class="mb-0">상단의 'AI 추천'에서 먹고 싶은 음식과 분위기를 적으면, 등록된 맛집 가운데 최대 5곳을 추천 이유와 함께 보여 줍니다.</p>
+            </li>
+        </ol>
+        <p class="mt-4">더 궁금한 점은 <a th:href="@{/support}">고객센터</a>의 자주 묻는 질문을 확인해 주세요.</p>
+    </article>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

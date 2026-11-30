@@ -4,51 +4,310 @@
 <body class="d-flex flex-column min-vh-100">
 <div th:replace="~{fragments/layout :: header}"></div>
 
-<main class="container py-4 flex-grow-1">
-    <section class="app-hero p-4 p-md-5 mb-5" aria-labelledby="home-title">
-        <p class="app-kicker mb-2">부산 맛집 · 리뷰 · AI 추천</p>
-        <h1 id="home-title" class="h2 fw-bold mb-3">부산 맛집을 찾아보세요</h1>
-        <p class="text-muted mb-3">부산의 맛집을 등록하고, 리뷰와 찜으로 기록하며, AI 추천으로 골라 볼 수 있습니다.</p>
-        <form method="get" th:action="@{/restaurants}" role="search" class="row g-2">
-            <div class="col-12 col-md-9">
-                <label for="home-keyword" class="visually-hidden">맛집 검색</label>
-                <input type="search" class="form-control form-control-lg" id="home-keyword" name="keyword"
-                       maxlength="50" placeholder="맛집 이름 또는 주소로 검색">
-            </div>
-            <div class="col-12 col-md-3 d-grid">
-                <button type="submit" class="btn btn-primary btn-lg">검색</button>
-            </div>
-        </form>
-    </section>
+<a th:if="${bannerNotice != null}" class="app-banner" th:href="@{/notices/{id}(id=${bannerNotice.id()})}">
+    <span class="container d-flex align-items-center gap-2">
+        <span class="app-banner-tag" th:text="${bannerNotice.category()}">안내</span>
+        <span class="app-banner-text" th:text="${bannerNotice.title()}">공지 제목</span>
+        <span class="ms-auto d-none d-sm-inline small">자세히 보기 →</span>
+    </span>
+</a>
 
-    <section class="mb-4" aria-labelledby="category-title">
-        <h2 id="category-title" class="h5 mb-3">카테고리별 탐색</h2>
-        <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-outline-dark btn-sm" th:each="c : ${categories}"
-               th:href="@{/restaurants(category=${c.id()})}" th:text="${c.name()}">한식</a>
-        </div>
-    </section>
-
-    <section aria-labelledby="latest-title">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-            <h2 id="latest-title" class="h5 mb-0">최근 등록된 맛집</h2>
-            <a class="small" th:href="@{/restaurants}">전체 맛집 보기</a>
-        </div>
-
-        <div th:if="${favoriteNotice != null}" class="alert alert-info py-2" role="status" th:text="${favoriteNotice}">안내</div>
-
-        <div th:if="${#lists.isEmpty(latest)}" class="alert alert-secondary" role="status">
-            아직 등록된 맛집이 없습니다.
-            <span th:if="${loggedIn}"><a th:href="@{/restaurants/new}">첫 맛집을 등록</a>해 보세요.</span>
-            <span th:unless="${loggedIn}"><a th:href="@{/login}">로그인</a>한 뒤 맛집을 등록할 수 있습니다.</span>
-        </div>
-
-        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3" th:unless="${#lists.isEmpty(latest)}">
-            <div class="col" th:each="r : ${latest}">
-                <th:block th:replace="~{fragments/restaurant-card :: card}"></th:block>
+<main class="flex-grow-1">
+    <!--/* 상단: 검색과 지역·음식 종류 탐색 */-->
+    <section class="app-hero-band" aria-labelledby="home-title">
+        <div class="container py-4 py-md-5">
+            <p class="app-kicker mb-2">부산 16개 구·군 맛집 · 리뷰 · 맛집 이야기</p>
+            <h1 id="home-title" class="app-hero-title mb-3">부산 맛집을 찾아보세요</h1>
+            <form method="get" th:action="@{/restaurants}" role="search" class="row g-2 app-hero-search">
+                <div class="col-12 col-md-9">
+                    <label for="home-keyword" class="visually-hidden">맛집 검색</label>
+                    <input type="search" class="form-control form-control-lg" id="home-keyword" name="keyword"
+                           maxlength="50" placeholder="가게 이름이나 동네로 검색 (예: 밀면, 해운대구)">
+                </div>
+                <div class="col-12 col-md-3 d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg">검색</button>
+                </div>
+            </form>
+            <div class="mt-3 d-flex flex-wrap align-items-center gap-2" th:unless="${#lists.isEmpty(suggested)}">
+                <span class="app-chip-label">추천 검색어</span>
+                <a class="app-chip" th:each="s : ${suggested}" th:href="${s.url()}" th:text="${s.label()}">밀면</a>
             </div>
         </div>
     </section>
+
+    <nav class="app-explore border-bottom" aria-label="지역·음식 종류 탐색">
+        <div class="container py-3">
+            <div class="app-explore-row">
+                <span class="app-explore-title">지역</span>
+                <div class="app-scroll-row">
+                    <a class="app-chip" th:each="d : ${districts}"
+                       th:href="@{/restaurants(keyword=${d})}" th:text="${d}">해운대구</a>
+                </div>
+            </div>
+            <div class="app-explore-row mt-2" aria-labelledby="category-title">
+                <span class="app-explore-title" id="category-title">음식 종류</span>
+                <div class="app-scroll-row">
+                    <a class="app-chip" th:each="c : ${categories}"
+                       th:href="@{/restaurants(category=${c.id()})}" th:text="${c.name()}">한식</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!--/* 서비스 소개 */-->
+        <section class="app-section app-intro" aria-labelledby="intro-title">
+            <h2 id="intro-title" class="visually-hidden">부산 한끼 소개</h2>
+            <div class="row g-3">
+                <div class="col-12 col-md-4">
+                    <div class="app-intro-item">
+                        <p class="app-intro-num">01</p>
+                        <p class="app-intro-head">동네별로 찾는 부산 맛집</p>
+                        <p class="small text-muted mb-0">16개 구·군과 음식 종류로 골라 보고, 카카오맵으로 위치를 확인하세요.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="app-intro-item">
+                        <p class="app-intro-num">02</p>
+                        <p class="app-intro-head">리뷰와 찜으로 남기는 기록</p>
+                        <p class="small text-muted mb-0">다녀온 곳은 리뷰로, 가 보고 싶은 곳은 찜으로 모아 두세요.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <div class="app-intro-item">
+                        <p class="app-intro-num">03</p>
+                        <p class="app-intro-head">취향에 맞춘 AI 추천</p>
+                        <p class="small text-muted mb-0">먹고 싶은 음식과 분위기를 적으면 등록된 맛집 가운데서 골라 드려요.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--/* 오늘의 추천 맛집 */-->
+        <section class="app-section" aria-labelledby="picks-title" th:unless="${#lists.isEmpty(picks)}">
+            <div class="app-section-head">
+                <div>
+                    <h2 id="picks-title" class="app-section-title">오늘의 추천 맛집</h2>
+                    <p class="app-section-sub">날마다 새로 고르는 부산 한끼의 추천</p>
+                </div>
+                <a class="app-more" th:href="@{/restaurants}">전체 보기</a>
+            </div>
+            <div class="app-shelf">
+                <th:block th:each="r : ${picks}">
+                    <th:block th:replace="~{fragments/mini-card :: card(${r})}"></th:block>
+                </th:block>
+            </div>
+        </section>
+
+        <!--/* 부산 인기 맛집: 리뷰가 있을 때만 */-->
+        <section class="app-section" aria-labelledby="popular-title" th:unless="${#lists.isEmpty(popular)}">
+            <div class="app-section-head">
+                <div>
+                    <h2 id="popular-title" class="app-section-title">부산 인기 맛집</h2>
+                    <p class="app-section-sub">리뷰가 많이 쌓인 순서</p>
+                </div>
+                <a class="app-more" th:href="@{/restaurants(sort='rating')}">평점순 보기</a>
+            </div>
+            <div class="app-shelf">
+                <th:block th:each="r : ${popular}">
+                    <th:block th:replace="~{fragments/mini-card :: card(${r})}"></th:block>
+                </th:block>
+            </div>
+        </section>
+
+        <!--/* 부산 대표 음식 맛집: 음식 종류로 묶은 목록이라 리뷰가 없어도 채워진다 */-->
+        <section class="app-section" aria-labelledby="signature-title" th:unless="${#lists.isEmpty(signatureShelves)}">
+            <div class="app-section-head">
+                <div>
+                    <h2 id="signature-title" class="app-section-title">부산 대표 음식 맛집</h2>
+                    <p class="app-section-sub">돼지국밥, 밀면, 회처럼 부산에서 먹어 볼 음식으로 골라 보세요</p>
+                </div>
+                <a class="app-more" th:href="@{/stories(theme='부산 대표 음식')}">부산 음식 이야기</a>
+            </div>
+            <div class="app-tabs" role="tablist">
+                <button th:each="s, st : ${signatureShelves}" type="button" role="tab"
+                        th:class="'app-tab' + (${st.first} ? ' active' : '')"
+                        th:id="${s.key()} + '-tab'" data-bs-toggle="tab" th:data-bs-target="'#' + ${s.key()}"
+                        th:aria-controls="${s.key()}" th:aria-selected="${st.first}" th:text="${s.label()}">돼지국밥</button>
+            </div>
+            <div class="tab-content">
+                <div th:each="s, st : ${signatureShelves}" th:id="${s.key()}" role="tabpanel"
+                     th:class="'tab-pane fade' + (${st.first} ? ' show active' : '')" th:aria-labelledby="${s.key()} + '-tab'">
+                    <div class="app-shelf">
+                        <th:block th:each="r : ${s.items()}">
+                            <th:block th:replace="~{fragments/mini-card :: card(${r})}"></th:block>
+                        </th:block>
+                    </div>
+                    <p class="mt-2 mb-0 small"><a class="app-more" th:href="${s.moreUrl()}"
+                                                  th:text="${s.label()} + ' 맛집 모두 보기'">더 보기</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!--/* 지역별 추천 맛집 */-->
+        <section class="app-section" aria-labelledby="region-title" th:unless="${#lists.isEmpty(regionShelves)}">
+            <div class="app-section-head">
+                <div>
+                    <h2 id="region-title" class="app-section-title">지역별 추천 맛집</h2>
+                    <p class="app-section-sub">바다 앞부터 원도심까지, 동네별로 골라 보세요</p>
+                </div>
+            </div>
+            <div class="app-tabs" role="tablist">
+                <button th:each="s, st : ${regionShelves}" type="button" role="tab"
+                        th:class="'app-tab' + (${st.first} ? ' active' : '')"
+                        th:id="${s.key()} + '-tab'" data-bs-toggle="tab" th:data-bs-target="'#' + ${s.key()}"
+                        th:aria-controls="${s.key()}" th:aria-selected="${st.first}" th:text="${s.label()}">해운대구</button>
+            </div>
+            <div class="tab-content">
+                <div th:each="s, st : ${regionShelves}" th:id="${s.key()}" role="tabpanel"
+                     th:class="'tab-pane fade' + (${st.first} ? ' show active' : '')" th:aria-labelledby="${s.key()} + '-tab'">
+                    <div class="app-shelf">
+                        <th:block th:each="r : ${s.items()}">
+                            <th:block th:replace="~{fragments/mini-card :: card(${r})}"></th:block>
+                        </th:block>
+                    </div>
+                    <p class="mt-2 mb-0 small"><a class="app-more" th:href="${s.moreUrl()}"
+                                                  th:text="${s.label()} + ' 맛집 모두 보기'">더 보기</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!--/* 음식 종류별 맛집 */-->
+        <section class="app-section" aria-labelledby="kind-title" th:unless="${#lists.isEmpty(categoryShelves)}">
+            <div class="app-section-head">
+                <div>
+                    <h2 id="kind-title" class="app-section-title">음식 종류별 맛집</h2>
+                    <p class="app-section-sub">국밥부터 디저트까지, 오늘 먹고 싶은 것으로</p>
+                </div>
+            </div>
+            <div class="app-tabs" role="tablist">
+                <button th:each="s, st : ${categoryShelves}" type="button" role="tab"
+                        th:class="'app-tab' + (${st.first} ? ' active' : '')"
+                        th:id="${s.key()} + '-tab'" data-bs-toggle="tab" th:data-bs-target="'#' + ${s.key()}"
+                        th:aria-controls="${s.key()}" th:aria-selected="${st.first}" th:text="${s.label()}">한식</button>
+            </div>
+            <div class="tab-content">
+                <div th:each="s, st : ${categoryShelves}" th:id="${s.key()}" role="tabpanel"
+                     th:class="'tab-pane fade' + (${st.first} ? ' show active' : '')" th:aria-labelledby="${s.key()} + '-tab'">
+                    <div class="app-shelf">
+                        <th:block th:each="r : ${s.items()}">
+                            <th:block th:replace="~{fragments/mini-card :: card(${r})}"></th:block>
+                        </th:block>
+                    </div>
+                    <p class="mt-2 mb-0 small"><a class="app-more" th:href="${s.moreUrl()}"
+                                                  th:text="${s.label()} + ' 모두 보기'">더 보기</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!--/* 사진으로 보는 부산 음식 */-->
+        <section class="app-section" aria-labelledby="photo-title" th:unless="${#lists.isEmpty(photos)}">
+            <div class="app-section-head">
+                <div>
+                    <h2 id="photo-title" class="app-section-title">사진으로 보는 부산 음식</h2>
+                    <p class="app-section-sub">사진을 누르면 관련 맛집을 볼 수 있어요</p>
+                </div>
+                <a class="app-more" th:href="@{/policy#photo-credits}">사진 출처</a>
+            </div>
+            <div class="app-photo-grid">
+                <a th:each="p, st : ${photos}" th:if="${st.index < 12}" class="app-photo-tile" th:href="${p.href()}">
+                    <img th:src="${p.url()}" th:alt="${p.subject()}" loading="lazy">
+                    <span class="app-photo-caption">
+                        <span class="app-photo-subject" th:text="${p.subject()}">돼지국밥</span>
+                        <span class="app-photo-credit" th:text="${p.credit()}">작성자 · CC BY</span>
+                    </span>
+                </a>
+            </div>
+        </section>
+
+        <!--/* 최근 등록된 맛집 */-->
+        <section class="app-section" aria-labelledby="latest-title">
+            <div class="app-section-head">
+                <div>
+                    <h2 id="latest-title" class="app-section-title">최근 등록된 맛집</h2>
+                    <p class="app-section-sub">부산 한끼에 새로 올라온 곳</p>
+                </div>
+                <a class="app-more" th:href="@{/restaurants}">전체 맛집 보기</a>
+            </div>
+
+            <div th:if="${favoriteNotice != null}" class="alert alert-info py-2" role="status" th:text="${favoriteNotice}">안내</div>
+
+            <div th:if="${#lists.isEmpty(latest)}" class="alert alert-secondary" role="status">
+                아직 등록된 맛집이 없습니다.
+                <span th:if="${loggedIn}"><a th:href="@{/restaurants/new}">첫 맛집을 등록</a>해 보세요.</span>
+                <span th:unless="${loggedIn}"><a th:href="@{/login}">로그인</a>한 뒤 맛집을 등록할 수 있습니다.</span>
+            </div>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3" th:unless="${#lists.isEmpty(latest)}">
+                <div class="col" th:each="r : ${latest}">
+                    <th:block th:replace="~{fragments/restaurant-card :: card}"></th:block>
+                </div>
+            </div>
+        </section>
+
+        <!--/* 부산 맛집 이야기 */-->
+        <section class="app-section" aria-labelledby="story-title" th:unless="${#lists.isEmpty(stories)}">
+            <div class="app-section-head">
+                <div>
+                    <h2 id="story-title" class="app-section-title">부산 맛집 이야기</h2>
+                    <p class="app-section-sub">부산 음식과 동네를 소개하는 부산 한끼의 글</p>
+                </div>
+                <a class="app-more" th:href="@{/stories}">이야기 모두 보기</a>
+            </div>
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+                <div class="col" th:each="s : ${stories}">
+                    <a class="app-story-card" th:href="@{/stories/{slug}(slug=${s.slug()})}">
+                        <div class="app-story-photo">
+                            <img th:if="${s.image() != null}" th:src="${s.image()}" th:alt="${s.imageAlt()}" loading="lazy">
+                            <div th:unless="${s.image() != null}" class="app-ph app-ph-0" aria-hidden="true">
+                                <span class="app-ph-label" th:text="${s.theme()}">부산 대표 음식</span>
+                            </div>
+                        </div>
+                        <div class="app-story-body">
+                            <p class="app-story-theme mb-1" th:text="${s.theme()}">부산 대표 음식</p>
+                            <p class="app-story-title mb-1" th:text="${s.title()}">돼지국밥 이야기</p>
+                            <p class="app-story-summary mb-0" th:text="${s.summary()}">요약</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!--/* 공지사항과 찾아보기 */-->
+        <section class="app-section" aria-label="공지사항과 찾아보기">
+            <div class="row g-4">
+                <div class="col-12 col-lg-7" th:unless="${#lists.isEmpty(notices)}">
+                    <div class="app-section-head">
+                        <h2 class="app-section-title">공지사항</h2>
+                        <a class="app-more" th:href="@{/notices}">전체 보기</a>
+                    </div>
+                    <ul class="app-notice-list">
+                        <li th:each="n : ${notices}">
+                            <a th:href="@{/notices/{id}(id=${n.id()})}">
+                                <span class="app-notice-cat" th:text="${n.category()}">안내</span>
+                                <span class="app-notice-title" th:text="${n.title()}">공지 제목</span>
+                                <span class="app-notice-date" th:text="${#temporals.format(n.publishedAt(), 'yyyy.MM.dd')}">2026.11.30</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-12 col-lg-5">
+                    <div class="app-find-box">
+                        <h2 class="app-section-title mb-2">지역으로 찾기</h2>
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <a class="app-chip" th:each="d : ${districts}"
+                               th:href="@{/restaurants(keyword=${d})}" th:text="${d}">해운대구</a>
+                        </div>
+                        <h2 class="app-section-title mb-2">추천 검색어</h2>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a class="app-chip" th:each="s : ${suggested}" th:href="${s.url()}"
+                               th:text="'#' + ${s.label()}">#밀면</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
 </main>
 
 <div th:replace="~{fragments/layout :: footer}"></div>

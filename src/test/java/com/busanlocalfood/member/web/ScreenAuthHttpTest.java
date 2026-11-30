@@ -81,6 +81,9 @@ import org.springframework.http.HttpHeaders;
 class ScreenAuthHttpTest {
 
     @org.springframework.test.context.bean.override.mockito.MockitoBean
+    private com.busanlocalfood.content.SiteContentService siteContentService;
+
+    @org.springframework.test.context.bean.override.mockito.MockitoBean
     private com.busanlocalfood.admin.service.AdminQueryService adminQueries;
 
     @org.springframework.test.context.bean.override.mockito.MockitoBean

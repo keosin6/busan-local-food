@@ -13,6 +13,7 @@ import java.security.SecureRandom;
 import java.util.Base64;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
@@ -74,6 +75,13 @@ class ScreenAuthDbTest {
         jdbc.update("DELETE FROM refresh_request_event");
         jdbc.update("DELETE FROM google_oauth_request_event");
         jdbc.update("DELETE FROM auth_rate_limit_counter");
+    }
+
+    /** 이 클래스가 만든 회원을 남기지 않는다. 남으면 회원 수에 기대는 다른 DB 테스트(SeedSqlDbTest)가 건너뛰어진다. */
+    @AfterEach
+    void cleanUpMembers() {
+        jdbc.update("DELETE FROM refresh_token");
+        jdbc.update("DELETE FROM member");
     }
 
     // ---- 도우미 ----

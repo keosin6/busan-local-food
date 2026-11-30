@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('고객센터')}"></head>
+<body class="d-flex flex-column min-vh-100">
+<div th:replace="~{fragments/layout :: header}"></div>
+<main class="container py-4 flex-grow-1 app-narrow">
+    <p class="app-kicker mb-1">고객 지원</p>
+    <h1 class="h3 mb-4">고객센터</h1>
+
+    <div th:if="${contactEmail != null}" class="app-find-box mb-4">
+        <p class="fw-bold mb-1">문의하기</p>
+        <p class="mb-0 small">맛집 정보 수정 요청, 폐업 제보, 리뷰 신고와 계정 문의는 메일로 보내 주세요.
+            <a th:href="'mailto:' + ${contactEmail}" th:text="${contactEmail}">help@example.com</a></p>
+    </div>
+
+    <h2 class="h5 mb-3">자주 묻는 질문</h2>
+    <div class="accordion app-faq" id="faq">
+        <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="true">영업시간과 메뉴는 어디서 보나요?</button></h3>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq"><div class="accordion-body small">
+                맛집 상세 화면의 '카카오맵에서 사진·영업시간 보기' 링크에서 확인할 수 있습니다. 가게 사정으로 바뀔 수 있으니 방문 전에 전화로 확인하면 가장 정확합니다.</div></div>
+        </div>
+        <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false">리뷰를 고칠 수 있나요?</button></h3>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body small">
+                리뷰는 고치는 기능이 없습니다. 내 리뷰를 지운 뒤 다시 작성해 주세요. 리뷰를 지우면 평균 평점도 바로 다시 계산됩니다.</div></div>
+        </div>
+        <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false">맛집 정보가 실제와 달라요.</button></h3>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body small">
+                회원이 등록한 맛집은 등록한 회원이 직접 고칠 수 있습니다. 그 밖의 맛집은 운영팀이 확인한 뒤 고치거나 내립니다.</div></div>
+        </div>
+        <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false">AI 요약이 보이지 않아요.</button></h3>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body small">
+                AI 리뷰 요약은 리뷰가 3개 이상인 맛집에만 나옵니다. 요약을 만들지 못한 경우에는 안내 문구가 대신 보이며, 잠시 후 다시 보면 만들어질 수 있습니다.</div></div>
+        </div>
+        <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false">로그인이 잠시 막혔어요.</button></h3>
+            <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faq"><div class="accordion-body small">
+                계정 보호를 위해 짧은 시간에 로그인을 여러 번 실패하면 잠시 막힙니다. 안내된 시간이 지난 뒤 다시 시도해 주세요.</div></div>
+        </div>
+    </div>
+    <p class="mt-4 small text-muted">운영 원칙은 <a th:href="@{/policy}">운영 정책</a>과 <a th:href="@{/notices}">공지사항</a>에서 볼 수 있습니다.</p>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
