@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+  카카오 지도 SDK와 화면 스크립트. kakaoMapKey(JavaScript 키)가 있을 때만 SDK를 부른다.
+  지도 상자는 data-kakao-map="view"(상세) 또는 "pick"(등록·수정)으로 표시하고, kakao-map.js가 찾아서 그린다.
+-->
+<th:block th:fragment="scripts">
+    <th:block th:if="${kakaoMapKey != null}">
+        <script th:src="@{https://dapi.kakao.com/v2/maps/sdk.js(appkey=${kakaoMapKey},autoload='false',libraries='services')}"></script>
+        <script th:src="@{/js/kakao-map.js}"></script>
+    </th:block>
+</th:block>
+</body>
+</html>

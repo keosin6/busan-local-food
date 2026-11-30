@@ -38,10 +38,16 @@
         <dd class="col-sm-9" th:text="${restaurant.address()}">주소</dd>
         <dt class="col-sm-3" th:if="${restaurant.phone() != null}">전화번호</dt>
         <dd class="col-sm-9" th:if="${restaurant.phone() != null}" th:text="${restaurant.phone()}">051-000-0000</dd>
-        <dt class="col-sm-3" th:if="${restaurant.latitude() != null}">위치</dt>
-        <dd class="col-sm-9" th:if="${restaurant.latitude() != null}"
-            th:text="${restaurant.latitude()} + ', ' + ${restaurant.longitude()}">35.1587, 129.1604</dd>
+        <dt class="col-sm-3" th:if="${restaurant.latitude() != null and restaurant.longitude() != null}">위치</dt>
+        <dd class="col-sm-9" th:if="${restaurant.latitude() != null and restaurant.longitude() != null}">
+            <a th:href="@{https://map.kakao.com/link/map/{name},{lat},{lng}(name=${restaurant.name()},lat=${restaurant.latitude()},lng=${restaurant.longitude()})}"
+               target="_blank" rel="noopener noreferrer" class="app-external-link" data-kakao-map-link>카카오맵에서 위치 보기 ↗</a>
+        </dd>
     </dl>
+    <div th:if="${kakaoMapKey != null and restaurant.latitude() != null and restaurant.longitude() != null}"
+         class="app-map mt-3" data-kakao-map="view"
+         th:attr="data-lat=${restaurant.latitude()},data-lng=${restaurant.longitude()}"
+         role="img" th:aria-label="${restaurant.name()} + ' 위치 지도'"></div>
     <div th:if="${placeInfo != null}" class="app-place-info mt-2">
         <p class="small text-muted mb-1">카카오 분류 · <span th:text="${placeInfo.kakaoCategory()}">한식 > 국수</span></p>
         <p th:if="${placeInfo.nearestSubway() != null}" class="small mb-1" data-nearest-subway>
@@ -185,5 +191,6 @@
 
 <div th:replace="~{fragments/layout :: footer}"></div>
 <div th:replace="~{fragments/layout :: scripts}"></div>
+<th:block th:replace="~{fragments/kakao-map :: scripts}"></th:block>
 </body>
 </html>

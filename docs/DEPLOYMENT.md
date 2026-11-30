@@ -266,6 +266,8 @@ sudoedit /etc/busan-local-food/app.env      # 예시 파일 내용을 채운다
 | `APP_SECURITY_TRUSTED_PROXIES` | 권장 | `127.0.0.1`. Nginx 뒤에서 실제 클라이언트 IP를 쓰기 위함 (아래 참고) |
 | `OPENROUTER_API_KEY` | 선택 | 없으면 AI 요약·추천은 UNAVAILABLE |
 | `OPENROUTER_MODEL` | 선택 | 모델 ID는 T10에서 확정. 없으면 UNAVAILABLE |
+| `KAKAO_REST_API_KEY` | 선택 | 카카오 로컬 장소 검색(서버 호출). 없으면 검색 화면이 안내 문구만 보여 준다 |
+| `KAKAO_JAVASCRIPT_KEY` | 선택 | 카카오 지도(상세 위치 지도, 등록·수정 위치 선택). 브라우저 공개 키이며 카카오 콘솔에 사이트 도메인 등록 필요. 없으면 카카오맵 링크와 좌표 입력칸만 보인다 |
 | `JWT_ACCESS_TOKEN_EXPIRY_SECONDS` | 선택 | 기본 1800 |
 | `JWT_REFRESH_TOKEN_EXPIRY_SECONDS` | 선택 | 기본 1209600 |
 
