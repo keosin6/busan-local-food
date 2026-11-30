@@ -70,7 +70,7 @@ jobs:
           bash deploy/tests/test-deploy-schema-gate.sh
           bash deploy/tests/test-deploy-version-gate.sh
 
-      - name: 테스트 DB 스키마 적용 (수동 SQL 001~008, 테스트 DB만)
+      - name: 테스트 DB 스키마 적용 (수동 SQL 001~010 전체, 테스트 DB만)
         env:
           MYSQL_PWD: busan_ci_only_password
         run: |
