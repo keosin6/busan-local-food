@@ -40,6 +40,16 @@
                 <label for="longitude" class="form-label">경도 (선택)</label>
                 <input class="form-control" id="longitude" name="longitude" th:value="${restaurant.longitude()}">
             </div>
+            <div class="col-12" th:if="${kakaoMapKey != null}">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <span class="form-label mb-0">지도에서 위치 선택</span>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-kakao-geocode
+                            data-target-address="address">주소로 위치 찾기</button>
+                </div>
+                <div class="app-map" data-kakao-map="pick" data-lat-input="latitude" data-lng-input="longitude"
+                     role="application" aria-label="맛집 위치 선택 지도"></div>
+                <p class="form-text mb-0" data-kakao-map-status aria-live="polite">주소로 찾거나 지도를 눌러 위치를 고르세요. 위도·경도가 자동으로 입력됩니다.</p>
+            </div>
             <div class="col-12">
                 <label for="description" class="form-label">소개</label>
                 <textarea class="form-control" id="description" name="description" rows="4" maxlength="2000" required
@@ -82,5 +92,6 @@
 
 <div th:replace="~{fragments/layout :: footer}"></div>
 <div th:replace="~{fragments/layout :: scripts}"></div>
+<th:block th:replace="~{fragments/kakao-map :: scripts}"></th:block>
 </body>
 </html>

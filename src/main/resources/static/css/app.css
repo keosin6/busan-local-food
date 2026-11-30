@@ -823,3 +823,13 @@ a {
     font-size: 0.78rem;
     padding: 0.15rem 0.6rem;
 }
+
+/* 카카오 지도 (맛집 상세, 등록·수정 위치 선택). 지도는 kakao-map.js가 상자 안에 그린다. */
+.app-map {
+    width: 100%;
+    height: 280px;
+    border: 1px solid var(--hk-line);
+    border-radius: 0.5rem;
+    background: var(--hk-surface);
+    overflow: hidden;
+}
