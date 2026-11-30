@@ -3,6 +3,7 @@
 # 사용법: deploy.sh <git-sha> <expected-sha256>
 #
 # 동작:
+#   0. 배포 전 스키마 점검(check-schema.sh)을 실행한다. 통과하지 못하면 아무것도 내려받거나 바꾸지 않고 중단한다.
 #   1. 아티팩트 s3://$DEPLOY_ARTIFACT_BUCKET/releases/<git-sha>.jar 를 내려받고 SHA-256을 검증한다. 불일치하면 현재 버전을 건드리지 않는다.
 #   2. current.jar 심볼릭 링크를 원자적으로 새 JAR로 바꾸고 서비스를 재시작한다.
 #   3. 재시작 명령의 성공, 서비스 active 상태, 헬스 체크(GET /)를 각각 확인한다.
@@ -11,6 +12,8 @@
 # 종료 코드:
 #   0  배포 성공
 #   1  배포 전 단계 실패(인자, 설정, 다운로드, SHA-256). 현재 버전은 그대로다.
+#   5  배포 전 스키마 점검 실패: 필요한 컬럼이 없다. 현재 버전은 그대로다 (docs/DEPLOYMENT.md 7.0절).
+#   6  배포 전 스키마 점검 실패: DB 접속 또는 접속 정보 문제. 현재 버전은 그대로다.
 #   2  새 버전 실패, 이전 버전으로 복구 성공
 #   3  새 버전 실패, 이전 버전 복구도 실패. 즉시 수동 확인이 필요하다.
 #   4  최초 배포 실패. 이전 JAR가 없어 자동 복구할 수 없다. 서비스가 비정상 상태일 수 있다.
@@ -97,6 +100,17 @@ EXPECTED_SHA256="$2"
 # shellcheck disable=SC1090
 . "$DEPLOY_ENV"
 [ -n "${DEPLOY_ARTIFACT_BUCKET:-}" ] || fail 1 "DEPLOY_ARTIFACT_BUCKET 이 비어 있습니다."
+
+# ---- 1a. 배포 전 스키마 점검 (읽기 전용). 통과하기 전에는 내려받지도, 링크를 바꾸지도, 재시작하지도 않는다 ----
+CHECK_SCRIPT="$(dirname "$0")/check-schema.sh"
+[ -x "$CHECK_SCRIPT" ] || fail 5 "스키마 점검 스크립트가 없습니다 ($CHECK_SCRIPT). 배포하지 않습니다."
+check_rc=0
+"$CHECK_SCRIPT" || check_rc=$?
+case "$check_rc" in
+  0) log "배포 전 스키마 점검 통과" ;;
+  1) fail 5 "배포 전 스키마 점검 실패: 필요한 컬럼이 없습니다. 현재 버전을 유지합니다. 수동 SQL 적용 뒤 다시 배포하세요." ;;
+  *) fail 6 "배포 전 스키마 점검 실패(코드 $check_rc): DB 접속 또는 접속 정보를 확인하세요. 현재 버전을 유지합니다." ;;
+esac
 
 mkdir -p "$RELEASES" "$TMP_DIR"
 

@@ -376,21 +376,52 @@ sudo mysql -e 'DROP DATABASE busan_restore_check;'
 
 ## 7. DB 스키마 적용과 최초 관리자 지정
 
-### 7.0 배포 전 스키마 점검 (읽기 전용)
+### 7.0 배포 전 스키마 점검 (읽기 전용, 배포 자동 연결)
 
-`main` 병합은 배포를 자동으로 시작하지만, SQL 009·010은 수동 적용이다. 신규 JAR가 읽는 컬럼이 운영 DB에 없으면 `GET /`이 500이 되어 헬스 체크가 실패한다(2026-11-30 배포 사고: `Unknown column 'kakao_place_id'`). 그래서 배포 전에 아래를 확인한다.
+`main` 병합은 배포를 자동으로 시작한다. SQL 009·010은 수동 적용이므로, 신규 JAR가 읽는 컬럼이 운영 DB에 없으면 `GET /`이 500이 되어 헬스 체크가 실패한다 (2026-11-30 사고: `Unknown column 'kakao_place_id'`). 그래서 점검을 배포 명령 안에 넣었다.
 
-1. 운영 DB 백업을 뜬다 (`deploy/scripts/backup-mysql.sh` 또는 11절 절차).
-2. 점검 스크립트를 실행한다. 읽기 전용이며 값과 비밀번호를 출력하지 않는다. 비밀번호는 `MYSQL_PWD`로 넘긴다.
+- **흐름**: GitHub Actions → SSM 명령 `test -x /opt/busan-local-food/bin/check-schema.sh && /opt/busan-local-food/bin/deploy.sh <SHA> <SHA-256>` → `deploy.sh`가 **가장 먼저** `check-schema.sh`를 실행한다.
+- **통과 전에는 아무것도 하지 않는다**: 통과하지 못하면 아티팩트를 내려받지 않고, 링크를 바꾸지 않고, 서비스를 재시작하지 않는다. 기존 서비스와 기존 JAR는 그대로 유지된다.
+- **접속 정보**: `/etc/busan-local-food/app.env`의 `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`를 점검 스크립트가 직접 읽는다. 워크플로와 SSM 명령에는 DB 값이 들어가지 않는다. 출력과 로그에도 값이 나오지 않는다.
+- **점검 내용**: `restaurant.kakao_place_id` 컬럼 존재 여부 (009가 만든다). 읽기 전용 `information_schema` 조회만 한다.
+- **설치 누락 차단**: 서버에 `check-schema.sh`가 없으면 SSM 명령이 첫 단계에서 실패해 배포가 시작되지 않는다.
 
-   ```bash
-   DB_CHECK_NAME=<운영 DB 이름> DB_CHECK_USER=<점검 전용 계정> bash deploy/scripts/check-schema.sh
-   ```
+종료 코드 (점검 단계):
 
-   - 종료 코드 0: 통과.
-   - 종료 코드 1: 누락. 출력에 적힌 수동 SQL(예: `009_add_restaurant_kakao_place_id.sql`)을 백업 뒤 적용하고 다시 점검한다.
-   - 종료 코드 2: DB 접속 실패. 배포하지 않는다.
-3. 누락이 없을 때만 배포를 진행한다. 010은 관리자 회원이 있어야 실행된다.
+| 코드 | 의미 | 조치 |
+|---|---|---|
+| 5 | 필요한 컬럼이 없음 (SQL 009 미적용) | 운영 DB 백업 → 수동 SQL 적용 → 다시 배포 |
+| 6 | DB 접속 실패, 접속 정보 없음, 점검 스크립트 없음 | 접속 정보와 설치 상태 확인 후 다시 배포 |
+
+### 7.0.1 서버 설치 (승인 후 운영자가 실행)
+
+이 저장소의 `deploy.sh`와 `check-schema.sh`는 서버의 `/opt/busan-local-food/bin/`에 복사된 뒤에야 적용된다. 복사 전에는 워크플로가 `check-schema.sh`가 없다고 판단해 배포를 막는다 (구버전 서버 보호).
+
+```bash
+sudo install -m 755 deploy/scripts/deploy.sh /opt/busan-local-food/bin/deploy.sh
+sudo install -m 755 deploy/scripts/check-schema.sh /opt/busan-local-food/bin/check-schema.sh
+```
+
+### 7.0.2 운영 DB 스키마 확인 (읽기 전용)
+
+운영자가 EC2에서 직접 확인한다. SQL을 실행하지 않고 조회만 한다. 값과 비밀번호는 출력되지 않는다.
+
+```bash
+sudo /opt/busan-local-food/bin/check-schema.sh
+```
+
+- 출력 `[schema] 통과` (종료 코드 0): 009가 적용되어 있다.
+- 출력 `[schema] 누락` (종료 코드 1): 009가 없다. 아래 순서로 적용한다.
+  1. 백업을 뜬다 (6.2절 `backup-mysql.sh`).
+  2. `db/manual/009_add_restaurant_kakao_place_id.sql`을 적용한다. 이 파일은 컬럼과 UNIQUE를 추가할 뿐 기존 데이터를 바꾸지 않는다.
+  3. 점검을 다시 실행해 0을 확인한다.
+  4. `010_seed_busan_restaurants.sql`은 관리자 회원이 있을 때 적용한다.
+- 출력 `[schema] 점검 실패` (종료 코드 2, 3): 접속 정보나 DB 상태를 확인한다.
+
+### 7.0.3 병합 전 확인
+
+- 이 저장소의 `main` 병합은 배포를 자동으로 시작한다. 운영 DB에 009가 없는 상태에서 병합하면 점검에서 막히고 배포는 시작되지 않는다. 배포가 막혀도 서비스는 그대로 유지되지만, 신규 기능은 나가지 않는다.
+- 병합 전에 7.0.2로 009 상태를 확인하고 필요한 SQL을 적용한다.
 
 ### 7.1 수동 SQL 001~008 적용 (새 DB, 최초 1회)
 
@@ -564,6 +595,8 @@ echo 'DEPLOY_ARTIFACT_BUCKET=<DEPLOY_ARTIFACT_BUCKET>' | sudo tee /etc/busan-loc
 |---|---|---|
 | 0 | 배포 성공 | 없음 |
 | 1 | 배포 전 단계 실패 (인자, 설정, 다운로드, SHA-256). 현재 버전 그대로 | 원인 확인 후 재실행 |
+| 5 | 배포 전 스키마 점검 실패: 필요한 컬럼 없음. 현재 버전 그대로 (7.0절) | 수동 SQL 적용 후 재배포 |
+| 6 | 배포 전 스키마 점검 실패: DB 접속 또는 접속 정보 문제, 점검 스크립트 없음. 현재 버전 그대로 | 접속 정보와 설치 상태 확인 |
 | 2 | 새 버전 실패, 이전 버전으로 복구 성공 | 실패 원인 확인 후 수정 |
 | 3 | 새 버전 실패, 이전 버전 복구도 실패 | 즉시 서비스 확인 (`journalctl -u busan-local-food -n 200`) |
 | 4 | 최초 배포 실패, 이전 JAR 없음 | 서비스가 비정상일 수 있음. 원인 확인 후 재배포 |

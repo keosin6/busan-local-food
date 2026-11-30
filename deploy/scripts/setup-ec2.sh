@@ -37,6 +37,7 @@ echo "== 배포 스크립트 설치 =="
 install -m 755 "$SRC_DIR/scripts/deploy.sh" /opt/busan-local-food/bin/deploy.sh
 install -m 755 "$SRC_DIR/scripts/rollback.sh" /opt/busan-local-food/bin/rollback.sh
 install -m 755 "$SRC_DIR/scripts/backup-mysql.sh" /opt/busan-local-food/bin/backup-mysql.sh
+install -m 755 "$SRC_DIR/scripts/check-schema.sh" /opt/busan-local-food/bin/check-schema.sh
 
 echo "== systemd =="
 install -m 644 "$SRC_DIR/systemd/busan-local-food.service" /etc/systemd/system/busan-local-food.service
