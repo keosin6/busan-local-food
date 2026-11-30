@@ -122,9 +122,9 @@ FAKE_COUNT=1 bash "$WORK/solo/deploy.sh" "$SHA" "$EXPECTED_SHA256" > "$WORK/out.
 [ "$rc" -eq 5 ]; check "실행 권한이 없는 점검 스크립트는 차단" $?
 no_side_effects; check "실행 권한 없음일 때 아무것도 바꾸지 않는다" $?
 
-echo "== 워크플로 명령: 점검 스크립트가 설치되지 않았으면 배포 명령을 실행하지 않는다"
+echo "== 워크플로 명령: 설치 버전을 확인한 뒤에만 배포 명령을 만든다"
 WF="$HERE/../../.github/workflows/deploy.yml"
-grep -q 'test -x /opt/busan-local-food/bin/check-schema.sh && /opt/busan-local-food/bin/deploy.sh' "$WF"; check "SSM 명령은 점검 스크립트 존재를 먼저 확인한다" $?
+grep -q 'ssm-deploy-command.sh /opt/busan-local-food/bin' "$WF"; check "SSM 명령은 버전 확인 생성 스크립트를 거친다" $?
 grep -q 'check-schema.sh' "$HERE/../scripts/setup-ec2.sh"; check "setup-ec2.sh가 점검 스크립트를 bin에 설치한다" $?
 
 echo "결과: 통과 $PASS, 실패 $FAIL"

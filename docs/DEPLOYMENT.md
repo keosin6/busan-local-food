@@ -380,7 +380,7 @@ sudo mysql -e 'DROP DATABASE busan_restore_check;'
 
 `main` 병합은 배포를 자동으로 시작한다. SQL 009·010은 수동 적용이므로, 신규 JAR가 읽는 컬럼이 운영 DB에 없으면 `GET /`이 500이 되어 헬스 체크가 실패한다 (2026-11-30 사고: `Unknown column 'kakao_place_id'`). 그래서 점검을 배포 명령 안에 넣었다.
 
-- **흐름**: GitHub Actions → SSM 명령 `test -x /opt/busan-local-food/bin/check-schema.sh && /opt/busan-local-food/bin/deploy.sh <SHA> <SHA-256>` → `deploy.sh`가 **가장 먼저** `check-schema.sh`를 실행한다.
+- **흐름**: GitHub Actions → `deploy/scripts/ssm-deploy-command.sh`가 SSM 명령을 만든다. 명령은 서버의 `deploy.sh`와 `check-schema.sh`가 이 커밋의 파일과 SHA-256이 같은지 확인한 뒤에만 `deploy.sh <SHA> <SHA-256>`을 실행한다. `deploy.sh`는 가장 먼저 `check-schema.sh`를 실행한다.
 - **통과 전에는 아무것도 하지 않는다**: 통과하지 못하면 아티팩트를 내려받지 않고, 링크를 바꾸지 않고, 서비스를 재시작하지 않는다. 기존 서비스와 기존 JAR는 그대로 유지된다.
 - **접속 정보**: `/etc/busan-local-food/app.env`의 `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`를 점검 스크립트가 직접 읽는다. 워크플로와 SSM 명령에는 DB 값이 들어가지 않는다. 출력과 로그에도 값이 나오지 않는다.
 - **점검 내용**: `restaurant.kakao_place_id` 컬럼 존재 여부 (009가 만든다). 읽기 전용 `information_schema` 조회만 한다.
@@ -393,14 +393,90 @@ sudo mysql -e 'DROP DATABASE busan_restore_check;'
 | 5 | 필요한 컬럼이 없음 (SQL 009 미적용) | 운영 DB 백업 → 수동 SQL 적용 → 다시 배포 |
 | 6 | DB 접속 실패, 접속 정보 없음, 점검 스크립트 없음 | 접속 정보와 설치 상태 확인 후 다시 배포 |
 
-### 7.0.1 서버 설치 (승인 후 운영자가 실행)
+### 7.0.1 서버에 배포 스크립트 두 개 설치 (승인 후 운영자)
 
-이 저장소의 `deploy.sh`와 `check-schema.sh`는 서버의 `/opt/busan-local-food/bin/`에 복사된 뒤에야 적용된다. 복사 전에는 워크플로가 `check-schema.sh`가 없다고 판단해 배포를 막는다 (구버전 서버 보호).
+GitHub Actions 배포 명령은 서버의 `deploy.sh`와 `check-schema.sh`가 **배포하려는 커밋의 파일과 SHA-256이 같을 때만** 실행된다. 구버전이 남아 있으면 배포는 시작되지 않는다. 그래서 배포 전에 이 절차로 두 파일을 최신으로 바꿔야 한다.
+
+**원칙**
+- 설치 대상은 `deploy.sh`와 `check-schema.sh` 두 파일뿐이다.
+- **`setup-ec2.sh` 전체를 실행하지 않는다.** 기존 AWS·EC2 설정과 systemd 설정을 바꿀 수 있다.
+- 서비스(`busan-local-food`)를 재시작하지 않는다. 설치는 `/opt/busan-local-food/bin/`의 스크립트만 교체하며, 실행 중인 JAR와 서비스는 건드리지 않는다.
+- 두 파일은 같은 커밋에서 가져온다. 기대 해시는 배포 워크플로 로그의 `기대 해시 deploy.sh=… check-schema.sh=…` 줄이다.
+
+**1. 기대 해시 확인 (작업 PC)**
 
 ```bash
-sudo install -m 755 deploy/scripts/deploy.sh /opt/busan-local-food/bin/deploy.sh
-sudo install -m 755 deploy/scripts/check-schema.sh /opt/busan-local-food/bin/check-schema.sh
+git fetch origin
+git checkout <배포할 커밋 SHA>
+sha256sum deploy/scripts/deploy.sh deploy/scripts/check-schema.sh
 ```
+
+출력의 두 해시가 배포 워크플로 로그의 기대 해시와 같아야 한다. 다르면 중단한다.
+
+**2. 파일을 EC2로 전달 (작업 PC)**
+
+운영자가 쓰는 방식(SSH 또는 SSM Session Manager 파일 전송)으로 `/tmp/busan-install/`에 옮긴다. SSH 예:
+
+```bash
+scp deploy/scripts/deploy.sh deploy/scripts/check-schema.sh <EC2 접속 계정>@<EC2 주소>:/tmp/busan-install/
+```
+
+**3. 전달된 파일 확인 (EC2, 읽기 전용)**
+
+```bash
+cd /tmp/busan-install
+sha256sum deploy.sh check-schema.sh
+```
+
+두 해시가 1번의 해시와 같아야 한다.
+
+**4. 현재 파일 백업 (EC2)**
+
+```bash
+STAMP=$(date +%Y%m%d-%H%M%S)
+sudo install -d -m 750 /opt/busan-local-food/bin-backup/$STAMP
+sudo cp -p /opt/busan-local-food/bin/deploy.sh /opt/busan-local-food/bin-backup/$STAMP/
+sudo cp -p /opt/busan-local-food/bin/check-schema.sh /opt/busan-local-food/bin-backup/$STAMP/
+sudo sha256sum /opt/busan-local-food/bin-backup/$STAMP/*
+```
+
+처음 설치라서 파일이 없으면 `cp` 오류는 무시한다. 백업 위치와 해시는 되돌릴 때 쓰므로 기록해 둔다.
+
+**5. 설치 (EC2, 재시작 없음)**
+
+```bash
+sudo install -o root -g root -m 755 /tmp/busan-install/deploy.sh /opt/busan-local-food/bin/deploy.sh
+sudo install -o root -g root -m 755 /tmp/busan-install/check-schema.sh /opt/busan-local-food/bin/check-schema.sh
+```
+
+**6. 설치 후 확인 (EC2, 읽기 전용, 재시작 없음)**
+
+```bash
+ls -l /opt/busan-local-food/bin/deploy.sh /opt/busan-local-food/bin/check-schema.sh
+sudo sha256sum /opt/busan-local-food/bin/deploy.sh /opt/busan-local-food/bin/check-schema.sh
+bash -n /opt/busan-local-food/bin/deploy.sh && bash -n /opt/busan-local-food/bin/check-schema.sh && echo 문법 통과
+grep -c 'SCRIPT_VERSION="schema-gate-2"' /opt/busan-local-food/bin/deploy.sh /opt/busan-local-food/bin/check-schema.sh
+systemctl is-active busan-local-food
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/
+```
+
+- `ls`: 권한이 `-rwxr-xr-x`, 소유자 `root`여야 한다.
+- `sha256sum`: 1번의 해시와 같아야 한다.
+- `grep -c`: 두 파일 모두 `1`이어야 한다.
+- `systemctl is-active`: `active`여야 한다. 설치 전과 같아야 한다.
+- `curl`: `200`이어야 한다.
+
+**7. 점검 실행 (EC2, 읽기 전용)**
+
+```bash
+sudo /opt/busan-local-food/bin/check-schema.sh
+```
+
+종료 코드 0이어야 배포할 수 있다. 1이면 7.0.2절의 절차대로 009를 먼저 적용한다.
+
+**되돌리기**: 설치 뒤 문제가 있으면 백업 디렉터리의 파일을 같은 방식으로 `install`한다. 구버전으로 되돌리면 다음 배포는 버전 확인에서 막힌다. 이는 의도된 동작이다.
+
+**설치 뒤 정리**: `rm -rf /tmp/busan-install`
 
 ### 7.0.2 운영 DB 스키마 확인 (읽기 전용)
 

@@ -21,6 +21,9 @@
 # 테스트용 덮어쓰기 변수 (운영에서는 지정하지 않는다): BUSAN_APP_DIR, BUSAN_DEPLOY_ENV, BUSAN_HEALTH_URL, BUSAN_HEALTH_ATTEMPTS, BUSAN_HEALTH_INTERVAL
 set -euo pipefail
 
+# 스크립트 버전 식별자. 배포 명령은 설치된 파일의 SHA-256이 저장소 커밋과 같은지도 확인한다 (ssm-deploy-command.sh).
+SCRIPT_VERSION="schema-gate-2"
+
 APP_DIR="${BUSAN_APP_DIR:-/opt/busan-local-food}"
 RELEASES="$APP_DIR/releases"
 TMP_DIR="$APP_DIR/tmp"
@@ -102,6 +105,7 @@ EXPECTED_SHA256="$2"
 [ -n "${DEPLOY_ARTIFACT_BUCKET:-}" ] || fail 1 "DEPLOY_ARTIFACT_BUCKET 이 비어 있습니다."
 
 # ---- 1a. 배포 전 스키마 점검 (읽기 전용). 통과하기 전에는 내려받지도, 링크를 바꾸지도, 재시작하지도 않는다 ----
+log "배포 스크립트 버전: $SCRIPT_VERSION"
 CHECK_SCRIPT="$(dirname "$0")/check-schema.sh"
 [ -x "$CHECK_SCRIPT" ] || fail 5 "스키마 점검 스크립트가 없습니다 ($CHECK_SCRIPT). 배포하지 않습니다."
 check_rc=0

@@ -10,6 +10,9 @@
 # 종료 코드: 0 통과, 1 필요한 컬럼 누락, 2 DB 접속 또는 조회 실패, 3 접속 정보를 찾을 수 없음.
 set -uo pipefail
 
+# 스크립트 버전 식별자. 배포 명령은 설치된 파일의 SHA-256이 저장소 커밋과 같은지도 확인한다.
+SCRIPT_VERSION="schema-gate-2"
+
 APP_ENV="${BUSAN_APP_ENV:-/etc/busan-local-food/app.env}"
 
 # app.env 에서 KEY=값 한 줄만 읽는다. 따옴표를 벗기고 값만 돌려준다. 파일 전체는 source 하지 않는다.
