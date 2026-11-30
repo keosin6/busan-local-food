@@ -36,9 +36,26 @@ public final class SiteContent {
     /**
      * 초기 데이터 맛집의 카카오 정보 (content/restaurant-places.json). 카카오 장소 ID로 맛집과 잇는다.
      * kakaoCategory는 카카오 분류, regionTags는 구·동, foodTags는 음식 종류다. 모두 카카오 응답에서 온 값이다.
+     * nearestSubway는 카카오 카테고리 검색(지하철역)으로 구한 가장 가까운 역이며, 없으면 null이다.
      */
     public record PlaceInfo(String kakaoPlaceId, String kakaoCategory, List<String> regionTags,
-                            List<String> foodTags) {
+                            List<String> foodTags, NearestSubway nearestSubway) {
+    }
+
+    /**
+     * 가장 가까운 지하철역. distanceMeters는 맛집 좌표에서 역까지의 직선거리(m)다. 도보 거리가 아니다.
+     * 소개 문구(db/manual/010)와 같은 규칙으로 표시한다. 바꾸면 두 곳을 함께 고친다.
+     */
+    public record NearestSubway(String name, String line, int distanceMeters) {
+
+        /** 1km 미만은 10m 단위, 그 이상은 0.1km 단위로 줄인 "약 470m", "약 1.5km" 형태. */
+        public String distanceText() {
+            if (distanceMeters < 995) {
+                return "약 " + ((distanceMeters + 5) / 10 * 10) + "m";
+            }
+            int tenths = (distanceMeters + 50) / 100;
+            return "약 " + (tenths / 10) + "." + (tenths % 10) + "km";
+        }
     }
 
     /** 이야기와 이어지는 맛집 목록 조건. keyword(이름·주소 검색)와 category(카테고리 이름) 중 하나 이상을 쓴다. */

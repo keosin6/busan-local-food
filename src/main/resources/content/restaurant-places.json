@@ -9,7 +9,12 @@
   "foodTags": [
    "국수",
    "한식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "중동역",
+   "line": "부산2호선",
+   "distanceMeters": 468
+  }
  },
  {
   "kakaoPlaceId": "11002178",
@@ -21,7 +26,12 @@
   "foodTags": [
    "회",
    "해산물"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "센텀시티역",
+   "line": "부산2호선",
+   "distanceMeters": 1543
+  }
  },
  {
   "kakaoPlaceId": "11913255",
@@ -33,7 +43,12 @@
   "foodTags": [
    "고기구이",
    "고기·구이"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "동의대역",
+   "line": "부산2호선",
+   "distanceMeters": 49
+  }
  },
  {
   "kakaoPlaceId": "8532756",
@@ -45,7 +60,12 @@
   "foodTags": [
    "돈가스",
    "일식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "중앙역",
+   "line": "부산1호선",
+   "distanceMeters": 230
+  }
  },
  {
   "kakaoPlaceId": "8055877",
@@ -57,7 +77,12 @@
   "foodTags": [
    "중화요리",
    "중식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "부산역",
+   "line": "부산1호선",
+   "distanceMeters": 216
+  }
  },
  {
   "kakaoPlaceId": "1350070025",
@@ -68,7 +93,12 @@
   ],
   "foodTags": [
    "분식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "사직역",
+   "line": "부산3호선",
+   "distanceMeters": 531
+  }
  },
  {
   "kakaoPlaceId": "1690966111",
@@ -80,7 +110,12 @@
   "foodTags": [
    "디저트",
    "카페·디저트"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "경성대.부경대역",
+   "line": "부산2호선",
+   "distanceMeters": 3554
+  }
  },
  {
   "kakaoPlaceId": "21211730",
@@ -92,7 +127,12 @@
   "foodTags": [
    "파스타·피자",
    "양식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "거제해맞이역",
+   "line": "동해선",
+   "distanceMeters": 286
+  }
  },
  {
   "kakaoPlaceId": "21537796",
@@ -104,7 +144,12 @@
   "foodTags": [
    "국수",
    "한식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "장전역",
+   "line": "부산1호선",
+   "distanceMeters": 287
+  }
  },
  {
   "kakaoPlaceId": "21338641",
@@ -116,7 +161,12 @@
   "foodTags": [
    "회",
    "해산물"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "장림역",
+   "line": "부산1호선",
+   "distanceMeters": 1119
+  }
  },
  {
   "kakaoPlaceId": "8285082",
@@ -128,7 +178,12 @@
   "foodTags": [
    "갈비",
    "고기·구이"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "사상역",
+   "line": "부산2호선",
+   "distanceMeters": 112
+  }
  },
  {
   "kakaoPlaceId": "628261614",
@@ -140,7 +195,12 @@
   "foodTags": [
    "돈가스",
    "일식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "만덕역",
+   "line": "부산3호선",
+   "distanceMeters": 479
+  }
  },
  {
   "kakaoPlaceId": "9799644",
@@ -152,7 +212,12 @@
   "foodTags": [
    "중화요리",
    "중식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "신평역",
+   "line": "부산1호선",
+   "distanceMeters": 9642
+  }
  },
  {
   "kakaoPlaceId": "10969264",
@@ -163,7 +228,12 @@
   ],
   "foodTags": [
    "분식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "일광역",
+   "line": "동해선",
+   "distanceMeters": 186
+  }
  },
  {
   "kakaoPlaceId": "1815462061",
@@ -175,7 +245,12 @@
   "foodTags": [
    "커피",
    "카페·디저트"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 737
+  }
  },
  {
   "kakaoPlaceId": "510385750",
@@ -187,7 +262,12 @@
   "foodTags": [
    "파스타·피자",
    "양식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "자갈치역",
+   "line": "부산1호선",
+   "distanceMeters": 2426
+  }
  },
  {
   "kakaoPlaceId": "16782673",
@@ -199,7 +279,12 @@
   "foodTags": [
    "회",
    "해산물"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "중동역",
+   "line": "부산2호선",
+   "distanceMeters": 1176
+  }
  },
  {
   "kakaoPlaceId": "1619739571",
@@ -211,7 +296,12 @@
   "foodTags": [
    "고기구이",
    "고기·구이"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "광안역",
+   "line": "부산2호선",
+   "distanceMeters": 725
+  }
  },
  {
   "kakaoPlaceId": "1925321572",
@@ -223,7 +313,12 @@
   "foodTags": [
    "초밥",
    "일식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "서면역",
+   "line": "부산2호선",
+   "distanceMeters": 319
+  }
  },
  {
   "kakaoPlaceId": "11892204",
@@ -235,7 +330,12 @@
   "foodTags": [
    "중화요리",
    "중식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "자갈치역",
+   "line": "부산1호선",
+   "distanceMeters": 631
+  }
  },
  {
   "kakaoPlaceId": "10487284",
@@ -246,7 +346,12 @@
   ],
   "foodTags": [
    "분식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "초량역",
+   "line": "부산1호선",
+   "distanceMeters": 642
+  }
  },
  {
   "kakaoPlaceId": "1828170625",
@@ -258,7 +363,12 @@
   "foodTags": [
    "카페",
    "카페·디저트"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "온천장역",
+   "line": "부산1호선",
+   "distanceMeters": 610
+  }
  },
  {
   "kakaoPlaceId": "628382970",
@@ -269,7 +379,12 @@
   ],
   "foodTags": [
    "양식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "경성대.부경대역",
+   "line": "부산2호선",
+   "distanceMeters": 200
+  }
  },
  {
   "kakaoPlaceId": "25041331",
@@ -281,7 +396,12 @@
   "foodTags": [
    "국수",
    "한식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "교대역",
+   "line": "부산1호선",
+   "distanceMeters": 237
+  }
  },
  {
   "kakaoPlaceId": "1132961229",
@@ -293,7 +413,12 @@
   "foodTags": [
    "회",
    "해산물"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "온천장역",
+   "line": "부산1호선",
+   "distanceMeters": 143
+  }
  },
  {
   "kakaoPlaceId": "1956916825",
@@ -305,7 +430,12 @@
   "foodTags": [
    "고기구이",
    "고기·구이"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "하단역",
+   "line": "부산1호선",
+   "distanceMeters": 1058
+  }
  },
  {
   "kakaoPlaceId": "575569161",
@@ -317,7 +447,12 @@
   "foodTags": [
    "초밥",
    "일식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "사상역",
+   "line": "부산2호선",
+   "distanceMeters": 358
+  }
  },
  {
   "kakaoPlaceId": "8792300",
@@ -329,7 +464,12 @@
   "foodTags": [
    "중화요리",
    "중식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "구포역",
+   "line": "부산3호선",
+   "distanceMeters": 131
+  }
  },
  {
   "kakaoPlaceId": "1010120566",
@@ -340,7 +480,12 @@
   ],
   "foodTags": [
    "분식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "신평역",
+   "line": "부산1호선",
+   "distanceMeters": 6676
+  }
  },
  {
   "kakaoPlaceId": "760104114",
@@ -352,7 +497,12 @@
   "foodTags": [
    "카페",
    "카페·디저트"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "송정역",
+   "line": "동해선",
+   "distanceMeters": 1066
+  }
  },
  {
   "kakaoPlaceId": "1297760860",
@@ -363,7 +513,12 @@
   ],
   "foodTags": [
    "양식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 2637
+  }
  },
  {
   "kakaoPlaceId": "9147677",
@@ -375,7 +530,12 @@
   "foodTags": [
    "국수",
    "한식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "자갈치역",
+   "line": "부산1호선",
+   "distanceMeters": 2466
+  }
  },
  {
   "kakaoPlaceId": "25038747",
@@ -387,7 +547,12 @@
   "foodTags": [
    "갈비",
    "고기·구이"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "중동역",
+   "line": "부산2호선",
+   "distanceMeters": 593
+  }
  },
  {
   "kakaoPlaceId": "15206679",
@@ -398,7 +563,12 @@
   ],
   "foodTags": [
    "일식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "남천역",
+   "line": "부산2호선",
+   "distanceMeters": 244
+  }
  },
  {
   "kakaoPlaceId": "25976846",
@@ -410,7 +580,12 @@
   "foodTags": [
    "중화요리",
    "중식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "서면역",
+   "line": "부산2호선",
+   "distanceMeters": 520
+  }
  },
  {
   "kakaoPlaceId": "7931954",
@@ -421,7 +596,12 @@
   ],
   "foodTags": [
    "분식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "자갈치역",
+   "line": "부산1호선",
+   "distanceMeters": 292
+  }
  },
  {
   "kakaoPlaceId": "1540042655",
@@ -433,7 +613,12 @@
   "foodTags": [
    "카페",
    "카페·디저트"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "부산역",
+   "line": "부산1호선",
+   "distanceMeters": 254
+  }
  },
  {
   "kakaoPlaceId": "26576854",
@@ -445,7 +630,12 @@
   "foodTags": [
    "파스타·피자",
    "양식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "명륜역",
+   "line": "부산1호선",
+   "distanceMeters": 541
+  }
  },
  {
   "kakaoPlaceId": "16697877",
@@ -457,7 +647,12 @@
   "foodTags": [
    "국수",
    "한식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "대연역",
+   "line": "부산2호선",
+   "distanceMeters": 470
+  }
  },
  {
   "kakaoPlaceId": "1537761036",
@@ -469,7 +664,12 @@
   "foodTags": [
    "장어",
    "해산물"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "거제역",
+   "line": "부산3호선",
+   "distanceMeters": 399
+  }
  },
  {
   "kakaoPlaceId": "15250444",
@@ -481,7 +681,12 @@
   "foodTags": [
    "고기구이",
    "고기·구이"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "노포역",
+   "line": "부산1호선",
+   "distanceMeters": 1613
+  }
  },
  {
   "kakaoPlaceId": "25448231",
@@ -493,7 +698,12 @@
   "foodTags": [
    "돈가스",
    "일식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "괴정역",
+   "line": "부산1호선",
+   "distanceMeters": 157
+  }
  },
  {
   "kakaoPlaceId": "8353680",
@@ -505,7 +715,12 @@
   "foodTags": [
    "중화요리",
    "중식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "감전역",
+   "line": "부산2호선",
+   "distanceMeters": 2432
+  }
  },
  {
   "kakaoPlaceId": "21425664",
@@ -516,7 +731,12 @@
   ],
   "foodTags": [
    "분식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "덕천역",
+   "line": "부산3호선",
+   "distanceMeters": 178
+  }
  },
  {
   "kakaoPlaceId": "951210066",
@@ -528,7 +748,12 @@
   "foodTags": [
    "카페",
    "카페·디저트"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "공항역",
+   "line": "부산김해경전철",
+   "distanceMeters": 4332
+  }
  },
  {
   "kakaoPlaceId": "616819781",
@@ -540,7 +765,12 @@
   "foodTags": [
    "파스타·피자",
    "양식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "좌천역",
+   "line": "동해선",
+   "distanceMeters": 2470
+  }
  },
  {
   "kakaoPlaceId": "8914478",
@@ -552,7 +782,12 @@
   "foodTags": [
    "국수",
    "한식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 1477
+  }
  },
  {
   "kakaoPlaceId": "21337418",
@@ -564,7 +799,12 @@
   "foodTags": [
    "회",
    "해산물"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "자갈치역",
+   "line": "부산1호선",
+   "distanceMeters": 153
+  }
  },
  {
   "kakaoPlaceId": "977177107",
@@ -575,7 +815,12 @@
   ],
   "foodTags": [
    "일식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "해운대역",
+   "line": "부산2호선",
+   "distanceMeters": 215
+  }
  },
  {
   "kakaoPlaceId": "13608856",
@@ -587,7 +832,12 @@
   "foodTags": [
    "중화요리",
    "중식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "금련산역",
+   "line": "부산2호선",
+   "distanceMeters": 287
+  }
  },
  {
   "kakaoPlaceId": "16222899",
@@ -598,7 +848,12 @@
   ],
   "foodTags": [
    "분식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "개금역",
+   "line": "부산2호선",
+   "distanceMeters": 386
+  }
  },
  {
   "kakaoPlaceId": "1230336841",
@@ -610,7 +865,12 @@
   "foodTags": [
    "디저트",
    "카페·디저트"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 226
+  }
  },
  {
   "kakaoPlaceId": "472730548",
@@ -622,7 +882,12 @@
   "foodTags": [
    "스테이크",
    "양식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "부산진역",
+   "line": "부산1호선",
+   "distanceMeters": 173
+  }
  },
  {
   "kakaoPlaceId": "11943082",
@@ -634,7 +899,12 @@
   "foodTags": [
    "국밥",
    "한식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "사직역",
+   "line": "부산3호선",
+   "distanceMeters": 116
+  }
  },
  {
   "kakaoPlaceId": "8116757",
@@ -646,7 +916,12 @@
   "foodTags": [
    "해물",
    "해산물"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "대연역",
+   "line": "부산2호선",
+   "distanceMeters": 147
+  }
  },
  {
   "kakaoPlaceId": "17039688",
@@ -658,7 +933,12 @@
   "foodTags": [
    "갈비",
    "고기·구이"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "거제역",
+   "line": "부산3호선",
+   "distanceMeters": 70
+  }
  },
  {
   "kakaoPlaceId": "704518356",
@@ -670,7 +950,12 @@
   "foodTags": [
    "돈가스",
    "일식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "부산대역",
+   "line": "부산1호선",
+   "distanceMeters": 477
+  }
  },
  {
   "kakaoPlaceId": "1974809366",
@@ -682,7 +967,12 @@
   "foodTags": [
    "중화요리",
    "중식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "신평역",
+   "line": "부산1호선",
+   "distanceMeters": 542
+  }
  },
  {
   "kakaoPlaceId": "27504850",
@@ -693,7 +983,12 @@
   ],
   "foodTags": [
    "분식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "사상역",
+   "line": "부산2호선",
+   "distanceMeters": 501
+  }
  },
  {
   "kakaoPlaceId": "864159092",
@@ -705,7 +1000,12 @@
   "foodTags": [
    "디저트",
    "카페·디저트"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "만덕역",
+   "line": "부산3호선",
+   "distanceMeters": 817
+  }
  },
  {
   "kakaoPlaceId": "1514387406",
@@ -716,7 +1016,12 @@
   ],
   "foodTags": [
    "양식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "신평역",
+   "line": "부산1호선",
+   "distanceMeters": 4157
+  }
  },
  {
   "kakaoPlaceId": "885484405",
@@ -728,7 +1033,12 @@
   "foodTags": [
    "국밥",
    "한식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "좌천역",
+   "line": "동해선",
+   "distanceMeters": 5844
+  }
  },
  {
   "kakaoPlaceId": "16218132",
@@ -740,7 +1050,12 @@
   "foodTags": [
    "복어",
    "해산물"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 4316
+  }
  },
  {
   "kakaoPlaceId": "776825053",
@@ -752,7 +1067,12 @@
   "foodTags": [
    "삼겹살",
    "고기·구이"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "자갈치역",
+   "line": "부산1호선",
+   "distanceMeters": 2292
+  }
  },
  {
   "kakaoPlaceId": "11892127",
@@ -764,7 +1084,12 @@
   "foodTags": [
    "중화요리",
    "중식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "해운대역",
+   "line": "부산2호선",
+   "distanceMeters": 382
+  }
  },
  {
   "kakaoPlaceId": "8849564",
@@ -776,7 +1101,12 @@
   "foodTags": [
    "떡볶이",
    "분식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "금련산역",
+   "line": "부산2호선",
+   "distanceMeters": 355
+  }
  },
  {
   "kakaoPlaceId": "927453678",
@@ -788,7 +1118,12 @@
   "foodTags": [
    "디저트",
    "카페·디저트"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "부전역",
+   "line": "부산1호선",
+   "distanceMeters": 305
+  }
  },
  {
   "kakaoPlaceId": "1905426791",
@@ -799,7 +1134,12 @@
   ],
   "foodTags": [
    "양식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 511
+  }
  },
  {
   "kakaoPlaceId": "12478775",
@@ -811,7 +1151,12 @@
   "foodTags": [
    "국밥",
    "한식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "부산역",
+   "line": "부산1호선",
+   "distanceMeters": 293
+  }
  },
  {
   "kakaoPlaceId": "53689740",
@@ -823,7 +1168,12 @@
   "foodTags": [
    "회",
    "해산물"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "동래역",
+   "line": "부산1호선",
+   "distanceMeters": 360
+  }
  },
  {
   "kakaoPlaceId": "26411049",
@@ -835,7 +1185,12 @@
   "foodTags": [
    "고기구이",
    "고기·구이"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "대연역",
+   "line": "부산2호선",
+   "distanceMeters": 225
+  }
  },
  {
   "kakaoPlaceId": "11561405",
@@ -847,7 +1202,12 @@
   "foodTags": [
    "돈가스",
    "일식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "거제역",
+   "line": "동해선",
+   "distanceMeters": 229
+  }
  },
  {
   "kakaoPlaceId": "1720617005",
@@ -859,7 +1219,12 @@
   "foodTags": [
    "중화요리",
    "중식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "온천장역",
+   "line": "부산1호선",
+   "distanceMeters": 1063
+  }
  },
  {
   "kakaoPlaceId": "11256682",
@@ -870,7 +1235,12 @@
   ],
   "foodTags": [
    "분식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "하단역",
+   "line": "부산1호선",
+   "distanceMeters": 762
+  }
  },
  {
   "kakaoPlaceId": "537522232",
@@ -882,7 +1252,12 @@
   "foodTags": [
    "카페",
    "카페·디저트"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "사상역",
+   "line": "부산2호선",
+   "distanceMeters": 209
+  }
  },
  {
   "kakaoPlaceId": "26524266",
@@ -894,7 +1269,12 @@
   "foodTags": [
    "파스타·피자",
    "양식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "화명역",
+   "line": "부산2호선",
+   "distanceMeters": 646
+  }
  },
  {
   "kakaoPlaceId": "15477091",
@@ -906,7 +1286,12 @@
   "foodTags": [
    "국수",
    "한식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "덕두역",
+   "line": "부산김해경전철",
+   "distanceMeters": 261
+  }
  },
  {
   "kakaoPlaceId": "453682966",
@@ -918,7 +1303,12 @@
   "foodTags": [
    "해물",
    "해산물"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "일광역",
+   "line": "동해선",
+   "distanceMeters": 602
+  }
  },
  {
   "kakaoPlaceId": "262483809",
@@ -930,7 +1320,12 @@
   "foodTags": [
    "고기구이",
    "고기·구이"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 4625
+  }
  },
  {
   "kakaoPlaceId": "588883328",
@@ -941,7 +1336,12 @@
   ],
   "foodTags": [
    "일식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "동대신역",
+   "line": "부산1호선",
+   "distanceMeters": 224
+  }
  },
  {
   "kakaoPlaceId": "20522414",
@@ -953,7 +1353,12 @@
   "foodTags": [
    "떡볶이",
    "분식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "해운대역",
+   "line": "부산2호선",
+   "distanceMeters": 255
+  }
  },
  {
   "kakaoPlaceId": "1812835877",
@@ -965,7 +1370,12 @@
   "foodTags": [
    "카페",
    "카페·디저트"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "민락역",
+   "line": "부산2호선",
+   "distanceMeters": 949
+  }
  },
  {
   "kakaoPlaceId": "1927087976",
@@ -977,7 +1387,12 @@
   "foodTags": [
    "피자",
    "양식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "서면역",
+   "line": "부산2호선",
+   "distanceMeters": 373
+  }
  },
  {
   "kakaoPlaceId": "23636374",
@@ -989,7 +1404,12 @@
   "foodTags": [
    "국밥",
    "한식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 319
+  }
  },
  {
   "kakaoPlaceId": "461872122",
@@ -1001,7 +1421,12 @@
   "foodTags": [
    "회",
    "해산물"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "범일역",
+   "line": "부산1호선",
+   "distanceMeters": 404
+  }
  },
  {
   "kakaoPlaceId": "1427421810",
@@ -1013,7 +1438,12 @@
   "foodTags": [
    "곱창",
    "고기·구이"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "동래역",
+   "line": "부산1호선",
+   "distanceMeters": 86
+  }
  },
  {
   "kakaoPlaceId": "17264333",
@@ -1025,7 +1455,12 @@
   "foodTags": [
    "돈가스",
    "일식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "대연역",
+   "line": "부산2호선",
+   "distanceMeters": 98
+  }
  },
  {
   "kakaoPlaceId": "1404724633",
@@ -1037,7 +1472,12 @@
   "foodTags": [
    "중화요리",
    "중식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "시청역",
+   "line": "부산1호선",
+   "distanceMeters": 343
+  }
  },
  {
   "kakaoPlaceId": "18717281",
@@ -1048,7 +1488,12 @@
   ],
   "foodTags": [
    "분식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "서동역",
+   "line": "부산4호선",
+   "distanceMeters": 721
+  }
  },
  {
   "kakaoPlaceId": "1227412268",
@@ -1060,7 +1505,12 @@
   "foodTags": [
    "카페",
    "카페·디저트"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "동매역",
+   "line": "부산1호선",
+   "distanceMeters": 383
+  }
  },
  {
   "kakaoPlaceId": "20955951",
@@ -1072,7 +1522,12 @@
   "foodTags": [
    "피자",
    "양식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "사상역",
+   "line": "부산김해경전철",
+   "distanceMeters": 150
+  }
  },
  {
   "kakaoPlaceId": "860996763",
@@ -1084,7 +1539,12 @@
   "foodTags": [
    "국밥",
    "한식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "화명역",
+   "line": "부산2호선",
+   "distanceMeters": 431
+  }
  },
  {
   "kakaoPlaceId": "10729458",
@@ -1096,7 +1556,12 @@
   "foodTags": [
    "장어",
    "해산물"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "신평역",
+   "line": "부산1호선",
+   "distanceMeters": 6530
+  }
  },
  {
   "kakaoPlaceId": "228943144",
@@ -1108,7 +1573,12 @@
   "foodTags": [
    "고기구이",
    "고기·구이"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "좌천역",
+   "line": "동해선",
+   "distanceMeters": 6617
+  }
  },
  {
   "kakaoPlaceId": "1477254839",
@@ -1119,7 +1589,12 @@
   ],
   "foodTags": [
    "일식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 1769
+  }
  },
  {
   "kakaoPlaceId": "672457112",
@@ -1131,7 +1606,12 @@
   "foodTags": [
    "중화요리",
    "중식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "토성역",
+   "line": "부산1호선",
+   "distanceMeters": 135
+  }
  },
  {
   "kakaoPlaceId": "965653384",
@@ -1143,7 +1623,12 @@
   "foodTags": [
    "커피",
    "카페·디저트"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "동백역",
+   "line": "부산2호선",
+   "distanceMeters": 831
+  }
  },
  {
   "kakaoPlaceId": "25505923",
@@ -1155,7 +1640,12 @@
   "foodTags": [
    "피자",
    "양식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "광안역",
+   "line": "부산2호선",
+   "distanceMeters": 704
+  }
  },
  {
   "kakaoPlaceId": "8548900",
@@ -1167,7 +1657,12 @@
   "foodTags": [
    "냉면",
    "한식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "부전역",
+   "line": "동해선",
+   "distanceMeters": 456
+  }
  },
  {
   "kakaoPlaceId": "1655271667",
@@ -1179,7 +1674,12 @@
   "foodTags": [
    "회",
    "해산물"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 167
+  }
  },
  {
   "kakaoPlaceId": "16862998",
@@ -1191,7 +1691,12 @@
   "foodTags": [
    "갈비",
    "고기·구이"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "범일역",
+   "line": "부산1호선",
+   "distanceMeters": 260
+  }
  },
  {
   "kakaoPlaceId": "596401302",
@@ -1202,7 +1707,12 @@
   ],
   "foodTags": [
    "일식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "동래역",
+   "line": "부산1호선",
+   "distanceMeters": 244
+  }
  },
  {
   "kakaoPlaceId": "26982675",
@@ -1214,7 +1724,12 @@
   "foodTags": [
    "중화요리",
    "중식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "대연역",
+   "line": "부산2호선",
+   "distanceMeters": 1117
+  }
  },
  {
   "kakaoPlaceId": "23638754",
@@ -1225,7 +1740,12 @@
   ],
   "foodTags": [
    "분식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "거제해맞이역",
+   "line": "동해선",
+   "distanceMeters": 489
+  }
  },
  {
   "kakaoPlaceId": "54054644",
@@ -1237,7 +1757,12 @@
   "foodTags": [
    "디저트",
    "카페·디저트"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "부산대역",
+   "line": "부산1호선",
+   "distanceMeters": 159
+  }
  },
  {
   "kakaoPlaceId": "1806565842",
@@ -1249,7 +1774,12 @@
   "foodTags": [
    "햄버거",
    "양식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "괴정역",
+   "line": "부산1호선",
+   "distanceMeters": 1194
+  }
  },
  {
   "kakaoPlaceId": "10928210",
@@ -1261,7 +1791,12 @@
   "foodTags": [
    "국밥",
    "한식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "괘법르네시떼역",
+   "line": "부산김해경전철",
+   "distanceMeters": 247
+  }
  },
  {
   "kakaoPlaceId": "9955031",
@@ -1273,7 +1808,12 @@
   "foodTags": [
    "회",
    "해산물"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "동원역",
+   "line": "부산2호선",
+   "distanceMeters": 509
+  }
  },
  {
   "kakaoPlaceId": "1091240199",
@@ -1285,7 +1825,12 @@
   "foodTags": [
    "삼겹살",
    "고기·구이"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "신평역",
+   "line": "부산1호선",
+   "distanceMeters": 3391
+  }
  },
  {
   "kakaoPlaceId": "27578332",
@@ -1297,7 +1842,12 @@
   "foodTags": [
    "돈가스",
    "일식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "기장역",
+   "line": "동해선",
+   "distanceMeters": 468
+  }
  },
  {
   "kakaoPlaceId": "334125703",
@@ -1309,7 +1859,12 @@
   "foodTags": [
    "중화요리",
    "중식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 1034
+  }
  },
  {
   "kakaoPlaceId": "17085859",
@@ -1320,7 +1875,12 @@
   ],
   "foodTags": [
    "분식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "자갈치역",
+   "line": "부산1호선",
+   "distanceMeters": 2176
+  }
  },
  {
   "kakaoPlaceId": "22379193",
@@ -1332,7 +1892,12 @@
   "foodTags": [
    "햄버거",
    "양식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "해운대역",
+   "line": "부산2호선",
+   "distanceMeters": 607
+  }
  },
  {
   "kakaoPlaceId": "14635779",
@@ -1344,7 +1909,12 @@
   "foodTags": [
    "국밥",
    "한식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "동백역",
+   "line": "부산2호선",
+   "distanceMeters": 1353
+  }
  },
  {
   "kakaoPlaceId": "18827055",
@@ -1356,7 +1926,12 @@
   "foodTags": [
    "회",
    "해산물"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "가야역",
+   "line": "부산2호선",
+   "distanceMeters": 1171
+  }
  },
  {
   "kakaoPlaceId": "7886000",
@@ -1368,7 +1943,12 @@
   "foodTags": [
    "곱창",
    "고기·구이"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "자갈치역",
+   "line": "부산1호선",
+   "distanceMeters": 93
+  }
  },
  {
   "kakaoPlaceId": "11508847",
@@ -1380,7 +1960,12 @@
   "foodTags": [
    "돈가스",
    "일식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "부산역",
+   "line": "부산1호선",
+   "distanceMeters": 361
+  }
  },
  {
   "kakaoPlaceId": "10101849",
@@ -1392,7 +1977,12 @@
   "foodTags": [
    "중화요리",
    "중식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "낙민역",
+   "line": "부산4호선",
+   "distanceMeters": 181
+  }
  },
  {
   "kakaoPlaceId": "25974205",
@@ -1403,7 +1993,12 @@
   ],
   "foodTags": [
    "분식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "경성대.부경대역",
+   "line": "부산2호선",
+   "distanceMeters": 2879
+  }
  },
  {
   "kakaoPlaceId": "1780494946",
@@ -1415,7 +2010,12 @@
   "foodTags": [
    "카페",
    "카페·디저트"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "연산역",
+   "line": "부산3호선",
+   "distanceMeters": 490
+  }
  },
  {
   "kakaoPlaceId": "12811824",
@@ -1427,7 +2027,12 @@
   "foodTags": [
    "파스타·피자",
    "양식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "부산대역",
+   "line": "부산1호선",
+   "distanceMeters": 441
+  }
  },
  {
   "kakaoPlaceId": "13108935",
@@ -1439,7 +2044,12 @@
   "foodTags": [
    "냉면",
    "한식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "하단역",
+   "line": "부산1호선",
+   "distanceMeters": 298
+  }
  },
  {
   "kakaoPlaceId": "471534691",
@@ -1451,7 +2061,12 @@
   "foodTags": [
    "회",
    "해산물"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "괘법르네시떼역",
+   "line": "부산김해경전철",
+   "distanceMeters": 406
+  }
  },
  {
   "kakaoPlaceId": "7975461",
@@ -1463,7 +2078,12 @@
   "foodTags": [
    "고기구이",
    "고기·구이"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "덕천역",
+   "line": "부산3호선",
+   "distanceMeters": 153
+  }
  },
  {
   "kakaoPlaceId": "2000501588",
@@ -1474,7 +2094,12 @@
   ],
   "foodTags": [
    "일식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "서부산유통지구역",
+   "line": "부산김해경전철",
+   "distanceMeters": 72
+  }
  },
  {
   "kakaoPlaceId": "1208949473",
@@ -1486,7 +2111,12 @@
   "foodTags": [
    "중화요리",
    "중식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "오시리아역",
+   "line": "동해선",
+   "distanceMeters": 2918
+  }
  },
  {
   "kakaoPlaceId": "18887285",
@@ -1497,7 +2127,12 @@
   ],
   "foodTags": [
    "분식"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "남포역",
+   "line": "부산1호선",
+   "distanceMeters": 4168
+  }
  },
  {
   "kakaoPlaceId": "930899574",
@@ -1509,6 +2144,11 @@
   "foodTags": [
    "디저트",
    "카페·디저트"
-  ]
+  ],
+  "nearestSubway": {
+   "name": "서대신역",
+   "line": "부산1호선",
+   "distanceMeters": 117
+  }
  }
 ]

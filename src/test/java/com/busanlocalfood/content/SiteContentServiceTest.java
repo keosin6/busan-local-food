@@ -2,14 +2,23 @@ package com.busanlocalfood.content;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import com.busanlocalfood.content.SiteContent.NearestSubway;
 import com.busanlocalfood.content.SiteContent.Notice;
 import com.busanlocalfood.content.SiteContent.PhotoCredit;
 import com.busanlocalfood.content.SiteContent.Story;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.core.io.ClassPathResource;
@@ -103,5 +112,41 @@ class SiteContentServiceTest {
         assertThat(place.foodTags()).contains("국수");
         assertThat(content.place(null)).isEmpty();
         assertThat(content.place("0")).isEmpty();
+    }
+
+    @Test
+    void 직선거리_표시는_1km_미만은_10m_단위_이상은_0_1km_단위다() {
+        assertThat(new NearestSubway("중동역", "부산2호선", 468).distanceText()).isEqualTo("약 470m");
+        assertThat(new NearestSubway("중동역", "부산2호선", 994).distanceText()).isEqualTo("약 990m");
+        assertThat(new NearestSubway("중동역", "부산2호선", 995).distanceText()).isEqualTo("약 1.0km");
+        assertThat(new NearestSubway("센텀시티역", "부산2호선", 1450).distanceText()).isEqualTo("약 1.5km");
+        assertThat(new NearestSubway("신평역", "부산1호선", 9642).distanceText()).isEqualTo("약 9.6km");
+    }
+
+    @Test
+    void 초기_맛집_128곳은_가까운_지하철역과_직선거리를_갖고_소개_문구와_같다() throws IOException {
+        String places = Files.readString(Path.of("src/main/resources/content/restaurant-places.json"),
+                StandardCharsets.UTF_8);
+        Matcher idMatcher = Pattern.compile("\"kakaoPlaceId\": \"(\\d+)\"").matcher(places);
+        List<String> ids = new ArrayList<>();
+        while (idMatcher.find()) {
+            ids.add(idMatcher.group(1));
+        }
+        assertThat(ids).hasSize(128);
+        String sql = Files.readString(Path.of("db/manual/010_seed_busan_restaurants.sql"), StandardCharsets.UTF_8);
+        for (String id : ids) {
+            NearestSubway subway = content.place(id).orElseThrow().nearestSubway();
+            assertThat(subway).as("지하철역 정보: %s", id).isNotNull();
+            assertThat(subway.name()).endsWith("역");
+            assertThat(subway.line()).isNotBlank();
+            assertThat(subway.distanceMeters()).isBetween(1, 20000);
+            String block = Arrays.stream(sql.split("INSERT INTO restaurant"))
+                    .filter(b -> b.contains("'" + id + "'\nFROM")).findFirst().orElseThrow();
+            Matcher descMatcher = Pattern.compile("\n       '((?:[^']|'')*)',\n").matcher(block);
+            assertThat(descMatcher.find()).as("소개 문구: %s", id).isTrue();
+            assertThat(descMatcher.group(1)).as("소개 문구에 지하철역이 없다: %s", id).contains(
+                    "가장 가까운 지하철역은 " + subway.name() + "(" + subway.line() + ")이고, 직선거리는 "
+                            + subway.distanceText() + "입니다.");
+        }
     }
 }

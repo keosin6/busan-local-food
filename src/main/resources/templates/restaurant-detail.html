@@ -44,6 +44,12 @@
     </dl>
     <div th:if="${placeInfo != null}" class="app-place-info mt-2">
         <p class="small text-muted mb-1">카카오 분류 · <span th:text="${placeInfo.kakaoCategory()}">한식 > 국수</span></p>
+        <p th:if="${placeInfo.nearestSubway() != null}" class="small mb-1" data-nearest-subway>
+            가까운 지하철역 ·
+            <span th:text="${placeInfo.nearestSubway().name() + ' (' + placeInfo.nearestSubway().line() + ')'}">중동역 (부산2호선)</span>
+            · 직선거리 <span th:text="${placeInfo.nearestSubway().distanceText()}">약 470m</span>
+            <span class="text-muted">(도보 거리 아님)</span>
+        </p>
         <div class="d-flex flex-wrap gap-2" aria-label="태그">
             <a class="app-chip app-chip-sm" th:each="t : ${placeInfo.regionTags()}"
                th:href="@{/restaurants(keyword=${t})}" th:text="'#' + ${t}">#해운대구</a>
