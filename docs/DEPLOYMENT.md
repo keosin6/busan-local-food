@@ -400,7 +400,8 @@ GitHub Actions 배포 명령은 서버의 `deploy.sh`와 `check-schema.sh`가 **
 **원칙**
 - 설치 대상은 `deploy.sh`와 `check-schema.sh` 두 파일뿐이다.
 - **`setup-ec2.sh` 전체를 실행하지 않는다.** 기존 AWS·EC2 설정과 systemd 설정을 바꿀 수 있다.
-- 서비스(`busan-local-food`)를 재시작하지 않는다. 설치는 `/opt/busan-local-food/bin/`의 스크립트만 교체하며, 실행 중인 JAR와 서비스는 건드리지 않는다.
+- 서비스(`busan-local-food`)를 재시작하지 않는다. 설치는 `/opt/busan-local-food/bin/`의 스크립트 두 개만 교체하며, 실행 중인 JAR와 서비스는 건드리지 않는다. 설치 뒤에도 `busan-local-food`는 같은 상태로 계속 돈다.
+- 운영 중인 EC2에서 스크립트 업데이트 용도로 `setup-ec2.sh`를 실행하지 않는다.
 - 두 파일은 같은 커밋에서 가져온다. 기대 해시는 배포 워크플로 로그의 `기대 해시 deploy.sh=… check-schema.sh=…` 줄이다.
 
 **1. 기대 해시 확인 (작업 PC)**
@@ -415,11 +416,21 @@ sha256sum deploy/scripts/deploy.sh deploy/scripts/check-schema.sh
 
 **2. 파일을 EC2로 전달 (작업 PC)**
 
-운영자가 쓰는 방식(SSH 또는 SSM Session Manager 파일 전송)으로 `/tmp/busan-install/`에 옮긴다. SSH 예:
+EC2에서 전달 디렉터리를 먼저 만든다. `/tmp`는 root 소유이므로, 접속 계정이 파일을 쓸 수 있도록 소유자를 지정한다.
+
+```bash
+sudo install -d -m 750 -o <EC2 접속 계정> -g <EC2 접속 계정> /tmp/busan-install
+```
+
+> `-o`/`-g`를 빼면 `sudo install -d -m 750 /tmp/busan-install`이 root 소유 디렉터리를 만들고, 일반 계정의 `scp`는 `Permission denied`로 실패한다.
+
+이후 작업 PC에서 SCP로 두 파일을 전달한다. 파일 이름과 위치는 1번에서 확인한 커밋의 `deploy/scripts/` 안이다.
 
 ```bash
 scp deploy/scripts/deploy.sh deploy/scripts/check-schema.sh <EC2 접속 계정>@<EC2 주소>:/tmp/busan-install/
 ```
+
+SSM Session Manager로 옮기는 경우에도 목적지는 같은 `/tmp/busan-install/`이며, 3번의 해시 확인을 반드시 거친다.
 
 **3. 전달된 파일 확인 (EC2, 읽기 전용)**
 
@@ -434,13 +445,23 @@ sha256sum deploy.sh check-schema.sh
 
 ```bash
 STAMP=$(date +%Y%m%d-%H%M%S)
-sudo install -d -m 750 /opt/busan-local-food/bin-backup/$STAMP
-sudo cp -p /opt/busan-local-food/bin/deploy.sh /opt/busan-local-food/bin-backup/$STAMP/
-sudo cp -p /opt/busan-local-food/bin/check-schema.sh /opt/busan-local-food/bin-backup/$STAMP/
-sudo sha256sum /opt/busan-local-food/bin-backup/$STAMP/*
+BACKUP=/opt/busan-local-food/bin-backup/$STAMP
+sudo install -d -m 750 "$BACKUP"
+for f in deploy.sh check-schema.sh; do
+  if [ -e /opt/busan-local-food/bin/$f ]; then
+    sudo cp -p /opt/busan-local-food/bin/$f "$BACKUP/$f"
+    echo "백업: $f"
+  else
+    echo "없음: $f (처음 설치라서 백업할 파일이 없다. 정상이다)"
+  fi
+done
+sudo sh -c 'set -- "$1"/*; [ -e "$1" ] && sha256sum "$@" || echo "백업된 파일 없음 (처음 설치)"' sh "$BACKUP"
+echo "백업 위치: $BACKUP"
 ```
 
-처음 설치라서 파일이 없으면 `cp` 오류는 무시한다. 백업 위치와 해시는 되돌릴 때 쓰므로 기록해 둔다.
+- 파일이 있으면 `cp -p`로 복사하고 권한과 시각을 보존한다. 백업 디렉터리에 해시를 남긴다.
+- 파일이 없으면 `없음` 줄만 출력하고 넘어간다. 오류로 멈추지 않으며, 백업 디렉터리는 비어 있을 수 있다. 처음 설치라면 정상이다.
+- 백업 위치와 해시는 되돌릴 때 쓰므로 기록해 둔다.
 
 **5. 설치 (EC2, 재시작 없음)**
 
@@ -647,9 +668,11 @@ echo 'DEPLOY_ARTIFACT_BUCKET=<DEPLOY_ARTIFACT_BUCKET>' | sudo tee /etc/busan-loc
 
 ### 11.1 자동 배포 흐름 (`.github/workflows/deploy.yml`)
 
+PR 검증은 별도 워크플로(`.github/workflows/pr-verify.yml`)가 맡는다. main 대상 PR마다 셸 테스트, 수동 SQL 적용, Gradle 테스트(건너뜀 검사), JAR 빌드만 확인한다. AWS 인증, S3, SSM, EC2, 운영 DB에는 접속하지 않는다.
+
 1. `main`에 푸시(병합)되면 실행된다. 수동 실행(`workflow_dispatch`)도 `main` 기준에서만 배포된다.
 2. 배포 스크립트 가짜 명령 테스트와 `bash -n` 검사를 실행한다 (`deploy/tests/`).
-3. 워크플로의 MySQL 8 서비스 컨테이너(테스트 전용, 운영 DB 아님)에 수동 SQL 001~008을 순서대로 적용한다.
+3. 워크플로의 MySQL 8 서비스 컨테이너(테스트 전용, 운영 DB 아님)에 `db/manual/*.sql`을 번호 순서대로 모두 적용한다(001~010).
 4. Java 21에서 `./gradlew clean test`를 실행한다. `TEST_DB_URL`, `TEST_DB_USERNAME`, `TEST_DB_PASSWORD`는 이 단계 env에만 설정한다. DB 테스트 191개가 실제로 실행된다.
 5. 테스트 결과 XML을 검사한다. 실패, 건너뜀, DB 테스트 0개 중 하나라도 있으면 워크플로가 실패하고 배포 단계로 가지 않는다.
 6. `./gradlew bootJar`를 실행하고 JAR의 SHA-256을 계산한다. OIDC로 임시 자격 증명을 받는다.
@@ -694,12 +717,12 @@ ls -1t /opt/busan-local-food/releases
 
 1. 4절 완료 (EBS, MySQL, 계정, 스키마 001~008, 최초 관리자는 배포 뒤에 지정해도 된다).
 2. 5절 `app.env`와 9.3절 `deploy.env` 작성, 6.2절 백업 설정.
-3. `sudo bash deploy/scripts/setup-ec2.sh` (이미 했다면 생략하거나 다시 실행해도 안전).
+3. 새 EC2를 처음 구성할 때만 `sudo bash deploy/scripts/setup-ec2.sh`를 실행한다. 이미 구성된 서버에서는 실행하지 않는다. 배포 스크립트를 바꿀 때는 7.0.1절의 두 파일 설치를 쓴다.
 4. 9절 IAM 역할과 OIDC, 10절 Repository Variables 설정.
 5. 워크플로를 `workflow_dispatch`로 한 번 실행하거나 `main`에 병합한다.
 6. 확인: `curl -I http://<EC2 공인 IP>/`, `systemctl status busan-local-food`, `journalctl -u busan-local-food -n 100`.
 
-> 주의: `deploy.sh`와 `setup-ec2.sh` 자체는 EC2에 설치된 사본을 쓴다. 스크립트를 바꾸면 `setup-ec2.sh`를 다시 실행해 사본을 갱신한다.
+> 주의: 배포 스크립트는 EC2의 `/opt/busan-local-food/bin/`에 설치된 사본을 쓴다. 스크립트를 바꾸면 `setup-ec2.sh`를 다시 실행하지 말고, 7.0.1절의 절차로 `deploy.sh`와 `check-schema.sh` **두 파일만** 설치한다. 이 설치는 서비스를 재시작하지 않는다.
 
 ### 11.5 Nginx 확인
 
