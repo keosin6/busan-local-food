@@ -195,7 +195,14 @@ mysql --default-character-set=utf8mb4 -u <사용자> -p <테스트 DB 이름> < 
 mysql --default-character-set=utf8mb4 -u <사용자> -p <테스트 DB 이름> < db/manual/009_add_restaurant_kakao_place_id.sql
 ```
 
-DB 연동 테스트는 준비 단계에서 테이블 행을 지우므로 반드시 테스트 전용 DB를 씁니다. `TEST_DB_URL`의 데이터베이스 이름에 `test`가 들어 있지 않으면 테스트가 시작하지 않고 실패합니다(`TestDatabaseGuard`). `SeedSqlDbTest`는 예외적으로 자기가 만든 행만 지웁니다.
+DB 연동 테스트는 준비 단계에서 테이블 행을 지우므로 반드시 테스트 전용 DB를 씁니다. `TestDatabaseGuard`가 `TEST_DB_URL`을 설정했을 때 아래를 모두 확인하고, 하나라도 어긋나면 테스트를 시작하지 않고 실패합니다. `TEST_DB_URL`이 없으면 DB 테스트는 건너뛰고 아무 데이터도 건드리지 않습니다.
+
+1. `TEST_DB_ALLOW_DESTRUCTIVE`가 정확히 `true`여야 합니다(없거나 `false`, `TRUE`, `yes`는 차단). 이 값은 "테스트 DB를 지워도 된다"는 명시적 허용입니다.
+2. 호스트는 `localhost`, `127.0.0.1`, `[::1]` 중 하나여야 합니다. 다른 호스트나 여러 호스트 목록은 차단합니다.
+3. 데이터베이스 이름은 경로에 하나만 있어야 하고 `test`를 포함해야 합니다.
+4. 이름에 `prod`, `production`, `demo`, `live`, `staging`, `backup`이 있으면 `test`가 있어도 차단합니다(예: `busan_demo`, `busan_prod_test`).
+
+`SeedSqlDbTest`는 예외적으로 자기가 만든 행만 지웁니다. 나머지 DB 테스트는 테이블 행을 지우므로, 테스트 DB에 시연용이나 보존할 데이터를 넣지 마세요.
 
 2. 아래 환경 변수를 지정합니다. `TEST_DB_URL`에는 `characterEncoding=UTF-8`을 빼지 마세요. 빠지면 한글 DB 테스트가 실패합니다.
 
@@ -209,6 +216,10 @@ export TEST_DB_USERNAME='<사용자>'
 
 ```bash
 export TEST_DB_PASSWORD='<비밀번호>'
+```
+
+```bash
+export TEST_DB_ALLOW_DESTRUCTIVE='true'
 ```
 
 JAR 실행에도 `DB_PASSWORD`, `JWT_SECRET` 등 같은 환경변수가 필요합니다.

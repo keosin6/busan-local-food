@@ -86,6 +86,8 @@ jobs:
           TEST_DB_URL: jdbc:mysql://127.0.0.1:3306/busan_local_food_test?characterEncoding=UTF-8&sslMode=DISABLED&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul
           TEST_DB_USERNAME: busan_test
           TEST_DB_PASSWORD: busan_ci_only_password
+          # 테스트 전용 DB(이름에 test, 로컬 호스트)임을 확인한 뒤에만 DB 테스트가 데이터를 지우도록 허용한다.
+          TEST_DB_ALLOW_DESTRUCTIVE: 'true'
         run: |
           chmod +x ./gradlew
           ./gradlew clean test --no-daemon
