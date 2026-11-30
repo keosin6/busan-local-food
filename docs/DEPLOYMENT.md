@@ -376,6 +376,22 @@ sudo mysql -e 'DROP DATABASE busan_restore_check;'
 
 ## 7. DB 스키마 적용과 최초 관리자 지정
 
+### 7.0 배포 전 스키마 점검 (읽기 전용)
+
+`main` 병합은 배포를 자동으로 시작하지만, SQL 009·010은 수동 적용이다. 신규 JAR가 읽는 컬럼이 운영 DB에 없으면 `GET /`이 500이 되어 헬스 체크가 실패한다(2026-11-30 배포 사고: `Unknown column 'kakao_place_id'`). 그래서 배포 전에 아래를 확인한다.
+
+1. 운영 DB 백업을 뜬다 (`deploy/scripts/backup-mysql.sh` 또는 11절 절차).
+2. 점검 스크립트를 실행한다. 읽기 전용이며 값과 비밀번호를 출력하지 않는다. 비밀번호는 `MYSQL_PWD`로 넘긴다.
+
+   ```bash
+   DB_CHECK_NAME=<운영 DB 이름> DB_CHECK_USER=<점검 전용 계정> bash deploy/scripts/check-schema.sh
+   ```
+
+   - 종료 코드 0: 통과.
+   - 종료 코드 1: 누락. 출력에 적힌 수동 SQL(예: `009_add_restaurant_kakao_place_id.sql`)을 백업 뒤 적용하고 다시 점검한다.
+   - 종료 코드 2: DB 접속 실패. 배포하지 않는다.
+3. 누락이 없을 때만 배포를 진행한다. 010은 관리자 회원이 있어야 실행된다.
+
 ### 7.1 수동 SQL 001~008 적용 (새 DB, 최초 1회)
 
 순서를 지킨다. 이미 적용된 DB에는 다시 실행하지 않는다.

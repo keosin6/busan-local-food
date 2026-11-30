@@ -66,6 +66,7 @@ jobs:
           bash deploy/tests/test-mount-data-volume.sh
           bash deploy/tests/test-mysql-dropin.sh
           bash deploy/tests/test-ssm-wait.sh
+          bash deploy/tests/test-check-schema.sh
 
       - name: 테스트 DB 스키마 적용 (수동 SQL 001~008, 테스트 DB만)
         env:
