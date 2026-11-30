@@ -376,6 +376,150 @@ sudo mysql -e 'DROP DATABASE busan_restore_check;'
 
 ## 7. DB 스키마 적용과 최초 관리자 지정
 
+### 7.0 배포 전 스키마 점검 (읽기 전용, 배포 자동 연결)
+
+`main` 병합은 배포를 자동으로 시작한다. SQL 009·010은 수동 적용이므로, 신규 JAR가 읽는 컬럼이 운영 DB에 없으면 `GET /`이 500이 되어 헬스 체크가 실패한다 (2026-11-30 사고: `Unknown column 'kakao_place_id'`). 그래서 점검을 배포 명령 안에 넣었다.
+
+- **흐름**: GitHub Actions → `deploy/scripts/ssm-deploy-command.sh`가 SSM 명령을 만든다. 명령은 서버의 `deploy.sh`와 `check-schema.sh`가 이 커밋의 파일과 SHA-256이 같은지 확인한 뒤에만 `deploy.sh <SHA> <SHA-256>`을 실행한다. `deploy.sh`는 가장 먼저 `check-schema.sh`를 실행한다.
+- **통과 전에는 아무것도 하지 않는다**: 통과하지 못하면 아티팩트를 내려받지 않고, 링크를 바꾸지 않고, 서비스를 재시작하지 않는다. 기존 서비스와 기존 JAR는 그대로 유지된다.
+- **접속 정보**: `/etc/busan-local-food/app.env`의 `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`를 점검 스크립트가 직접 읽는다. 워크플로와 SSM 명령에는 DB 값이 들어가지 않는다. 출력과 로그에도 값이 나오지 않는다.
+- **점검 내용**: `restaurant.kakao_place_id` 컬럼 존재 여부 (009가 만든다). 읽기 전용 `information_schema` 조회만 한다.
+- **설치 누락 차단**: 서버에 `check-schema.sh`가 없으면 SSM 명령이 첫 단계에서 실패해 배포가 시작되지 않는다.
+
+종료 코드 (점검 단계):
+
+| 코드 | 의미 | 조치 |
+|---|---|---|
+| 5 | 필요한 컬럼이 없음 (SQL 009 미적용) | 운영 DB 백업 → 수동 SQL 적용 → 다시 배포 |
+| 6 | DB 접속 실패, 접속 정보 없음, 점검 스크립트 없음 | 접속 정보와 설치 상태 확인 후 다시 배포 |
+
+### 7.0.1 서버에 배포 스크립트 두 개 설치 (승인 후 운영자)
+
+GitHub Actions 배포 명령은 서버의 `deploy.sh`와 `check-schema.sh`가 **배포하려는 커밋의 파일과 SHA-256이 같을 때만** 실행된다. 구버전이 남아 있으면 배포는 시작되지 않는다. 그래서 배포 전에 이 절차로 두 파일을 최신으로 바꿔야 한다.
+
+**원칙**
+- 설치 대상은 `deploy.sh`와 `check-schema.sh` 두 파일뿐이다.
+- **`setup-ec2.sh` 전체를 실행하지 않는다.** 기존 AWS·EC2 설정과 systemd 설정을 바꿀 수 있다.
+- 서비스(`busan-local-food`)를 재시작하지 않는다. 설치는 `/opt/busan-local-food/bin/`의 스크립트 두 개만 교체하며, 실행 중인 JAR와 서비스는 건드리지 않는다. 설치 뒤에도 `busan-local-food`는 같은 상태로 계속 돈다.
+- 운영 중인 EC2에서 스크립트 업데이트 용도로 `setup-ec2.sh`를 실행하지 않는다.
+- 두 파일은 같은 커밋에서 가져온다. 기대 해시는 배포 워크플로 로그의 `기대 해시 deploy.sh=… check-schema.sh=…` 줄이다.
+
+**1. 기대 해시 확인 (작업 PC)**
+
+```bash
+git fetch origin
+git checkout <배포할 커밋 SHA>
+sha256sum deploy/scripts/deploy.sh deploy/scripts/check-schema.sh
+```
+
+출력의 두 해시가 배포 워크플로 로그의 기대 해시와 같아야 한다. 다르면 중단한다.
+
+**2. 파일을 EC2로 전달 (작업 PC)**
+
+EC2에서 전달 디렉터리를 먼저 만든다. `/tmp`는 root 소유이므로, 접속 계정이 파일을 쓸 수 있도록 소유자를 지정한다.
+
+```bash
+sudo install -d -m 750 -o <EC2 접속 계정> -g <EC2 접속 계정> /tmp/busan-install
+```
+
+> `-o`/`-g`를 빼면 `sudo install -d -m 750 /tmp/busan-install`이 root 소유 디렉터리를 만들고, 일반 계정의 `scp`는 `Permission denied`로 실패한다.
+
+이후 작업 PC에서 SCP로 두 파일을 전달한다. 파일 이름과 위치는 1번에서 확인한 커밋의 `deploy/scripts/` 안이다.
+
+```bash
+scp deploy/scripts/deploy.sh deploy/scripts/check-schema.sh <EC2 접속 계정>@<EC2 주소>:/tmp/busan-install/
+```
+
+SSM Session Manager로 옮기는 경우에도 목적지는 같은 `/tmp/busan-install/`이며, 3번의 해시 확인을 반드시 거친다.
+
+**3. 전달된 파일 확인 (EC2, 읽기 전용)**
+
+```bash
+cd /tmp/busan-install
+sha256sum deploy.sh check-schema.sh
+```
+
+두 해시가 1번의 해시와 같아야 한다.
+
+**4. 현재 파일 백업 (EC2)**
+
+```bash
+STAMP=$(date +%Y%m%d-%H%M%S)
+BACKUP=/opt/busan-local-food/bin-backup/$STAMP
+sudo install -d -m 750 "$BACKUP"
+for f in deploy.sh check-schema.sh; do
+  if [ -e /opt/busan-local-food/bin/$f ]; then
+    sudo cp -p /opt/busan-local-food/bin/$f "$BACKUP/$f"
+    echo "백업: $f"
+  else
+    echo "없음: $f (처음 설치라서 백업할 파일이 없다. 정상이다)"
+  fi
+done
+sudo sh -c 'set -- "$1"/*; [ -e "$1" ] && sha256sum "$@" || echo "백업된 파일 없음 (처음 설치)"' sh "$BACKUP"
+echo "백업 위치: $BACKUP"
+```
+
+- 파일이 있으면 `cp -p`로 복사하고 권한과 시각을 보존한다. 백업 디렉터리에 해시를 남긴다.
+- 파일이 없으면 `없음` 줄만 출력하고 넘어간다. 오류로 멈추지 않으며, 백업 디렉터리는 비어 있을 수 있다. 처음 설치라면 정상이다.
+- 백업 위치와 해시는 되돌릴 때 쓰므로 기록해 둔다.
+
+**5. 설치 (EC2, 재시작 없음)**
+
+```bash
+sudo install -o root -g root -m 755 /tmp/busan-install/deploy.sh /opt/busan-local-food/bin/deploy.sh
+sudo install -o root -g root -m 755 /tmp/busan-install/check-schema.sh /opt/busan-local-food/bin/check-schema.sh
+```
+
+**6. 설치 후 확인 (EC2, 읽기 전용, 재시작 없음)**
+
+```bash
+ls -l /opt/busan-local-food/bin/deploy.sh /opt/busan-local-food/bin/check-schema.sh
+sudo sha256sum /opt/busan-local-food/bin/deploy.sh /opt/busan-local-food/bin/check-schema.sh
+bash -n /opt/busan-local-food/bin/deploy.sh && bash -n /opt/busan-local-food/bin/check-schema.sh && echo 문법 통과
+grep -c 'SCRIPT_VERSION="schema-gate-2"' /opt/busan-local-food/bin/deploy.sh /opt/busan-local-food/bin/check-schema.sh
+systemctl is-active busan-local-food
+curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8080/
+```
+
+- `ls`: 권한이 `-rwxr-xr-x`, 소유자 `root`여야 한다.
+- `sha256sum`: 1번의 해시와 같아야 한다.
+- `grep -c`: 두 파일 모두 `1`이어야 한다.
+- `systemctl is-active`: `active`여야 한다. 설치 전과 같아야 한다.
+- `curl`: `200`이어야 한다.
+
+**7. 점검 실행 (EC2, 읽기 전용)**
+
+```bash
+sudo /opt/busan-local-food/bin/check-schema.sh
+```
+
+종료 코드 0이어야 배포할 수 있다. 1이면 7.0.2절의 절차대로 009를 먼저 적용한다.
+
+**되돌리기**: 설치 뒤 문제가 있으면 백업 디렉터리의 파일을 같은 방식으로 `install`한다. 구버전으로 되돌리면 다음 배포는 버전 확인에서 막힌다. 이는 의도된 동작이다.
+
+**설치 뒤 정리**: `rm -rf /tmp/busan-install`
+
+### 7.0.2 운영 DB 스키마 확인 (읽기 전용)
+
+운영자가 EC2에서 직접 확인한다. SQL을 실행하지 않고 조회만 한다. 값과 비밀번호는 출력되지 않는다.
+
+```bash
+sudo /opt/busan-local-food/bin/check-schema.sh
+```
+
+- 출력 `[schema] 통과` (종료 코드 0): 009가 적용되어 있다.
+- 출력 `[schema] 누락` (종료 코드 1): 009가 없다. 아래 순서로 적용한다.
+  1. 백업을 뜬다 (6.2절 `backup-mysql.sh`).
+  2. `db/manual/009_add_restaurant_kakao_place_id.sql`을 적용한다. 이 파일은 컬럼과 UNIQUE를 추가할 뿐 기존 데이터를 바꾸지 않는다.
+  3. 점검을 다시 실행해 0을 확인한다.
+  4. `010_seed_busan_restaurants.sql`은 관리자 회원이 있을 때 적용한다.
+- 출력 `[schema] 점검 실패` (종료 코드 2, 3): 접속 정보나 DB 상태를 확인한다.
+
+### 7.0.3 병합 전 확인
+
+- 이 저장소의 `main` 병합은 배포를 자동으로 시작한다. 운영 DB에 009가 없는 상태에서 병합하면 점검에서 막히고 배포는 시작되지 않는다. 배포가 막혀도 서비스는 그대로 유지되지만, 신규 기능은 나가지 않는다.
+- 병합 전에 7.0.2로 009 상태를 확인하고 필요한 SQL을 적용한다.
+
 ### 7.1 수동 SQL 001~008 적용 (새 DB, 최초 1회)
 
 순서를 지킨다. 이미 적용된 DB에는 다시 실행하지 않는다.
@@ -524,9 +668,11 @@ echo 'DEPLOY_ARTIFACT_BUCKET=<DEPLOY_ARTIFACT_BUCKET>' | sudo tee /etc/busan-loc
 
 ### 11.1 자동 배포 흐름 (`.github/workflows/deploy.yml`)
 
+PR 검증은 별도 워크플로(`.github/workflows/pr-verify.yml`)가 맡는다. main 대상 PR마다 셸 테스트, 수동 SQL 적용, Gradle 테스트(건너뜀 검사), JAR 빌드만 확인한다. AWS 인증, S3, SSM, EC2, 운영 DB에는 접속하지 않는다.
+
 1. `main`에 푸시(병합)되면 실행된다. 수동 실행(`workflow_dispatch`)도 `main` 기준에서만 배포된다.
 2. 배포 스크립트 가짜 명령 테스트와 `bash -n` 검사를 실행한다 (`deploy/tests/`).
-3. 워크플로의 MySQL 8 서비스 컨테이너(테스트 전용, 운영 DB 아님)에 수동 SQL 001~008을 순서대로 적용한다.
+3. 워크플로의 MySQL 8 서비스 컨테이너(테스트 전용, 운영 DB 아님)에 `db/manual/*.sql`을 번호 순서대로 모두 적용한다(001~010).
 4. Java 21에서 `./gradlew clean test`를 실행한다. `TEST_DB_URL`, `TEST_DB_USERNAME`, `TEST_DB_PASSWORD`는 이 단계 env에만 설정한다. DB 테스트 191개가 실제로 실행된다.
 5. 테스트 결과 XML을 검사한다. 실패, 건너뜀, DB 테스트 0개 중 하나라도 있으면 워크플로가 실패하고 배포 단계로 가지 않는다.
 6. `./gradlew bootJar`를 실행하고 JAR의 SHA-256을 계산한다. OIDC로 임시 자격 증명을 받는다.
@@ -548,6 +694,8 @@ echo 'DEPLOY_ARTIFACT_BUCKET=<DEPLOY_ARTIFACT_BUCKET>' | sudo tee /etc/busan-loc
 |---|---|---|
 | 0 | 배포 성공 | 없음 |
 | 1 | 배포 전 단계 실패 (인자, 설정, 다운로드, SHA-256). 현재 버전 그대로 | 원인 확인 후 재실행 |
+| 5 | 배포 전 스키마 점검 실패: 필요한 컬럼 없음. 현재 버전 그대로 (7.0절) | 수동 SQL 적용 후 재배포 |
+| 6 | 배포 전 스키마 점검 실패: DB 접속 또는 접속 정보 문제, 점검 스크립트 없음. 현재 버전 그대로 | 접속 정보와 설치 상태 확인 |
 | 2 | 새 버전 실패, 이전 버전으로 복구 성공 | 실패 원인 확인 후 수정 |
 | 3 | 새 버전 실패, 이전 버전 복구도 실패 | 즉시 서비스 확인 (`journalctl -u busan-local-food -n 200`) |
 | 4 | 최초 배포 실패, 이전 JAR 없음 | 서비스가 비정상일 수 있음. 원인 확인 후 재배포 |
@@ -569,12 +717,12 @@ ls -1t /opt/busan-local-food/releases
 
 1. 4절 완료 (EBS, MySQL, 계정, 스키마 001~008, 최초 관리자는 배포 뒤에 지정해도 된다).
 2. 5절 `app.env`와 9.3절 `deploy.env` 작성, 6.2절 백업 설정.
-3. `sudo bash deploy/scripts/setup-ec2.sh` (이미 했다면 생략하거나 다시 실행해도 안전).
+3. 새 EC2를 처음 구성할 때만 `sudo bash deploy/scripts/setup-ec2.sh`를 실행한다. 이미 구성된 서버에서는 실행하지 않는다. 배포 스크립트를 바꿀 때는 7.0.1절의 두 파일 설치를 쓴다.
 4. 9절 IAM 역할과 OIDC, 10절 Repository Variables 설정.
 5. 워크플로를 `workflow_dispatch`로 한 번 실행하거나 `main`에 병합한다.
 6. 확인: `curl -I http://<EC2 공인 IP>/`, `systemctl status busan-local-food`, `journalctl -u busan-local-food -n 100`.
 
-> 주의: `deploy.sh`와 `setup-ec2.sh` 자체는 EC2에 설치된 사본을 쓴다. 스크립트를 바꾸면 `setup-ec2.sh`를 다시 실행해 사본을 갱신한다.
+> 주의: 배포 스크립트는 EC2의 `/opt/busan-local-food/bin/`에 설치된 사본을 쓴다. 스크립트를 바꾸면 `setup-ec2.sh`를 다시 실행하지 말고, 7.0.1절의 절차로 `deploy.sh`와 `check-schema.sh` **두 파일만** 설치한다. 이 설치는 서비스를 재시작하지 않는다.
 
 ### 11.5 Nginx 확인
 

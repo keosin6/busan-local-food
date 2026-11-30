@@ -66,8 +66,11 @@ jobs:
           bash deploy/tests/test-mount-data-volume.sh
           bash deploy/tests/test-mysql-dropin.sh
           bash deploy/tests/test-ssm-wait.sh
+          bash deploy/tests/test-check-schema.sh
+          bash deploy/tests/test-deploy-schema-gate.sh
+          bash deploy/tests/test-deploy-version-gate.sh
 
-      - name: 테스트 DB 스키마 적용 (수동 SQL 001~008, 테스트 DB만)
+      - name: 테스트 DB 스키마 적용 (수동 SQL 001~010 전체, 테스트 DB만)
         env:
           MYSQL_PWD: busan_ci_only_password
         run: |
@@ -142,7 +145,9 @@ jobs:
           INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
         run: |
           set -euo pipefail
-          CMD="/opt/busan-local-food/bin/deploy.sh ${GITHUB_SHA} ${JAR_SHA256}"
+          # 명령은 생성 스크립트가 만든다. 서버의 deploy.sh·check-schema.sh가 이 커밋의 파일과 SHA-256이 같을 때만 배포가 실행된다.
+          # 기대 해시는 이 단계 로그에 출력된다 (비밀 아님). 맞지 않으면 서버에서 배포가 시작되지 않는다.
+          CMD=$(bash deploy/scripts/ssm-deploy-command.sh /opt/busan-local-food/bin "${GITHUB_SHA}" "${JAR_SHA256}" deploy/scripts)
           jq -nc --arg c "$CMD" '{commands: [$c]}' > params.json
           CMD_ID=$(aws ssm send-command \
             --instance-ids "$INSTANCE_ID" \
@@ -180,6 +185,6 @@ jobs:
             --query '[Status,StandardOutputContent,StandardErrorContent]' --output text || true
           case "$STATUS" in
             Success) echo "배포 명령 성공"; exit 0 ;;
-            Failed|TimedOut|Cancelled|Cancelling) echo "배포 명령 실패 (상태: $STATUS). 종료 코드 3은 이전 버전도 실패했다는 뜻이다. docs/DEPLOYMENT.md 11.2절."; exit 1 ;;
+            Failed|TimedOut|Cancelled|Cancelling) echo "배포 명령 실패 (상태: $STATUS). 배포 전 점검 실패(종료 코드 5·6)이거나 서버 스크립트가 구버전(\"[gate]\" 메시지)이면 신규 JAR는 적용되지 않았고 현재 버전이 유지된다. 종료 코드 3은 이전 버전도 실패했다는 뜻이다. docs/DEPLOYMENT.md 7.0절, 11.2절."; exit 1 ;;
             *) echo "대기 한도(1080초)를 넘었다. 마지막 상태: $STATUS. 명령 $CMD_ID 가 아직 진행 중일 수 있으니 서버 상태를 직접 확인하세요."; exit 1 ;;
           esac

@@ -11,10 +11,20 @@
 set -uo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
-DEPLOY="$HERE/../scripts/deploy.sh"
+# deploy.sh 는 배포 전 스키마 점검(check-schema.sh)을 먼저 호출한다. 이 테스트는 롤백 로직만 보므로
+# deploy.sh 와 같은 위치에 점검 스텁을 두고, 점검 결과는 FAKE_CHECK_RC 로 정한다 (기본 0 = 통과).
+# 점검 자체의 동작은 test-check-schema.sh 와 test-deploy-schema-gate.sh 가 검사한다.
+GATE_DIR="$(mktemp -d)"
+cp "$HERE/../scripts/deploy.sh" "$GATE_DIR/deploy.sh"
+cat > "$GATE_DIR/check-schema.sh" <<'STUB'
+#!/usr/bin/env bash
+exit "${FAKE_CHECK_RC:-0}"
+STUB
+chmod +x "$GATE_DIR/check-schema.sh"
+DEPLOY="$GATE_DIR/deploy.sh"
 ROLLBACK="$HERE/../scripts/rollback.sh"
 WORK="$(mktemp -d)"
-trap 'rm -rf "$WORK"' EXIT
+trap 'rm -rf "$WORK" "$GATE_DIR"' EXIT
 
 export BUSAN_APP_DIR="$WORK/app"
 export BUSAN_DEPLOY_ENV="$WORK/etc/deploy.env"
